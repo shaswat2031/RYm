@@ -1,0 +1,204 @@
+import productUltron from '../assets/images/Processors.jpeg';
+import productAiDrive from '../assets/images/Weighbridge_AI.png';
+import productReews from '../assets/images/Indias_1st_Smart_and_Indigeneous_Earthquake_Early_.png';
+import achievementImage from '../assets/images/Achievement_Image.png';
+import journeyImage from '../assets/images/image.png';
+import productGeneral1 from '../assets/images/product.jpeg';
+import productGeneral2 from '../assets/images/product (1).jpeg';
+import evCharging from '../assets/images/EV_Charging.jpeg';
+import testimonial1 from '../assets/images/testimonials.jpeg';
+import testimonial2 from '../assets/images/testimonials.jpg';
+import testimonial3 from '../assets/images/testimonials (1).jpg';
+import testimonial4 from '../assets/images/testimonials (2).jpg';
+import testimonial5 from '../assets/images/testimonials (1).jpeg';
+import testimonial6 from '../assets/images/testimonials.png';
+import logo from '../assets/images/Logo.png';
+import sdg1 from '../assets/images/sdg.png';
+import sdg2 from '../assets/images/sdg (1).png';
+import sdg3 from '../assets/images/sdg (2).png';
+import sdg4 from '../assets/images/sdg (3).png';
+import sdg5 from '../assets/images/sdg (4).png';
+
+export const productsData = [
+  {
+    id: 1,
+    name: 'Ultron',
+    description: 'Ultron is a next-generation sustainable battery technology designed to replace conventional lithium-based systems with safer, greener, and high-performance materials. It delivers high energy density, rapid turnaround time, and strong cycle life while eliminating the environmental and ethical issues tied to lithium and cobalt. Built for EVs and advanced energy applications, Ultron enables cleaner manufacturing, lower carbon footprint, and a more resilient supply chain—making it a transformative alternative for future mobility and power systems.',
+    image: productUltron
+  },
+  {
+    id: 2,
+    name: 'AI-Drive Through',
+    description: 'AI DriveThrough is an intelligent traffic-optimization system that guides vehicles at ideal speeds to bypass red lights, reduce travel time, and cut fuel consumption. By integrating real-time data, smart routing, and social connectivity features, it transforms daily commuting into a faster, smoother, and more efficient experience for urban drivers.',
+    image: productAiDrive
+  },
+  {
+    id: 3,
+    name: 'REEWS',
+    description: 'REEWS EQ Alert is a Regional Earthquake Early Warning System designed to detect seismic activity within seconds and issue instant alerts to reduce loss of life and infrastructure damage. Using real-time ground motion sensing, fast data processing, and automated notification networks, it provides communities, industries, and critical infrastructure with precious lead time to take protective action.',
+    image: productReews
+  }
+];
+export const achievementsData = [
+  {
+    id: 1,
+    category: 'Recognition',
+    title: 'Gold Award at KPIT SPARKLE',
+    description: 'Honored for innovation in sustainable technology and smart energy systems, driving the future of green innovation.',
+    image: achievementImage
+  },
+  {
+    id: 2,
+    category: 'Multiple Awards',
+    title: 'Journey of Success & Recognition',
+    description: 'Award-winning team recognized across multiple competitions and innovation challenges for excellence and impact.',
+    image: journeyImage
+  },
+  {
+    id: 3,
+    category: 'Awards',
+    title: 'A Journey of Stellar Success',
+    description: 'Multiple recognitions for excellence in renewable energy solutions',
+    image: productGeneral1
+  },
+  {
+    id: 4,
+    category: 'Blog',
+    title: 'Everything You Need To Know About ULTRON',
+    description: 'Deep dive into our revolutionary energy management platform',
+    image: productUltron
+  },
+  {
+    id: 5,
+    category: 'Innovation',
+    title: 'AI-powered inverters, and IOT automation devices',
+    description: 'Next-generation smart energy solutions',
+    image: evCharging
+  }
+];
+export const testimonialsData = [
+  {
+    id: 1,
+    name: 'Dr. Anindita Roy',
+    position: 'Assistant Dean',
+    company: 'GD Goenka',
+    date: '12 March 2024',
+    content: 'The level of professionalism and technical mastery Rym Grenergy brings is unmatched. They delivered exactly what they promised—and more.',
+    image: testimonial1
+  },
+  {
+    id: 2,
+    name: 'Devam Srivastava',
+    position: 'CEO',
+    company: 'Synchronous Build Digital',
+    date: '28 July 2023',
+    content: 'We\'ve never worked with a team this committed to excellence. Their solutions are reliable, futuristic, and built to scale.',
+    image: testimonial2
+  },
+  {
+    id: 3,
+    name: 'Gaurav Minda',
+    position: 'CEO',
+    company: 'GKM Energy',
+    date: '5 November 2022',
+    content: 'Rym Grenergy transformed our energy systems with precision and innovation. Their tech-first approach saved us both time and money.',
+    image: testimonial3
+  },
+  {
+    id: 4,
+    name: 'Dr. Apeksha Mittal',
+    position: 'Associate Professor',
+    company: 'GD Goenka',
+    date: '19 January 2025',
+    content: 'Rym Grenergy doesn\'t just solve problems—they redefine what\'s possible. Working with them has been a complete game-changer.',
+    image: testimonial4
+  },
+  {
+    id: 5,
+    name: 'Mr. Dheeraj Anand',
+    position: 'CEO',
+    company: 'BWorth',
+    date: '3 September 2023',
+    content: 'From concept to execution, Rym Grenergy made everything seamless. Their attention to detail truly sets them apart.',
+    image: testimonial5
+  },
+  {
+    id: 6,
+    name: 'Mr. Arun',
+    position: 'Co - Founder',
+    company: 'InventisLabs',
+    date: '4 June 2024',
+    content: 'Our operations became dramatically more efficient after partnering with Rym Grenergy. Their technology is as impressive as their support.',
+    image: testimonial6
+  }
+];
+export const projectsData = [
+  { id: 1, name: 'ULTRON', client: 'Deployed with GKM Energy' },
+  { id: 2, name: 'Weighbridge AI', client: 'DMG, Rajasthan' },
+  { id: 3, name: 'DamChat', client: 'ICED, IIT Roorkee' },
+  { id: 4, name: 'BULK ATTENDANCE SYSTEM', client: 'GD Goenka University' },
+  { id: 5, name: 'AI DRIVE THROUGH', client: 'Synchronous Build Digital' },
+  { id: 6, name: 'EEDW', client: 'IIT Roorkee & Inventis Lab' },
+  { id: 7, name: 'Vehicle Tracking', client: 'GKM Energy' }
+];
+export const partnersLogos = [
+  logo,
+  logo,
+  logo,
+  logo
+];
+export const sdgIcons = [
+  sdg1,
+  sdg2,
+  sdg3,
+  sdg4,
+  sdg5
+];
+export const faqData = [
+  {
+    question: 'What does RYM Grenergy specialize in?',
+    answer: 'RYM Grenergy specializes in sustainable energy solutions, smart automation, and renewable technologies. We develop eco-friendly battery systems, AI-powered inverters, and IoT automation devices.'
+  },
+  {
+    question: 'What is Ultron?',
+    answer: 'Ultron is our flagship AI-powered energy management system that optimizes efficiency, reduces costs, and future-proofs your infrastructure.'
+  },
+  {
+    question: 'How much energy capacity does RYM offer?',
+    answer: 'We offer scalable energy solutions tailored to your specific needs, from small-scale installations to large industrial deployments.'
+  },
+  {
+    question: 'When was RYM Grenergy founded?',
+    answer: 'RYM Grenergy was founded with a vision to revolutionize the renewable energy sector through innovation and technology.'
+  },
+  {
+    question: 'What recognition has RYM received?',
+    answer: 'RYM has received the Gold Award at KPIT SPARKLE and numerous other recognitions for innovation in sustainable technology and smart energy systems.'
+  },
+  {
+    question: 'Are RYM products environmentally friendly?',
+    answer: 'Absolutely! All our products are designed with sustainability in mind, achieving 0% lower CO₂ emissions compared to conventional energy manufacturing.'
+  }
+];
+export const statsData = [
+  {
+    id: 1,
+    value: '0',
+    label: 'A diverse, inter-disciplinary team of talent.',
+    prefix: 'FOUNDED'
+  },
+  {
+    id: 2,
+    value: '0',
+    suffix: '%',
+    label: 'Lower CO₂ emissions compared to conventional energy manufacturing.',
+    prefix: 'REDUCED FOOTPRINT'
+  },
+  {
+    id: 3,
+    value: '0.0',
+    suffix: 'ready',
+    label: 'Automated, data-driven production ecosystems powered by IOT and AI.',
+    prefix: 'SMART MANUFACTURING'
+  }
+];
