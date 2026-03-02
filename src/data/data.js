@@ -133,13 +133,13 @@ export const testimonialsData = [
   }
 ];
 export const projectsData = [
-  { id: 1, name: 'ULTRON', client: 'Deployed with GKM Energy' },
-  { id: 2, name: 'Weighbridge AI', client: 'DMG, Rajasthan' },
-  { id: 3, name: 'DamChat', client: 'ICED, IIT Roorkee' },
-  { id: 4, name: 'BULK ATTENDANCE SYSTEM', client: 'GD Goenka University' },
-  { id: 5, name: 'AI DRIVE THROUGH', client: 'Synchronous Build Digital' },
-  { id: 6, name: 'EEDW', client: 'IIT Roorkee & Inventis Lab' },
-  { id: 7, name: 'Vehicle Tracking', client: 'GKM Energy' }
+  { id: 'featured', name: 'ULTRON', client: 'Deployed with GKM Energy', featured: true },
+  { id: '01', name: 'Weighbridge AI', client: 'DMG, Rajasthan' },
+  { id: '02', name: 'DamChat', client: 'ICED, IIT Roorkee' },
+  { id: '03', name: 'BULK ATTENDANCE SYSTEM', client: 'GD Goenka University' },
+  { id: '04', name: 'AI DRIVE THROUGH', client: 'Synchronous Build Digital' },
+  { id: '05', name: 'EEDW', client: 'IIT Roorkee & Inventis Lab' },
+  { id: '06', name: 'Vehicle Tracking', client: 'GKM Energy' }
 ];
 export const partnersLogos = [
   logo,
