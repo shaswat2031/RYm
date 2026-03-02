@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { achievementsData } from '../data/data';
-import './Achievements.css';
 
 const Achievements = () => {
   const containerVariants = {
@@ -27,43 +26,43 @@ const Achievements = () => {
   const otherAchievements = achievementsData.slice(1);
 
   return (
-    <section className="achievements section" id="achievements">
-      <div className="container">
+    <section className="relative overflow-hidden py-[50px] md:py-[100px] bg-[#0a0a0a]" id="achievements">
+      <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
         <motion.div
-          className="achievements-header text-center"
+          className="text-center"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">
-            Latest <span className="gradient-text">Achievements</span>
+          <h2 className="text-[clamp(1.8rem,4vw,3.5rem)] mb-4 font-bold font-heading">
+            Latest <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#10b981] to-[#059669]">Achievements</span>
           </h2>
         </motion.div>
 
-        <div className="achievements-layout">
+        <div className="mt-[40px] md:mt-[60px]">
           {/* Featured Achievement - Large Card */}
           <motion.div
-            className="featured-achievement"
+            className="relative grid grid-cols-1 md:grid-cols-2 gap-0 bg-[#111111] border border-[#222222] rounded-[16px] md:rounded-[24px] overflow-hidden mb-[30px] md:mb-[40px] md:min-h-[500px] group"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div className="featured-image">
-              <img src={featuredAchievement.image} alt={featuredAchievement.title} />
-              <div className="featured-overlay"></div>
+            <div className="relative h-[250px] md:h-[300px] lg:h-auto overflow-hidden">
+              <img src={featuredAchievement.image} alt={featuredAchievement.title} className="w-full h-full object-cover block transition-transform duration-[600ms] group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/60 pointer-events-none"></div>
             </div>
-            <div className="featured-content">
-              <span className="achievement-category">{featuredAchievement.category}</span>
-              <h3>{featuredAchievement.title}</h3>
-              <p>{featuredAchievement.description}</p>
+            <div className="flex flex-col justify-center p-[30px_24px] md:p-[40px_32px] lg:p-[60px] gap-4 md:gap-5">
+              <span className="inline-block px-3.5 md:px-4 py-1.5 bg-[#00ff88]/10 border border-[#00ff88]/30 rounded-full text-[#10b981] text-[0.8rem] md:text-[0.85rem] font-semibold uppercase tracking-[1px] w-fit">{featuredAchievement.category}</span>
+              <h3 className="text-[1.5rem] md:text-[1.8rem] lg:text-[clamp(2rem,3vw,2.5rem)] leading-[1.2] m-0 text-white font-bold font-heading">{featuredAchievement.title}</h3>
+              <p className="text-[0.95rem] md:text-[1rem] lg:text-[1.1rem] leading-[1.7] md:leading-[1.8] text-[#e0e0e0] m-0">{featuredAchievement.description}</p>
             </div>
           </motion.div>
 
           {/* Other Achievements - Grid */}
           <motion.div
-            className="achievements-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-5 md:gap-6 lg:gap-[30px]"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -72,18 +71,17 @@ const Achievements = () => {
             {otherAchievements.map((achievement) => (
               <motion.div
                 key={achievement.id}
-                className="achievement-card"
+                className="bg-[#111111] border border-[#222222] flex-col flex rounded-[16px] overflow-hidden transition-all duration-300 h-full group hover:border-[#10b981] hover:-translate-y-2.5 hover:shadow-[0_20px_40px_rgba(0,255,136,0.15)]"
                 variants={cardVariants}
-                whileHover={{ y: -10 }}
               >
-                <div className="achievement-image">
-                  <img src={achievement.image} alt={achievement.title} />
-                  <div className="achievement-overlay"></div>
+                <div className="relative h-[180px] md:h-[250px] overflow-hidden">
+                  <img src={achievement.image} alt={achievement.title} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50 pointer-events-none"></div>
                 </div>
-                <div className="achievement-content">
-                  <span className="achievement-category">{achievement.category}</span>
-                  <h4>{achievement.title}</h4>
-                  <p>{achievement.description}</p>
+                <div className="p-5 md:p-6 lg:p-7 flex flex-col gap-2.5 md:gap-3 flex-1">
+                  <span className="inline-block px-3.5 md:px-4 py-1.5 bg-[#00ff88]/10 border border-[#00ff88]/30 rounded-full text-[#10b981] text-[0.8rem] md:text-[0.85rem] font-semibold uppercase tracking-[1px] w-fit">{achievement.category}</span>
+                  <h4 className="text-[1.1rem] md:text-[1.2rem] lg:text-[1.3rem] leading-[1.3] m-0 text-white font-bold font-heading">{achievement.title}</h4>
+                  <p className="text-[0.9rem] md:text-[0.95rem] leading-[1.6] text-[#a0a0a0] m-0 flex-1">{achievement.description}</p>
                 </div>
               </motion.div>
             ))}
