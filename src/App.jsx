@@ -9,12 +9,11 @@ import Projects from './sections/Projects';
 import Testimonials from './sections/Testimonials';
 import Contact from './sections/Contact';
 import { ThemeProvider } from './context/ThemeContext';
-import './App.css';
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="App">
+      <div className="min-h-screen bg-black text-white">
         <Navbar />
         <main>
           <Hero />
