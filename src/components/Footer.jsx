@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaTwitter, FaGithub } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,19 +10,19 @@ const Footer = () => {
     {
       title: 'Company',
       links: [
-        { name: 'About Us', href: '#about' },
-        { name: 'Our Projects', href: '#projects' },
-        { name: 'Testimonials', href: '#testimonials' },
-        { name: 'Contact', href: '#contact' }
+        { name: 'About Us', href: '/about' },
+        { name: 'Our Projects', href: '/projects' },
+        { name: 'Testimonials', href: '/testimonials' },
+        { name: 'Contact', href: '/contact' }
       ]
     },
     {
       title: 'Products',
       links: [
-        { name: 'Ultron', href: '#products' },
-        { name: 'AI-Drive Through', href: '#products' },
-        { name: 'REEWS', href: '#products' },
-        { name: 'Shop All', href: '#products' }
+        { name: 'Ultron', href: '/products' },
+        { name: 'AI-Drive Through', href: '/products' },
+        { name: 'REEWS', href: '/products' },
+        { name: 'Shop All', href: '/products' }
       ]
     },
     {
@@ -122,12 +123,21 @@ const Footer = () => {
                         whileHover={{ x: 4 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <a 
-                          href={link.href}
-                          className="text-gray-400 text-sm hover:text-emerald-400 transition-colors duration-200 block"
-                        >
-                          {link.name}
-                        </a>
+                        {link.href.startsWith('/') ? (
+                          <Link
+                            to={link.href}
+                            className="text-gray-400 text-sm hover:text-emerald-400 transition-colors duration-200 block"
+                          >
+                            {link.name}
+                          </Link>
+                        ) : (
+                          <a 
+                            href={link.href}
+                            className="text-gray-400 text-sm hover:text-emerald-400 transition-colors duration-200 block"
+                          >
+                            {link.name}
+                          </a>
+                        )}
                       </motion.li>
                     ))}
                   </ul>
