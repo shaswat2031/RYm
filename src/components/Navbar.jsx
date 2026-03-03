@@ -2,75 +2,35 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import Logo from '../assets/images/Logo.png';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('#home');
+  const [activeTab, setActiveTab] = useState('/');
+  const location = useLocation();
+
+  useEffect(() => {
+    setActiveTab(location.pathname);
+    setIsMobileMenuOpen(false);
+  }, [location]);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-
-      // Update active hash based on scroll (optional, but let's stick to manual/click for now or simple hash)
-      if (window.location.hash) {
-        setActiveTab(window.location.hash);
-      } else {
-        setActiveTab('#home');
-      }
-
-      // Close mobile menu on scroll
-      if (isMobileMenuOpen) {
-        setIsMobileMenuOpen(false);
-      }
     };
-
-    const handleHashChange = () => {
-      setActiveTab(window.location.hash || '#home');
-    };
-
     window.addEventListener('scroll', handleScroll);
-    window.addEventListener('hashchange', handleHashChange);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('hashchange', handleHashChange);
-    };
-  }, [isMobileMenuOpen]);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Products', href: '#products' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' }
+    { name: 'Home', to: '/' },
+    { name: 'About', to: '/about' },
+    { name: 'Products', to: '/products' },
+    { name: 'Projects', to: '/projects' },
+    { name: 'Testimonials', to: '/testimonials' },
+    { name: 'Contact', to: '/contact' }
   ];
-
-  const handleNavClick = (href, e) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-
-    setIsMobileMenuOpen(false);
-    setActiveTab(href);
-
-    // Smooth scroll logic...
-    setTimeout(() => {
-      const element = document.querySelector(href);
-      if (element) {
-        const navbarHeight = window.innerWidth <= 968 ? 70 : 80;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    }, isMobileMenuOpen ? 150 : 0);
-  };
 
   return (
     <motion.nav
@@ -91,10 +51,7 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <a 
-              href="#home" 
-              onClick={(e) => handleNavClick('#home', e)}
-              className="block">
+            <Link to="/" className="block">
               <img 
                 src={Logo} 
                 alt="RYM Grenergy Logo" 
@@ -102,7 +59,7 @@ const Navbar = () => {
                   isScrolled ? 'h-10 w-auto' : 'h-12 w-auto'
                 }`} 
               />
-            </a>
+            </Link>
           </motion.div>
 
           {/* Desktop Navigation */}
@@ -114,24 +71,23 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <a
-                  href={item.href}
-                  onClick={(e) => handleNavClick(item.href, e)}
+                <Link
+                  to={item.to}
                   className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-full ${
-                    activeTab === item.href
+                    activeTab === item.to
                       ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
                       : 'text-gray-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span className="relative z-10">{item.name}</span>
-                  {activeTab === item.href && (
+                  {activeTab === item.to && (
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-full"
                       layoutId="activeTab"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                     />
                   )}
-                </a>
+                </Link>
               </motion.li>
             ))}
           </ul>
@@ -142,7 +98,7 @@ const Navbar = () => {
               className="relative px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-bold text-sm overflow-hidden group shadow-lg shadow-emerald-500/25"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
-              onClick={(e) => handleNavClick('#contact', e)}
+              onClick={() => window.location.href = '/contact'}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <span className="relative z-10">Get Started</span>
@@ -184,27 +140,26 @@ const Navbar = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.05 }}
                     >
-                      <a
-                        href={item.href}
-                        onClick={(e) => handleNavClick(item.href, e)}
+                      <Link
+                        to={item.to}
                         className={`block px-4 py-3 text-sm font-medium transition-all duration-200 rounded-xl ${
-                          activeTab === item.href
+                          activeTab === item.to
                             ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
                             : 'text-gray-300 hover:text-white hover:bg-white/5'
                         }`}
+                        onClick={() => setIsMobileMenuOpen(false)}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     </motion.li>
                   ))}
                 </ul>
-                
                 <motion.button
                   className="w-full px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-bold text-sm shadow-lg shadow-emerald-500/25"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: navItems.length * 0.05 }}
-                  onClick={(e) => handleNavClick('#contact', e)}
+                  onClick={() => { setIsMobileMenuOpen(false); window.location.href = '/contact'; }}
                 >
                   Get Started
                 </motion.button>
