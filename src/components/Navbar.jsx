@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import Logo from '../assets/images/Logo.png';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('/');
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setActiveTab(location.pathname);
@@ -98,7 +99,7 @@ const Navbar = () => {
               className="relative px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-bold text-sm overflow-hidden group shadow-lg shadow-emerald-500/25"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => window.location.href = '/contact'}
+              onClick={() => navigate('/contact')}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <span className="relative z-10">Get Started</span>
@@ -159,7 +160,7 @@ const Navbar = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: navItems.length * 0.05 }}
-                  onClick={() => { setIsMobileMenuOpen(false); window.location.href = '/contact'; }}
+                  onClick={() => { setIsMobileMenuOpen(false); navigate('/contact'); }}
                 >
                   Get Started
                 </motion.button>

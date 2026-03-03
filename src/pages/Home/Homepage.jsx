@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
 import { FaArrowRight, FaBolt, FaLeaf, FaCogs, FaProjectDiagram, FaGlobeEurope, FaMicrochip, FaTimes, FaCheckCircle, FaRocket, FaGlobe, FaBuilding, FaPaperPlane, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 import heroImage from '../../assets/images/Tranform_Your_Energy_Systems_for_Tomorrows_Demands.jpeg';
 import aboutImage from '../../assets/images/Section_Image.jpeg';
 import { achievementsData, productsData, projectsData, testimonialsData } from '../../data/data';
 
 export const Hero = () => {
+  const navigate = useNavigate();
   // Advanced Typewriter Logic
   const words = [
     'Energy Systems',
@@ -128,7 +130,7 @@ export const Hero = () => {
               style={{ display: 'flex', gap: '2rem', marginTop: '2.5rem', flexWrap: 'wrap' }}
             >
               <button
-                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => navigate('/contact')}
                 style={{ padding: '1.3rem 2.8rem', fontSize: '1.05rem' }}
                 className="group relative flex items-center justify-center gap-3 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white font-semibold rounded-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_10px_30px_rgba(16,185,129,0.4)] hover:shadow-[0_20px_50px_rgba(16,185,129,0.6)]"
               >
@@ -138,7 +140,7 @@ export const Hero = () => {
               </button>
 
               <button
-                onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => navigate('/about')}
                 style={{ padding: '1.3rem 2.8rem', fontSize: '1.05rem' }}
                 className="group relative flex items-center justify-center font-semibold rounded-lg border-2 border-emerald-500/50 text-white hover:border-emerald-400/80 hover:bg-emerald-500/10 transition-all active:scale-95 backdrop-blur-md text-[1.05rem] hover:shadow-[0_10px_30px_rgba(16,185,129,0.2)]"
               >
@@ -173,6 +175,7 @@ export const Hero = () => {
 };
 
 export const About = () => {
+  const navigate = useNavigate();
   const features = [
     {
       icon: <FaLeaf className="w-6 h-6" />,
@@ -389,7 +392,7 @@ export const About = () => {
             </motion.div>
 
             <motion.button
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => navigate('/contact')}
               className="group relative px-8 md:px-10 py-3.5 md:py-4 rounded-full border border-emerald-500/50 bg-gradient-to-r from-emerald-500/10 to-teal-500/5 text-emerald-300 font-bold hover:text-white overflow-hidden transition-all duration-300 flex items-center gap-3 active:scale-95 text-sm md:text-base"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
