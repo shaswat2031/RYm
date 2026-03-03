@@ -1,0 +1,438 @@
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
+import { FaArrowRight, FaTimes, FaChevronDown, FaFilter, FaSortAmountDown } from 'react-icons/fa';
+import { productsData } from '../../data/data';
+
+/* ───────── helpers ───────── */
+const categoryMap = {
+  Ultron: 'Powering the Future',
+  'AI-Drive Through': 'Commute',
+  REEWS: 'Wireless Future',
+};
+
+const taglineMap = {
+  Ultron: 'Smart Energy, Smarter Future',
+  'AI-Drive Through': 'Browser-based navigation',
+  REEWS: 'Smart Home, Retrofit Compatibility',
+};
+
+const fillGrid = (data) => {
+  const rows = [];
+  while (rows.length < 12) {
+    data.forEach((p) => {
+      if (rows.length < 12) rows.push({ ...p, _key: `${p.id}-${rows.length}` });
+    });
+  }
+  return rows;
+};
+
+/* ───────── Product Card ───────── */
+const ProductCard = ({ product, onOpen, index }) => {
+  const cardRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    cardRef.current.style.setProperty('--mx', `${x}px`);
+    cardRef.current.style.setProperty('--my', `${y}px`);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.55, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -8 }}
+      className="group relative flex flex-col bg-gradient-to-b from-[#111] to-[#0c0c0c] border border-white/[0.06] rounded-[20px] overflow-hidden transition-all duration-500 hover:border-emerald-500/40 hover:shadow-[0_30px_60px_-12px_rgba(16,185,129,0.15)]"
+      style={{ willChange: 'transform' }}
+    >
+      {/* spotlight follow cursor */}
+      <div
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{
+          background: 'radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(16,185,129,0.06), transparent 40%)',
+        }}
+      />
+
+      {/* top accent line */}
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+      {/* image */}
+      <div className="relative aspect-[4/5] overflow-hidden">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
+        />
+        {/* overlay gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-transparent to-transparent opacity-60" />
+
+        {/* category pill floating on image */}
+        <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] text-zinc-300 font-medium tracking-widest uppercase opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-400">
+          {categoryMap[product.name] || 'Energy'}
+        </div>
+      </div>
+
+      {/* info */}
+      <div className="relative z-20 p-6 flex flex-col gap-3 flex-1">
+        {/* name + category */}
+        <div className="flex items-center gap-2.5">
+          <h3 className="text-white font-bold text-[1.1rem] tracking-tight">{product.name}</h3>
+          <span className="w-px h-4 bg-white/15" />
+          <span className="text-emerald-400/80 text-[11px] font-semibold tracking-wider uppercase">
+            {categoryMap[product.name] || 'Energy'}
+          </span>
+        </div>
+
+        {/* tagline */}
+        <p className="text-zinc-400 text-sm leading-relaxed font-light">
+          {taglineMap[product.name] || product.description?.slice(0, 50)}
+        </p>
+
+        {/* CTA */}
+        <button
+          onClick={() => onOpen(product)}
+          className="mt-auto self-start inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-emerald-500 text-black text-[11px] font-extrabold uppercase tracking-[0.15em] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] hover:translate-x-0.5 active:scale-95"
+        >
+          Know More <FaArrowRight className="text-[9px] -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+        </button>
+      </div>
+    </motion.div>
+  );
+};
+
+/* ───────── Contact Form ───────── */
+const ContactForm = () => {
+  const [form, setForm] = useState({ name: '', phone: '', email: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handle = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const submit = (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setTimeout(() => {
+      alert('Thank you! We will reach out to you soon.');
+      setForm({ name: '', phone: '', email: '' });
+      setSubmitting(false);
+    }, 1200);
+  };
+
+  return (
+    <section className="relative py-24 md:py-32 overflow-hidden">
+      {/* bg */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#080808] to-[#050505]" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-emerald-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-6xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+          {/* left */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.1] mb-8 tracking-tight">
+              Get In Touch<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">With Us!</span>
+            </h2>
+            <p className="text-emerald-400/80 text-sm md:text-base leading-relaxed max-w-sm font-light">
+              Begin your journey at RYM.<br />
+              Fill in your details and our team will reach out to you
+            </p>
+            {/* decorative dots */}
+            <div className="flex gap-2 mt-10">
+              {[0,1,2].map(i => (
+                <motion.div
+                  key={i}
+                  className="w-2 h-2 rounded-full bg-emerald-500/40"
+                  animate={{ opacity: [0.3, 1, 0.3] }}
+                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* right form */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="relative"
+          >
+            <div className="absolute -inset-1 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 rounded-[28px] blur-xl opacity-0 group-hover:opacity-100 pointer-events-none" />
+            <div className="relative bg-[#0f0f0f] border border-white/[0.08] rounded-[24px] p-8 sm:p-10 lg:p-12 backdrop-blur-sm shadow-2xl">
+              {/* top accent */}
+              <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+
+              <form onSubmit={submit} className="flex flex-col gap-5">
+                {[
+                  { name: 'name', type: 'text', placeholder: 'Name*' },
+                  { name: 'phone', type: 'tel', placeholder: 'Phone Number*' },
+                  { name: 'email', type: 'email', placeholder: 'Email*' },
+                ].map((field) => (
+                  <div key={field.name} className="relative group/input">
+                    <input
+                      type={field.type}
+                      name={field.name}
+                      value={form[field.name]}
+                      onChange={handle}
+                      required
+                      placeholder={field.placeholder}
+                      className="w-full px-5 py-4 bg-white border-2 border-zinc-200 rounded-xl text-black text-sm font-medium placeholder-zinc-400 outline-none focus:border-emerald-500 focus:shadow-[0_0_0_3px_rgba(16,185,129,0.1)] transition-all duration-300"
+                    />
+                  </div>
+                ))}
+
+                <motion.button
+                  type="submit"
+                  disabled={submitting}
+                  whileHover={{ scale: submitting ? 1 : 1.02 }}
+                  whileTap={{ scale: submitting ? 1 : 0.97 }}
+                  className="relative mt-2 flex items-center justify-center gap-2 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold text-sm uppercase tracking-[0.15em] disabled:opacity-60 transition-all duration-300 overflow-hidden group/btn hover:shadow-[0_12px_30px_rgba(16,185,129,0.35)]"
+                >
+                  <div className="absolute inset-0 bg-white/10 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
+                  <span className="relative z-10">{submitting ? 'Sending...' : 'Submit'}</span>
+                </motion.button>
+
+                <p className="text-[10px] text-zinc-500 leading-relaxed mt-1">
+                  By clicking on "Submit" you are agreeing to our{' '}
+                  <span className="text-emerald-400 underline cursor-pointer hover:text-emerald-300 transition-colors">Privacy Policy</span>{' '}
+                  and are allowing us (RYM Energy) and our service partners to get in touch with you.
+                </p>
+              </form>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ───────── Filter Pill ───────── */
+const FilterPill = ({ label, active, onClick }) => (
+  <button
+    onClick={onClick}
+    className={`relative px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 border overflow-hidden ${
+      active
+        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.15)]'
+        : 'border-white/[0.08] text-zinc-500 hover:text-zinc-200 hover:border-white/20 hover:bg-white/[0.03]'
+    }`}
+  >
+    {active && (
+      <motion.div
+        layoutId="activeFilter"
+        className="absolute inset-0 bg-emerald-500/10 rounded-full"
+        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+      />
+    )}
+    <span className="relative z-10">{label}</span>
+  </button>
+);
+
+/* ───────── Main Page ───────── */
+const ProductsPage = () => {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [filter, setFilter] = useState('All');
+  const [filterOpen, setFilterOpen] = useState(false);
+
+  const cards = fillGrid(productsData);
+  const filteredCards =
+    filter === 'All'
+      ? cards
+      : cards.filter((p) => (categoryMap[p.name] || '') === filter);
+
+  const categories = ['All', 'Powering the Future', 'Commute', 'Wireless Future'];
+
+  return (
+    <>
+      {/* ── Product Grid Section ── */}
+      <section className="relative bg-[#060606] pt-28 pb-20 md:pt-36 md:pb-28 min-h-screen overflow-hidden">
+        {/* ambient bg */}
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-emerald-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[400px] bg-teal-500/[0.02] rounded-full blur-[120px] pointer-events-none" />
+        
+        {/* grid pattern */}
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)',
+          backgroundSize: '80px 80px'
+        }} />
+
+        <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-[1400px]">
+
+          {/* ── Header ── */}
+          <div className="mb-16 md:mb-20">
+            {/* title */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="text-center mb-12"
+            >
+              <motion.h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.05]">
+                Future of energy
+                <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500">
+                  starter kit
+                </span>
+              </motion.h1>
+            </motion.div>
+
+            {/* toolbar row */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex flex-col md:flex-row items-center justify-between gap-6"
+            >
+              {/* filter side */}
+              <div className="flex items-center gap-3 flex-wrap">
+                <button
+                  onClick={() => setFilterOpen(!filterOpen)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/[0.08] rounded-xl text-zinc-400 text-xs font-semibold uppercase tracking-wider hover:border-white/20 hover:text-zinc-200 transition-all duration-300 bg-white/[0.02] backdrop-blur-sm"
+                >
+                  <FaFilter className="text-[9px] text-emerald-500" />
+                  Filter
+                  <FaChevronDown className={`text-[8px] transition-transform duration-300 ${filterOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                <AnimatePresence>
+                  {filterOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -10 }}
+                      className="flex gap-2 flex-wrap"
+                    >
+                      {categories.map((cat) => (
+                        <FilterPill
+                          key={cat}
+                          label={cat}
+                          active={filter === cat}
+                          onClick={() => setFilter(cat)}
+                        />
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* always-visible pills on desktop */}
+                <div className="hidden md:flex gap-2">
+                  {!filterOpen && categories.map((cat) => (
+                    <FilterPill
+                      key={cat}
+                      label={cat}
+                      active={filter === cat}
+                      onClick={() => setFilter(cat)}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* relevance */}
+              <button className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/[0.08] rounded-xl text-zinc-400 text-xs font-semibold uppercase tracking-wider hover:border-white/20 hover:text-zinc-200 transition-all duration-300 bg-white/[0.02] backdrop-blur-sm">
+                <FaSortAmountDown className="text-[9px] text-emerald-500" />
+                Relevance
+                <FaChevronDown className="text-[8px]" />
+              </button>
+            </motion.div>
+          </div>
+
+          {/* ── Cards Grid ── */}
+          <motion.div
+            layout
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredCards.map((product, index) => (
+                <ProductCard
+                  key={product._key}
+                  product={product}
+                  index={index}
+                  onOpen={setSelectedProduct}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Divider ── */}
+      <div className="h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+
+      {/* ── Contact Section ── */}
+      <ContactForm />
+
+      {/* ── Product Detail Modal ── */}
+      <AnimatePresence>
+        {selectedProduct && (
+          <motion.div
+            className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 z-[1000]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProduct(null)}
+          >
+            <motion.div
+              className="relative bg-gradient-to-b from-[#111] to-[#0a0a0a] border border-white/[0.08] rounded-[28px] max-w-[850px] w-full max-h-[90vh] overflow-y-auto shadow-[0_40px_80px_rgba(0,0,0,0.8),0_0_60px_rgba(16,185,129,0.1)]"
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* top accent */}
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent rounded-t-[28px]" />
+
+              <button
+                className="absolute top-5 right-5 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full w-10 h-10 flex items-center justify-center cursor-pointer text-white text-sm z-10 transition-all duration-200 hover:bg-emerald-500 hover:text-black hover:scale-110 hover:border-emerald-500"
+                onClick={() => setSelectedProduct(null)}
+              >
+                <FaTimes />
+              </button>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+                <div className="relative overflow-hidden rounded-tl-[28px] rounded-bl-none md:rounded-bl-[28px] rounded-tr-[28px] md:rounded-tr-none">
+                  <img
+                    src={selectedProduct.image}
+                    alt={selectedProduct.name}
+                    className="w-full h-full object-cover min-h-[300px]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/30" />
+                </div>
+                <div className="flex flex-col justify-center gap-5 p-8 md:p-10 lg:p-12">
+                  <span className="inline-flex items-center gap-2 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    {categoryMap[selectedProduct.name] || 'Energy'}
+                  </span>
+                  <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight">
+                    {selectedProduct.name}
+                  </h2>
+                  <div className="w-12 h-[2px] bg-gradient-to-r from-emerald-500 to-transparent" />
+                  <p className="text-sm md:text-[15px] leading-[1.8] text-zinc-400 font-light">
+                    {selectedProduct.description}
+                  </p>
+                  <button
+                    onClick={() => setSelectedProduct(null)}
+                    className="self-start mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-black text-xs font-bold uppercase tracking-[0.15em] hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] transition-all duration-300 active:scale-95"
+                  >
+                    Close <FaTimes className="text-[9px]" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default ProductsPage;
