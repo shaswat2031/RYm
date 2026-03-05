@@ -1,34 +1,32 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Homepage from './pages/Home/Homepage';
-import AboutPage from './pages/About/AboutPage';
-import ProductsPage from './pages/Products/ProductsPage';
-import ProjectsPage from './pages/Projects/ProjectsPage';
-import TestimonialsPage from './pages/Testimonials/TestimonialsPage';
-import ContactPage from './pages/Contact/ContactPage';
+import Hero from './sections/Hero';
+import About from './sections/About';
+import Products from './sections/Products';
+import Achievements from './sections/Achievements';
+import Projects from './sections/Projects';
+import Testimonials from './sections/Testimonials';
+import Contact from './sections/Contact';
 import { ThemeProvider } from './context/ThemeContext';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 function App() {
   return (
     <ThemeProvider>
-      <Router>
-        <div className="min-h-screen bg-black text-white">
-          <Navbar />
-          <main>
-            <Routes>
-              <Route path="/" element={<Homepage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/testimonials" element={<TestimonialsPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </Router>
+      <div className="min-h-screen bg-black text-white">
+        <Navbar />
+        <main
+        >
+          <Hero />
+          <About />
+          <Products />
+          <Achievements />
+          <Projects />
+          <Testimonials />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </ThemeProvider>
   );
 }
