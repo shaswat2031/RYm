@@ -1,11 +1,12 @@
-import React from 'react'
+import React from 'react';
+import Contact from '../../sections/Contact';
 
 const ContactPage = () => {
   return (
-    <div>
-      
+    <div className="pt-20">
+      <Contact />
     </div>
-  )
-}
+  );
+};
 
-export default ContactPage
+export default ContactPage;
