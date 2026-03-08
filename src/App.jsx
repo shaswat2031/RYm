@@ -7,6 +7,7 @@ import ProductsPage from './pages/Products/ProductsPage';
 import ProjectsPage from './pages/Projects/ProjectsPage';
 import TestimonialsPage from './pages/Testimonials/TestimonialsPage';
 import ContactPage from './pages/Contact/ContactPage';
+import CareersPage from './pages/Careers/CareersPage';
 import { ThemeProvider } from './context/ThemeContext';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -24,6 +25,7 @@ function App() {
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/testimonials" element={<TestimonialsPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/careers" element={<CareersPage />} />
             </Routes>
           </main>
           <Footer />
