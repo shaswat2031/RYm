@@ -13,6 +13,7 @@ import Contact from './sections/Contact';
 import AboutPage from './pages/About/AboutPage';
 import ProductsPage from './pages/Products/ProductsPage';
 import ContactPage from './pages/Contact/ContactPage';
+import CareersPage from './pages/Careers/CareersPage';
 import { ThemeProvider } from './context/ThemeContext';
 
 const ScrollToTop = () => {
@@ -39,19 +40,23 @@ const Home = () => (
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-black text-white selection:bg-emerald-500/30 selection:text-emerald-400">
-        <ScrollToTop />
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/products" element={<ProductsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <Router>
+        <div className="min-h-screen bg-black text-white">
+          <Navbar />
+          <main>
+            <Routes>
+              <Route path="/" element={<Homepage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/products" element={<ProductsPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/testimonials" element={<TestimonialsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/careers" element={<CareersPage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
     </ThemeProvider>
   );
 }
