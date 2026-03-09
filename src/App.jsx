@@ -1,15 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Hero from './sections/Hero';
-import About from './sections/About';
-import Features from './sections/Features';
-import Products from './sections/Products';
-import Achievements from './sections/Achievements';
-import Projects from './sections/Projects';
-import Testimonials from './sections/Testimonials';
-import Contact from './sections/Contact';
+import LoadingScreen from './components/LoadingScreen';
+import Homepage from './pages/Home/Homepage';
 import AboutPage from './pages/About/AboutPage';
 import ProductsPage from './pages/Products/ProductsPage';
 import ContactPage from './pages/Contact/ContactPage';
@@ -26,37 +21,45 @@ const ScrollToTop = () => {
   return null;
 };
 
-const Home = () => (
-  <>
-    <Hero />
-    <About />
-    <Features />
-    <Achievements />
-    <Products />
-    <Projects />
-    <Testimonials />
-    <Contact />
-  </>
-);
-
 function App() {
+  const [loading, setLoading] = useState(true);
+
+  const handleLoadingFinished = () => {
+    setLoading(false);
+  };
+
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-black text-white">
-        <Navbar />
-        <main>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/products" element={<ProductsPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/testimonials" element={<TestimonialsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/careers" element={<CareersPage />} />
-          </Routes>
-        </main>
-        <Footer />
+      <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500/30 selection:text-emerald-300">
+        <AnimatePresence mode="wait">
+          {loading && (
+            <LoadingScreen key="loader" onFinished={handleLoadingFinished} />
+          )}
+        </AnimatePresence>
+
+        {!loading && (
+          <motion.div
+            key="content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <Navbar />
+            <main className="relative">
+              <ScrollToTop />
+              <Routes>
+                <Route path="/" element={<Homepage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/testimonials" element={<TestimonialsPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/careers" element={<CareersPage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </motion.div>
+        )}
       </div>
     </ThemeProvider>
   );

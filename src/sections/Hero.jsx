@@ -76,22 +76,7 @@ const Hero = () => {
                     {/* Flex Container for Guaranteed Spacing */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', alignItems: 'flex-start' }}>
 
-                        {/* Glassmorphic Badge */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                            style={{ padding: '0.75rem 1.5rem', marginBottom: '1.5rem' }}
-                            className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-emerald-500/10 to-teal-500/5 border border-emerald-500/30 backdrop-blur-xl shadow-2xl hover:border-emerald-500/50 transition-all duration-300"
-                        >
-                            <div className="relative flex h-3 w-3">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.9)]"></span>
-                            </div>
-                            <span className="text-emerald-300 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase">
-                                Next-Generation Energy
-                            </span>
-                        </motion.div>
+
 
                         {/* Headline with Typewriter */}
                         <motion.h1
@@ -129,21 +114,180 @@ const Hero = () => {
                         >
                             <button
                                 onClick={() => navigate('/contact')}
-                                style={{ padding: '1.3rem 2.8rem', fontSize: '1.05rem' }}
-                                className="group relative flex items-center justify-center gap-3 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white font-semibold rounded-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_10px_30px_rgba(16,185,129,0.4)] hover:shadow-[0_20px_50px_rgba(16,185,129,0.6)]"
+                                className="group flex w-[170px] h-[55px] bg-zinc-900 rounded-[40px] shadow-[0_5px_15px_rgba(16,185,129,0.2)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300"
                             >
-                                <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
-                                <span className="relative z-10">Get Started</span>
-                                <FaArrowRight className="relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
+                                <span className="w-[calc(170px-45px)] h-full flex items-center justify-center text-white text-[1rem] font-semibold tracking-[1.2px] uppercase">
+                                    Let's go!
+                                </span>
+                                <span className="w-[45px] h-[45px] bg-emerald-500 flex items-center justify-center rounded-full border-[3px] border-zinc-900">
+                                    <svg
+                                        width="16"
+                                        height="19"
+                                        viewBox="0 0 16 19"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        className="transition-all duration-[1.5s] group-hover:animate-[arrow_1s_linear_infinite]"
+                                    >
+                                        <circle cx="1.61321" cy="1.61321" r="1.5" fill="black"></circle>
+                                        <circle cx="5.73583" cy="1.61321" r="1.5" fill="black"></circle>
+                                        <circle cx="5.73583" cy="5.5566" r="1.5" fill="black"></circle>
+                                        <circle cx="9.85851" cy="5.5566" r="1.5" fill="black"></circle>
+                                        <circle cx="9.85851" cy="9.5" r="1.5" fill="black"></circle>
+                                        <circle cx="13.9811" cy="9.5" r="1.5" fill="black"></circle>
+                                        <circle cx="5.73583" cy="13.4434" r="1.5" fill="black"></circle>
+                                        <circle cx="9.85851" cy="13.4434" r="1.5" fill="black"></circle>
+                                        <circle cx="1.61321" cy="17.3868" r="1.5" fill="black"></circle>
+                                        <circle cx="5.73583" cy="17.3868" r="1.5" fill="black"></circle>
+                                    </svg>
+                                </span>
+                                <style>
+                                    {`
+                                        @keyframes arrow {
+                                            0% {
+                                                opacity: 0;
+                                                margin-left: 0px;
+                                            }
+                                            100% {
+                                                opacity: 1;
+                                                margin-left: 10px;
+                                            }
+                                        }
+                                    `}
+                                </style>
                             </button>
 
-                            <button
-                                onClick={() => navigate('/about')}
-                                style={{ padding: '1.3rem 2.8rem', fontSize: '1.05rem' }}
-                                className="group relative flex items-center justify-center font-semibold rounded-lg border-2 border-emerald-500/50 text-white hover:border-emerald-400/80 hover:bg-emerald-500/10 transition-all active:scale-95 backdrop-blur-md text-[1.05rem] hover:shadow-[0_10px_30px_rgba(16,185,129,0.2)]"
-                            >
-                                <span className="relative z-10">Explore Solutions</span>
-                            </button>
+                            <div className="btn-container-2" onClick={() => navigate('/about')}>
+                                <div className="btn-drawer-2 transition-top-2">discover</div>
+                                <div className="btn-drawer-2 transition-bottom-2">innovations</div>
+
+                                <button className="btn-2">
+                                    <span className="btn-text-2">Explore Solutions</span>
+                                </button>
+
+                                <svg className="btn-corner-2" xmlns="http://www.w3.org/2000/svg" viewBox="-1 1 32 32">
+                                    <path d="M32,32C14.355,32,0,17.645,0,0h.985c0,17.102,13.913,31.015,31.015,31.015v.985Z"></path>
+                                </svg>
+                                <svg className="btn-corner-2" xmlns="http://www.w3.org/2000/svg" viewBox="-1 1 32 32">
+                                    <path d="M32,32C14.355,32,0,17.645,0,0h.985c0,17.102,13.913,31.015,31.015,31.015v.985Z"></path>
+                                </svg>
+                                <svg className="btn-corner-2" xmlns="http://www.w3.org/2000/svg" viewBox="-1 1 32 32">
+                                    <path d="M32,32C14.355,32,0,17.645,0,0h.985c0,17.102,13.913,31.015,31.015,31.015v.985Z"></path>
+                                </svg>
+                                <svg className="btn-corner-2" xmlns="http://www.w3.org/2000/svg" viewBox="-1 1 32 32">
+                                    <path d="M32,32C14.355,32,0,17.645,0,0h.985c0,17.102,13.913,31.015,31.015,31.015v.985Z"></path>
+                                </svg>
+
+                                <style>
+                                    {`
+                                        .btn-container-2 {
+                                            --btn-color: #047857;
+                                            --btn-hover: #10b981;
+                                            --corner-color: rgba(16, 185, 129, 0.4);
+                                            --corner-dist: 22px;
+                                            --corner-multiplier: 1.3;
+                                            --timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                                            --duration: 400ms;
+                                            position: relative;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            cursor: pointer;
+                                            margin-left: 1rem;
+                                        }
+                                        .btn-2 {
+                                            position: relative;
+                                            min-width: 180px;
+                                            min-height: 55px;
+                                            border-radius: 12px;
+                                            border: 1px solid rgba(16, 185, 129, 0.3);
+                                            padding: 0.25em 1em;
+                                            background: linear-gradient(rgba(255,255,255,0.05), rgba(0,0,0,0.1)), var(--btn-color);
+                                            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                                            transition: transform var(--duration) var(--timing-function), filter var(--duration) var(--timing-function);
+                                            z-index: 2;
+                                            cursor: pointer;
+                                        }
+                                        .btn-drawer-2 {
+                                            position: absolute;
+                                            display: flex;
+                                            justify-content: center;
+                                            min-height: 28px;
+                                            border-radius: 12px;
+                                            border: none;
+                                            padding: 0.25em 1.2em;
+                                            font-size: 0.75rem;
+                                            font-weight: 700;
+                                            text-transform: uppercase;
+                                            letter-spacing: 0.1em;
+                                            color: #050505;
+                                            background: var(--btn-hover);
+                                            opacity: 0;
+                                            transition: transform calc(0.5 * var(--duration)) ease, opacity calc(0.5 * var(--duration)) ease;
+                                            filter: blur(2px);
+                                            z-index: 1;
+                                        }
+                                        .transition-top-2 { top: 0; left: 0; border-radius: 12px 12px 0 0; align-items: start; }
+                                        .transition-bottom-2 { bottom: 0; right: 0; border-radius: 0 0 12px 12px; align-items: end; }
+                                        .btn-text-2 {
+                                            display: inline-block;
+                                            font-size: 1rem;
+                                            font-weight: 600;
+                                            color: #fff;
+                                            transition: transform var(--duration) var(--timing-function);
+                                        }
+                                        .btn-corner-2 {
+                                            position: absolute;
+                                            width: 24px;
+                                            fill: none;
+                                            stroke: var(--corner-color);
+                                            stroke-width: 3px;
+                                            transition: transform var(--duration) var(--timing-function), filter var(--duration) var(--timing-function);
+                                            pointer-events: none;
+                                        }
+                                        .btn-corner-2:nth-of-type(1) { top: 0; left: 0; transform: translate(calc(-1 * var(--corner-dist)), calc(-1 * var(--corner-dist))) rotate(90deg); }
+                                        .btn-corner-2:nth-of-type(2) { top: 0; right: 0; transform: translate(var(--corner-dist), calc(-1 * var(--corner-dist))) rotate(180deg); }
+                                        .btn-corner-2:nth-of-type(3) { bottom: 0; right: 0; transform: translate(var(--corner-dist), var(--corner-dist)) rotate(-90deg); }
+                                        .btn-corner-2:nth-of-type(4) { bottom: 0; left: 0; transform: translate(calc(-1 * var(--corner-dist)), var(--corner-dist)) rotate(0deg); }
+
+                                        .btn-container-2:hover .btn-2 {
+                                            transform: scale(1.05);
+                                            filter: drop-shadow(0 10px 15px rgba(16,185,129,0.3));
+                                        }
+                                        .btn-container-2:hover .transition-top-2 {
+                                            transform: translateY(-24px) rotateZ(-3deg);
+                                            filter: blur(0px);
+                                            opacity: 1;
+                                        }
+                                        .btn-container-2:hover .transition-bottom-2 {
+                                            transform: translateY(24px) rotateZ(3deg);
+                                            filter: blur(0px);
+                                            opacity: 1;
+                                        }
+                                        .btn-container-2:hover .btn-text-2 {
+                                            transform: scale(1.05);
+                                        }
+                                        .btn-container-2:hover {
+                                            --corner-color: rgba(52, 211, 153, 0.8);
+                                        }
+                                        .btn-container-2:hover .btn-corner-2:first-of-type {
+                                            transform: translate(calc(-1 * var(--corner-multiplier) * var(--corner-dist)), calc(-1 * var(--corner-multiplier) * var(--corner-dist))) rotate(90deg);
+                                            filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                        }
+                                        .btn-container-2:hover .btn-corner-2:nth-of-type(2) {
+                                            transform: translate(calc(var(--corner-multiplier) * var(--corner-dist)), calc(-1 * var(--corner-multiplier) * var(--corner-dist))) rotate(180deg);
+                                            filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                        }
+                                        .btn-container-2:hover .btn-corner-2:nth-of-type(3) {
+                                            transform: translate(calc(var(--corner-multiplier) * var(--corner-dist)), calc(var(--corner-multiplier) * var(--corner-dist))) rotate(-90deg);
+                                            filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                        }
+                                        .btn-container-2:hover .btn-corner-2:nth-of-type(4) {
+                                            transform: translate(calc(-1 * var(--corner-multiplier) * var(--corner-dist)), calc(var(--corner-multiplier) * var(--corner-dist))) rotate(0deg);
+                                            filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                        }
+                                    `}
+                                </style>
+                            </div>
                         </motion.div>
                     </div>
                 </div>
