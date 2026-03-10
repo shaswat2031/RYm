@@ -12,6 +12,7 @@ const Footer = () => {
       links: [
         { name: 'About Us', href: '/about' },
         { name: 'Our Projects', href: '/projects' },
+        { name: 'Achievements', href: '/achievements' },
         { name: 'Testimonials', href: '/testimonials' },
             { name: 'Careers', href: '/careers' },
         { name: 'Contact', href: '/contact' }

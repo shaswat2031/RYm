@@ -11,6 +11,7 @@ import ContactPage from './pages/Contact/ContactPage';
 import CareersPage from './pages/Careers/CareersPage';
 import ProjectsPage from './pages/Projects/ProjectsPage';
 import TestimonialsPage from './pages/Testimonials/TestimonialsPage';
+import AchievementsPage from './pages/Achievements/AchievementsPage';
 import { ThemeProvider } from './context/ThemeContext';
 
 const ScrollToTop = () => {
@@ -53,6 +54,7 @@ function App() {
                 <Route path="/products" element={<ProductsPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/testimonials" element={<TestimonialsPage />} />
+                <Route path="/achievements" element={<AchievementsPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/careers" element={<CareersPage />} />
               </Routes>
