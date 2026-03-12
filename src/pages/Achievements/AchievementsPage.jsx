@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 import { testimonialsData } from '../../data/data';
 
 const AchievementsPage = () => {
@@ -106,41 +107,75 @@ const AchievementsPage = () => {
         </div>
       </section>
 
-      <section className="relative border-t border-white/10 py-20">
-        <div className="mx-auto flex max-w-[1300px] flex-col items-center gap-10 px-4 md:px-8">
-          <div className="space-y-4 text-center">
-            <h2 className="text-4xl font-semibold leading-tight">Get In Touch With Us!</h2>
-            <p className="mx-auto max-w-xl text-xl italic text-white/70">
-              Begin your journey at RYM. Fill in your details and our team will reach out to you.
-            </p>
-          </div>
+      <section className="relative border-t border-white/10 py-16 md:py-20">
+        <div className="mx-auto grid max-w-[1300px] grid-cols-1 items-start gap-10 px-4 md:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
+          >
+            <div className="space-y-4">
+              <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Get In Touch With Us!</h2>
+              <p className="max-w-[560px] text-base italic leading-relaxed text-white/80 md:text-xl md:leading-relaxed">
+                Begin your journey at RYM. Fill in your details and our team will reach out to you.
+              </p>
+            </div>
 
-          <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-4 border border-white/10 bg-white/5 p-8">
+            <div className="space-y-4 pt-1 text-white/95">
+              <div className="flex items-center gap-4 text-base md:text-lg">
+                <FaMapMarkerAlt className="text-emerald-400" />
+                <span>Gurugram, NCR, India</span>
+              </div>
+              <div className="flex items-center gap-4 text-base md:text-lg">
+                <FaPhoneAlt className="text-emerald-400" />
+                <a href="tel:+918200055645" className="transition hover:text-emerald-300">
+                  +91-82000-55645
+                </a>
+              </div>
+              <div className="flex items-center gap-4 text-base md:text-lg">
+                <FaEnvelope className="text-emerald-400" />
+                <a href="mailto:contact@rym-grenergy.com" className="break-all transition hover:text-emerald-300">
+                  contact@rym-grenergy.com
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="w-full space-y-4 border border-white/15 bg-[#0b0c14] p-5 md:p-7"
+          >
             <input
               type="text"
               placeholder="Name*"
-              className="w-full border border-white/20 bg-white px-4 py-3 text-black outline-none transition focus:border-emerald-500"
+              className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
             />
             <input
               type="text"
               placeholder="Phone Number*"
-              className="w-full border border-white/20 bg-white px-4 py-3 text-black outline-none transition focus:border-emerald-500"
+              className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
             />
             <input
               type="email"
               placeholder="Email*"
-              className="w-full border border-white/20 bg-white px-4 py-3 text-black outline-none transition focus:border-emerald-500"
+              className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
             />
             <button
               type="submit"
-              className="w-full bg-emerald-400 px-4 py-3 font-semibold text-black transition hover:bg-emerald-300"
+              className="w-full bg-emerald-400 px-4 py-3 text-base font-semibold text-black transition hover:bg-emerald-300 md:text-lg"
             >
               Submit
             </button>
-            <p className="text-xs text-white/45">
-              By clicking on "Submit" you are agreeing to our Privacy Policy and allowing us and our service partners to get in touch with you.
+            <p className="pt-2 text-xs leading-relaxed text-white/40 md:text-sm">
+              By clicking on "Submit" you are agreeing to our Privacy Policy and are allowing us (RYM Energy) and our service partners to get in touch with you.
             </p>
-          </form>
+          </motion.form>
         </div>
       </section>
 
