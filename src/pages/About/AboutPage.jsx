@@ -20,7 +20,7 @@ const leaders = [
   {
     name: 'Yograj Rundhanker',
     role: 'Founder & CEO',
-    text: 'Specializes in AI/ML and IoT innovations for sustainability, leading projects like Ultron, AI Drive Through, and Rezonix to enhance efficiency and eco-friendly technology.',
+    text: 'Specializes in AI/ML and IOT innovations for Sustainability, leading projects like Ultron, AI Drive Through, and Rezonix to enhance efficiency and eco-friendly technology.',
     image: leaderOne,
   },
   {
