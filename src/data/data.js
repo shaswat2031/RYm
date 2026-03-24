@@ -6,6 +6,13 @@ import journeyImage from '../assets/images/image.png';
 import productGeneral1 from '../assets/images/product.jpeg';
 import productGeneral2 from '../assets/images/product (1).jpeg';
 import evCharging from '../assets/images/EV_Charging.jpeg';
+import achievementNrl5thPrize from '../assets/images/achievement_nrl_5th_prize.jpg';
+import achievementNrlAwardCeremony from '../assets/images/achievement_nrl_award_ceremony.jpg';
+import achievementNrlGroupPhoto from '../assets/images/achievement_nrl_group_photo.jpg';
+import achievementParulHackverse from '../assets/images/achievement_parul_hackverse.jpg';
+import achievementLeadThirdPrize from '../assets/images/achievement_lead_3rd_prize.jpg';
+import achievementKpitGoldAward from '../assets/images/achievement_kpit_gold_award.jpg';
+import achievementIitRoorkeeGrant from '../assets/images/achievement_iit_roorkee_grant.jpg';
 import testimonial1 from '../assets/images/testimonials.jpeg';
 import testimonial2 from '../assets/images/testimonials.jpg';
 import testimonial3 from '../assets/images/testimonials (1).jpg';
@@ -70,6 +77,93 @@ export const achievementsData = [
   },
   {
     id: 5,
+    category: 'Innovation',
+    title: 'AI-powered inverters, and IOT automation devices',
+    description: 'Next-generation smart energy solutions',
+    image: evCharging
+  }
+];
+
+export const achievementsPageData = [
+  {
+    id: 1,
+    category: 'Award',
+    title: '5th Prize - NRL Clean Energy Hackathon',
+    description: 'Recognized at the NRL Clean Energy Hackathon for our innovation-led energy solution.',
+    image: achievementNrl5thPrize
+  },
+  {
+    id: 2,
+    category: 'Award Ceremony',
+    title: 'NRL Clean Energy Hackathon - Winners Circle',
+    description: 'Celebrating with fellow teams and mentors at the official award ceremony.',
+    image: achievementNrlAwardCeremony
+  },
+  {
+    id: 3,
+    category: 'Team Milestone',
+    title: 'NRL Hackathon Team Group Photo',
+    description: 'A proud team moment captured with participants, organizers, and jury members.',
+    image: achievementNrlGroupPhoto
+  },
+  {
+    id: 4,
+    category: 'Winner',
+    title: 'Parul Hack Verse Validation Ceremony',
+    description: 'Our team receiving recognition during the Hack Verse validation ceremony.',
+    image: achievementParulHackverse
+  },
+  {
+    id: 5,
+    category: '3rd Prize',
+    title: 'LEAD 2.0 Autonomous Challenge',
+    description: 'Won third prize for impactful performance in the LEAD autonomous innovation event.',
+    image: achievementLeadThirdPrize
+  },
+  {
+    id: 6,
+    category: 'Gold Award',
+    title: 'KPIT Sparkle Gold Award',
+    description: 'Secured the Gold Award at KPIT Sparkle for breakthrough sustainable technology.',
+    image: achievementKpitGoldAward
+  },
+  {
+    id: 7,
+    category: 'Grant',
+    title: 'DST-NIDHI PRAYAS Grant - IIT Roorkee',
+    description: 'Selected for the DST-NIDHI PRAYAS grant support from TIDES IIT Roorkee.',
+    image: achievementIitRoorkeeGrant
+  },
+  {
+    id: 8,
+    category: 'Recognition',
+    title: 'Gold Award at KPIT SPARKLE',
+    description: 'Honored for innovation in sustainable technology and smart energy systems, driving the future of green innovation.',
+    image: achievementImage
+  },
+  {
+    id: 9,
+    category: 'Multiple Awards',
+    title: 'Journey of Success & Recognition',
+    description: 'Award-winning team recognized across multiple competitions and innovation challenges for excellence and impact.',
+    image: journeyImage
+  },
+  {
+    id: 10,
+    category: 'Awards',
+    title: 'A Journey of Stellar Success',
+    description: 'Multiple recognitions for excellence in renewable energy solutions',
+    image: productGeneral1
+  },
+  {
+    id: 11,
+    category: 'Blog',
+    title: 'Everything You Need To Know About ULTRON',
+    description: 'Deep dive into our revolutionary energy management platform',
+    image: productUltron
+  },
+  {
+    id: 12,
     category: 'Innovation',
     title: 'AI-powered inverters, and IOT automation devices',
     description: 'Next-generation smart energy solutions',

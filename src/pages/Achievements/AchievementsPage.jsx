@@ -2,10 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
-import { testimonialsData } from '../../data/data';
+import { achievementsPageData } from '../../data/data';
+import journeyImage from '../../assets/images/image.png';
+import achievementNrl5thPrize from '../../assets/images/achievement_nrl_5th_prize.jpg';
+import achievementKpitGoldAward from '../../assets/images/achievement_kpit_gold_award.jpg';
 
 const AchievementsPage = () => {
-  const mediaCards = [...testimonialsData, ...testimonialsData.slice(0, 3)].map((item, index) => ({
+  const mediaCards = achievementsPageData.map((item, index) => ({
     ...item,
     id: `${item.id}-${index}`
   }));
@@ -57,16 +60,16 @@ const AchievementsPage = () => {
               whileHover={{ y: -6 }}
               className="mb-6 break-inside-avoid overflow-hidden border border-emerald-400/20 bg-[#111217] shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
             >
-              <div className="mx-5 mt-5 h-52 border border-black/40 bg-[#c8c8c8]" aria-hidden="true" />
+              <div className="mx-5 mt-5 h-52 overflow-hidden border border-black/40 bg-[#0f1117]">
+                <img src={item.image} alt={item.title} className="h-full w-full object-cover" loading="lazy" />
+              </div>
 
               <div className="space-y-2 p-5">
                 <div className="flex items-center justify-between text-xs text-white/55">
-                  <span className="font-semibold text-emerald-400">{item.company}</span>
-                  <span>{item.date}</span>
+                  <span className="font-semibold text-emerald-400">{item.category}</span>
                 </div>
-                <h3 className="text-xl font-semibold leading-tight">{item.name}</h3>
-                <p className="text-sm font-medium text-white/80">{item.position}</p>
-                <p className="text-sm italic leading-relaxed text-white/60">{item.content}</p>
+                <h3 className="text-xl font-semibold leading-tight">{item.title}</h3>
+                <p className="text-sm italic leading-relaxed text-white/60">{item.description}</p>
               </div>
             </motion.article>
           ))}
@@ -97,12 +100,30 @@ const AchievementsPage = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative h-[320px] w-full"
+            className="relative h-[360px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f14] p-3 md:h-[420px]"
           >
-            <div className="absolute right-8 top-0 h-56 w-72 bg-white/8" />
-            <div className="absolute bottom-3 left-0 h-56 w-44 bg-white/12" />
-            <div className="absolute bottom-10 right-0 h-40 w-56 bg-white/12" />
-            <div className="absolute -bottom-20 left-1/2 h-10 w-64 -translate-x-1/2 bg-white/10" />
+            <img
+              src={journeyImage}
+              alt="Journey of success and recognition"
+              className="h-full w-full rounded-xl object-cover"
+              loading="lazy"
+            />
+            <div className="absolute -bottom-2 left-3 w-[42%] max-w-[220px] overflow-hidden rounded-xl border border-white/20 shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+              <img
+                src={achievementKpitGoldAward}
+                alt="Gold award moment"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="absolute right-3 top-4 w-[38%] max-w-[190px] overflow-hidden rounded-xl border border-white/20 shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+              <img
+                src={achievementNrl5thPrize}
+                alt="NRL hackathon recognition"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
           </motion.div>
         </div>
       </section>

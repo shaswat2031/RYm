@@ -7,9 +7,9 @@ import {
   FaEnvelope,
   FaArrowUp,
 } from 'react-icons/fa';
-import leaderOne from '../../assets/images/testimonials.jpg';
-import leaderTwo from '../../assets/images/testimonials (1).jpg';
-import leaderThree from '../../assets/images/testimonials (2).jpg';
+import leaderOne from '../../assets/images/YR.png';
+import leaderTwo from '../../assets/images/AryanSani.png';
+import leaderThree from '../../assets/images/image copy.png';
 import collageOne from '../../assets/images/Section_Image.jpeg';
 import collageTwo from '../../assets/images/Achievement_Image.png';
 import collageThree from '../../assets/images/Processors.jpeg';
@@ -31,8 +31,8 @@ const leaders = [
   },
   {
     name: 'Khushi Minda',
-    role: 'VP, Product Development',
-    text: 'Specializes in electronics, leading the design and innovation of smart energy systems, IoT devices, and advanced automation solutions for enhanced efficiency and sustainability.',
+    role: 'VP, Prod. Dev',
+    text: 'Specializes in Electronics, leading the design and innovation of smart energy systems, IoT devices, and advanced automation solutions for enhanced efficiency and sustainability.',
     image: leaderThree,
   },
 ];
@@ -66,40 +66,33 @@ const AboutPage = () => {
               <div className="lg:col-span-11">
                 {/* First Leader - Yograj Rundhanker */}
                 <motion.article
-                  className="max-w-sm mx-auto mb-12"
+                  className="flex flex-col items-center mb-16 max-w-2xl mx-auto"
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
                 >
-                  <motion.div
-                    className="relative overflow-hidden group cursor-pointer"
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <img
-                      src={leaders[0].image}
-                      alt={leaders[0].name}
-                      className="w-full h-64 object-cover transition-all duration-500 group-hover:brightness-110"
-                    />
+                  <div className="flex flex-row items-end gap-6 md:gap-8 mb-6 ml-[-2rem] md:ml-0">
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-emerald-400/80 transition-all duration-500 group-hover:bg-emerald-400/90"></div>
-                    <motion.div
-                      className="absolute bottom-4 right-4 text-right"
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.3 }}
+                      className="relative w-48 h-56 md:w-56 md:h-64 overflow-hidden group cursor-pointer bg-zinc-200"
+                      whileHover={{ scale: 1.02 }}
+                      transition={{ duration: 0.3 }}
                     >
-                      <h3 className="text-lg font-medium text-white group-hover:text-emerald-200 transition-colors duration-300">{leaders[0].name}</h3>
-                      <div className="w-12 h-0.5 bg-white/50 group-hover:bg-white transition-all duration-300 my-2 ml-auto" />
-                      <p className="text-white/90 italic text-xs mt-1 group-hover:text-white transition-colors duration-300">{leaders[0].role}</p>
+                      <img
+                        src={leaders[0].image}
+                        alt={leaders[0].name}
+                        className="w-full h-full object-cover object-bottom transition-all duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-emerald-400/80 transition-all duration-500 group-hover:bg-emerald-400/90 pointer-events-none"></div>
                     </motion.div>
-                  </motion.div>
+                    <div className="pb-4">
+                      <h3 className="text-2xl md:text-3xl font-medium text-white">{leaders[0].name}</h3>
+                      <div className="w-12 h-0.5 bg-emerald-400 my-2" />
+                      <p className="text-zinc-500 italic text-lg">{leaders[0].role}</p>
+                    </div>
+                  </div>
                   <motion.div
-                    className="mt-6 text-center text-xs text-zinc-400 leading-relaxed px-2 group-hover:text-zinc-300 transition-colors duration-300"
+                    className="text-center text-sm md:text-base text-zinc-400 italic leading-relaxed max-w-lg px-4"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -110,43 +103,37 @@ const AboutPage = () => {
                 </motion.article>
 
                 {/* Other Two Leaders - Side by Side */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 max-w-4xl mx-auto">
                   {leaders.slice(1).map((leader, index) => (
                     <motion.article
                       key={leader.name}
+                      className="flex flex-col"
                       initial={{ opacity: 0, y: 25 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: (index + 1) * 0.1, duration: 0.5 }}
                     >
-                      <motion.div
-                        className="relative overflow-hidden group cursor-pointer"
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <img
-                          src={leader.image}
-                          alt={leader.name}
-                          className="w-full h-64 object-cover transition-all duration-500 group-hover:brightness-110"
-                        />
+                      <div className="flex flex-row items-end gap-4 md:gap-5 mb-4">
                         <motion.div
-                          className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                        />
-                        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-emerald-400/80 transition-all duration-500 group-hover:bg-emerald-400/90"></div>
-                        <motion.div
-                          className="absolute bottom-4 left-4"
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: 0.2 }}
+                          className="relative w-36 h-48 md:w-44 md:h-56 overflow-hidden group cursor-pointer bg-zinc-200 shrink-0"
+                          whileHover={{ scale: 1.02 }}
+                          transition={{ duration: 0.3 }}
                         >
-                          <h3 className="text-base font-medium text-white group-hover:text-emerald-200 transition-colors duration-300">{leader.name}</h3>
-                          <div className="w-10 h-0.5 bg-white/50 group-hover:bg-white transition-all duration-300 my-2" />
-                          <p className="text-white/90 italic text-xs mt-1 group-hover:text-white transition-colors duration-300">{leader.role}</p>
+                          <img
+                            src={leader.image}
+                            alt={leader.name}
+                            className="w-full h-full object-cover object-bottom transition-all duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-emerald-400/80 transition-all duration-500 group-hover:bg-emerald-400/90 pointer-events-none"></div>
                         </motion.div>
-                      </motion.div>
+                        <div className="pb-2">
+                          <h3 className="text-xl md:text-2xl font-medium text-white">{leader.name}</h3>
+                          <div className="w-10 h-0.5 bg-emerald-400 my-2" />
+                          <p className="text-zinc-500 italic text-md">{leader.role}</p>
+                        </div>
+                      </div>
                       <motion.div
-                        className="mt-6 text-xs text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors duration-300"
+                        className="text-xs md:text-sm text-zinc-400 italic leading-relaxed"
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
@@ -185,9 +172,8 @@ const AboutPage = () => {
               {collageImages.map((image, index) => (
                 <div
                   key={image}
-                  className={`relative overflow-hidden border border-white/10 bg-zinc-900 ${
-                    index === 0 ? 'col-span-2 h-56 md:h-64' : 'h-44 md:h-48'
-                  }`}
+                  className={`relative overflow-hidden border border-white/10 bg-zinc-900 ${index === 0 ? 'col-span-2 h-56 md:h-64' : 'h-44 md:h-48'
+                    }`}
                 >
                   <img
                     src={image}
@@ -201,25 +187,6 @@ const AboutPage = () => {
         </div>
       </section>
 
-      <section className="py-20 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <h2 className="text-4xl md:text-5xl font-semibold text-center mb-12">Meet the team</h2>
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div className="bg-white/5 border border-white/10 p-8 md:p-10">
-              <p className="text-3xl md:text-4xl font-bold leading-tight mb-6">
-                “I wanted to be a part of something big. Wow, did I get what I asked for!”
-              </p>
-              <div className="w-14 h-0.5 bg-emerald-400 mb-3" />
-              <p className="text-zinc-400 text-sm italic">
-                Dummy Name - Manufacturing Associate - Madhya Pradesh
-              </p>
-            </div>
-            <div className="border border-white/10 bg-zinc-900 overflow-hidden h-72 md:h-96">
-              <img src={teamImage} alt="Meet the team" className="w-full h-full object-cover" />
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="pb-16 md:pb-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
