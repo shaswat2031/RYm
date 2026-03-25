@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaCircle,
   FaCheckCircle,
@@ -8,7 +8,9 @@ import {
   FaEnvelope,
   FaUserTie,
   FaChevronDown,
-  FaChevronUp
+  FaChevronUp,
+  FaTimes,
+  FaArrowRight
 } from 'react-icons/fa';
 import aiVisual from '../../assets/images/Weighbridge_AI.png';
 import intellexaVisual from '../../assets/images/product.png';
@@ -239,8 +241,8 @@ const ContactIcon = ({ kind }) => {
 
 const ProjectVisualSection = ({ project, accent }) => {
   return (
-    <div className="relative h-52 w-full overflow-hidden border-b border-white/20">
-      <img src={project.coverImage} alt={`${project.title} visual`} className="h-full w-full object-cover" loading="lazy" />
+    <div className="group relative h-52 w-full overflow-hidden border-b border-white/20">
+      <img src={project.coverImage} alt={`${project.title} visual`} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" loading="lazy" />
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#05080d]/95 via-[#05080d]/75 to-[#05080d]/35" />
       <div
@@ -263,7 +265,7 @@ const ProjectVisualSection = ({ project, accent }) => {
         <p className="line-clamp-1 text-xs font-bold italic text-[#07314b] md:text-sm">{project.subtitle}</p>
       </div>
 
-      <div className="absolute bottom-3 right-3 h-24 w-20 overflow-hidden rounded-xl border-2 border-white/80 bg-black/35 shadow-[0_12px_24px_rgba(0,0,0,0.45)] sm:h-28 sm:w-24">
+      <div className="absolute bottom-3 right-3 h-24 w-20 overflow-hidden rounded-xl border-2 border-white/80 bg-black/35 shadow-[0_12px_24px_rgba(0,0,0,0.45)] sm:h-28 sm:w-24 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-2 group-hover:scale-105">
         <img src={project.coverImage} alt={`${project.title} app preview`} className="h-full w-full object-cover" loading="lazy" />
       </div>
 
@@ -280,14 +282,7 @@ const getPreviewText = (text, maxLength = 180) => {
 };
 
 const ProjectsPage = () => {
-  const [expandedProjects, setExpandedProjects] = useState({});
-
-  const toggleProject = (projectId) => {
-    setExpandedProjects((previous) => ({
-      ...previous,
-      [projectId]: !previous[projectId]
-    }));
-  };
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -321,17 +316,18 @@ const ProjectsPage = () => {
       <section className="relative mx-auto grid max-w-[1300px] grid-cols-1 gap-6 px-4 pb-20 sm:grid-cols-2 lg:grid-cols-3 md:px-8">
         {projectDetails.map((project, index) => {
           const accent = accentStyles[project.accent] || accentStyles.emerald;
-          const isExpanded = !!expandedProjects[project.id];
-          const visibleSections = isExpanded ? project.sections : project.sections.slice(0, 1);
+          const visibleSections = project.sections.slice(0, 1);
 
           return (
             <motion.article
+              layout
               key={project.id}
               initial={{ opacity: 0, y: 34 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -8 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.6, delay: Math.min(index * 0.06, 0.32) }}
-              className="relative h-fit overflow-hidden border border-white/15 bg-[#10141a]/90 shadow-[0_20px_35px_rgba(0,0,0,0.35)]"
+              className="relative h-fit overflow-hidden border border-white/15 bg-[#10141a]/90 shadow-[0_20px_35px_rgba(0,0,0,0.35)] transition-colors duration-300 hover:border-cyan-500/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.5)]"
             >
               <ProjectVisualSection project={project} accent={accent} />
 
@@ -347,13 +343,13 @@ const ProjectsPage = () => {
 
                 {project.summary && (
                   <p className="mb-3 text-xs leading-relaxed text-white/80 md:text-sm">
-                    {isExpanded ? project.summary : getPreviewText(project.summary, 140)}
+                    {getPreviewText(project.summary, 140)}
                   </p>
                 )}
 
                 <div className="space-y-3">
                   {visibleSections.map((section) => {
-                    const shownBullets = isExpanded ? section.bullets : section.bullets.slice(0, 2);
+                    const shownBullets = section.bullets.slice(0, 2);
 
                     return (
                     <div key={section.heading} className="border border-white/15 bg-black/35 p-3">
@@ -365,7 +361,7 @@ const ProjectsPage = () => {
                             <span>{item}</span>
                           </li>
                         ))}
-                        {!isExpanded && section.bullets.length > shownBullets.length && (
+                        {section.bullets.length > shownBullets.length && (
                           <li className="pl-4 text-[11px] text-cyan-100/75">
                             +{section.bullets.length - shownBullets.length} more points
                           </li>
@@ -374,64 +370,25 @@ const ProjectsPage = () => {
                     </div>
                   )})}
 
-                  {!isExpanded && project.sections.length > visibleSections.length && (
+                  {project.sections.length > visibleSections.length && (
                     <p className="text-[11px] text-cyan-100/75">+{project.sections.length - visibleSections.length} more sections</p>
                   )}
                 </div>
 
-                {project.callout && isExpanded && (
-                  <div className="mt-3 border border-lime-300/40 bg-lime-200/10 p-3 text-xs leading-relaxed text-lime-100 md:text-sm">
-                    {project.callout}
-                  </div>
-                )}
-
                 {project.bottomNote && (
-                  <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-amber-100 md:text-base">
+                  <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-amber-100 md:text-base cursor-default">
                     <FaUserTie className="text-amber-200" />
-                    <span>{project.bottomNote}</span>
+                    <span className="truncate">{project.bottomNote}</span>
                   </p>
-                )}
-
-                {project.contactBlock && isExpanded && (
-                  <div className="mt-3 border border-emerald-300/35 bg-black/55 p-3">
-                    <h4 className="mb-2 text-sm font-bold uppercase tracking-tight text-white">{project.contactBlock.heading}</h4>
-                    <ul className="space-y-1.5 text-xs text-white/85 md:text-sm">
-                      {project.contactBlock.rows.map((row) => (
-                        <li key={row.text} className="flex items-center gap-2">
-                          <ContactIcon kind={row.icon} />
-                          <span>{row.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {project.id === 'eq-alert' && isExpanded && (
-                  <div className="mt-3 border border-lime-300/40 bg-black/55 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-lime-200">Response Window</p>
-                    <p className="mt-1 text-xl font-black text-lime-100">1-2 Sec TAT</p>
-                  </div>
-                )}
-
-                {(project.id === 'intellexa-ai' || project.id === 'smart-ev-integration' || project.id === 'smart-home-automation') && isExpanded && (
-                  <div className="mt-3 border border-cyan-300/35 bg-black/55 p-3 text-xs text-cyan-100/95 md:text-sm">
-                    <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-100/70">Operational Readiness</div>
-                    <ul className="space-y-1">
-                      <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-200" /> Production-grade architecture</li>
-                      <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-200" /> Multi-user and multi-role flow support</li>
-                      <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-200" /> Scalable rollout strategy</li>
-                    </ul>
-                  </div>
                 )}
 
                 <button
                   type="button"
-                  onClick={() => toggleProject(project.id)}
-                  className="mt-4 inline-flex items-center gap-2 border border-cyan-200/40 bg-cyan-200/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-100 transition hover:bg-cyan-200/20"
-                  aria-expanded={isExpanded}
+                  onClick={() => setSelectedProject(project)}
+                  className="group mt-4 inline-flex items-center gap-2.5 rounded-lg bg-emerald-500 px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-black transition-all hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:scale-95"
                 >
-                  {isExpanded ? 'Show Less' : 'Read More'}
-                  {isExpanded ? <FaChevronUp /> : <FaChevronDown />}
+                  Know More
+                  <FaArrowRight className="text-[10px] transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
               </div>
             </motion.article>
@@ -440,6 +397,23 @@ const ProjectsPage = () => {
       </section>
 
       <section className="relative border-t border-white/10 py-16 md:py-20">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-16 max-w-[1300px] px-4 md:px-8"
+        >
+          <div className="overflow-hidden border border-white/15 bg-[#0b0c14]">
+            <iframe
+              title="RYM Grenergy Location"
+              src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              className="h-64 w-full md:h-80 lg:h-96"
+              loading="lazy"
+            />
+          </div>
+        </motion.div>
+
         <div className="mx-auto grid max-w-[1300px] grid-cols-1 items-start gap-10 px-4 md:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
@@ -449,67 +423,189 @@ const ProjectsPage = () => {
             className="space-y-6"
           >
             <div className="space-y-4">
-              <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Get In Touch With Us!</h2>
-              <p className="max-w-[560px] text-base italic leading-relaxed text-white/80 md:text-xl md:leading-relaxed">
-                Begin your journey at RYM. Fill in your details and our team will reach out to you.
-              </p>
-            </div>
+               <h2 className="text-3xl font-semibold leading-tight md:text-5xl">Get In Touch With Us!</h2>
+               <p className="max-w-[560px] text-base italic leading-relaxed text-white/80 md:text-xl md:leading-relaxed">
+                 Begin your journey at RYM. Fill in your details and our team will reach out to you.
+               </p>
+             </div>
+ 
+             <div className="space-y-4 pt-1 text-white/95">
+               <div className="flex items-center gap-4 text-base md:text-lg">
+                 <FaMapMarkerAlt className="text-emerald-400" />
+                 <span>Gurugram, NCR, India</span>
+               </div>
+               <div className="flex items-center gap-4 text-base md:text-lg">
+                 <FaPhoneAlt className="text-emerald-400" />
+                 <a href="tel:+918200055645" className="transition hover:text-emerald-300">
+                   +91-82000-55645
+                 </a>
+               </div>
+               <div className="flex items-center gap-4 text-base md:text-lg">
+                 <FaEnvelope className="text-emerald-400" />
+                 <a href="mailto:contact@rym-grenergy.com" className="break-all transition hover:text-emerald-300">
+                   contact@rym-grenergy.com
+                 </a>
+               </div>
+             </div>
+           </motion.div>
+ 
+           <motion.form
+             onSubmit={handleSubmit}
+             initial={{ opacity: 0, x: 24 }}
+             whileInView={{ opacity: 1, x: 0 }}
+             viewport={{ once: true }}
+             transition={{ duration: 0.7 }}
+             className="w-full space-y-4 border border-white/15 bg-[#0b0c14] p-5 md:p-7"
+           >
+             <input
+               type="text"
+               placeholder="Name*"
+               className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
+             />
+             <input
+               type="text"
+               placeholder="Phone Number*"
+               className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
+             />
+             <input
+               type="email"
+               placeholder="Email*"
+               className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
+             />
+             <button
+               type="submit"
+               className="w-full bg-emerald-400 px-4 py-3 text-base font-semibold text-black transition hover:bg-emerald-300 md:text-lg"
+             >
+               Submit
+             </button>
+             <p className="pt-2 text-xs leading-relaxed text-white/40 md:text-sm">
+               By clicking on Submit you are agreeing to our Privacy Policy and allowing us (RYM Energy) and our service partners to get in touch with you.
+             </p>
+           </motion.form>
+         </div>
+       </section>
 
-            <div className="space-y-4 pt-1 text-white/95">
-              <div className="flex items-center gap-4 text-base md:text-lg">
-                <FaMapMarkerAlt className="text-emerald-400" />
-                <span>Gurugram, NCR, India</span>
-              </div>
-              <div className="flex items-center gap-4 text-base md:text-lg">
-                <FaPhoneAlt className="text-emerald-400" />
-                <a href="tel:+918200055645" className="transition hover:text-emerald-300">
-                  +91-82000-55645
-                </a>
-              </div>
-              <div className="flex items-center gap-4 text-base md:text-lg">
-                <FaEnvelope className="text-emerald-400" />
-                <a href="mailto:contact@rym-grenergy.com" className="break-all transition hover:text-emerald-300">
-                  contact@rym-grenergy.com
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-full space-y-4 border border-white/15 bg-[#0b0c14] p-5 md:p-7"
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
           >
-            <input
-              type="text"
-              placeholder="Name*"
-              className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
-            />
-            <input
-              type="text"
-              placeholder="Phone Number*"
-              className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
-            />
-            <input
-              type="email"
-              placeholder="Email*"
-              className="w-full border border-transparent bg-[#d5d5d5] px-4 py-3 text-sm text-black/75 outline-none transition focus:border-emerald-500 md:px-5 md:text-base"
-            />
-            <button
-              type="submit"
-              className="w-full bg-emerald-400 px-4 py-3 text-base font-semibold text-black transition hover:bg-emerald-300 md:text-lg"
+            <motion.div
+              className="relative flex max-h-[90vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-[#111] to-[#0a0a0a] shadow-[0_40px_80px_rgba(0,0,0,0.8),0_0_60px_rgba(16,185,129,0.1)] md:flex-row"
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              onClick={(e) => e.stopPropagation()}
             >
-              Submit
-            </button>
-            <p className="pt-2 text-xs leading-relaxed text-white/40 md:text-sm">
-              By clicking on Submit you are agreeing to our Privacy Policy and allowing us (RYM Energy) and our service partners to get in touch with you.
-            </p>
-          </motion.form>
-        </div>
-      </section>
+              <div className="absolute left-0 top-0 h-[2px] w-full rounded-t-[28px] bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent" />
+              
+              <button
+                className="absolute right-4 top-4 z-[1010] flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 text-sm text-white backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-500 hover:bg-cyan-500 hover:text-black"
+                onClick={() => setSelectedProject(null)}
+              >
+                <FaTimes />
+              </button>
+
+              <div className="relative h-64 w-full shrink-0 md:h-auto md:w-2/5 lg:w-1/2">
+                <img
+                  src={selectedProject.coverImage}
+                  alt={selectedProject.title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]/30 md:bg-gradient-to-r" />
+                
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className={`inline-block border px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] mb-3 border-emerald-300/40 bg-emerald-400/20 text-emerald-200`}>
+                    Case Study
+                  </span>
+                  <h2 className="text-3xl font-black leading-tight tracking-tight text-white lg:text-4xl">
+                    {selectedProject.title}
+                  </h2>
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-6 md:p-8 lg:p-10 hide-scrollbar">
+                <div className="flex flex-col gap-6">
+                  <div>
+                    <h3 className="mb-2 text-lg font-bold text-cyan-400">{selectedProject.subtitle}</h3>
+                    {selectedProject.summary && (
+                      <p className="text-sm leading-relaxed text-zinc-300 md:text-base">
+                        {selectedProject.summary}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-4">
+                    {selectedProject.sections.map((section) => (
+                      <div key={section.heading} className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                        <h4 className="mb-3 text-sm font-bold tracking-wider text-white uppercase">{section.heading}</h4>
+                        <ul className="space-y-2 text-sm text-zinc-300">
+                          {section.bullets.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 leading-relaxed">
+                              <FaCheckCircle className="mt-1 shrink-0 text-[10px] text-cyan-400" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  {selectedProject.callout && (
+                    <div className="rounded-xl border border-lime-300/20 bg-lime-400/10 p-4 text-sm leading-relaxed text-lime-100">
+                      {selectedProject.callout}
+                    </div>
+                  )}
+
+                  {(selectedProject.id === 'intellexa-ai' || selectedProject.id === 'smart-ev-integration' || selectedProject.id === 'smart-home-automation') && (
+                    <div className="rounded-xl border border-cyan-300/20 bg-cyan-400/10 p-4 text-sm text-cyan-100/95">
+                      <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-400">Operational Readiness</div>
+                      <ul className="space-y-1.5">
+                        <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-400" /> Production-grade architecture</li>
+                        <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-400" /> Multi-user and multi-role flow support</li>
+                        <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-400" /> Scalable rollout strategy</li>
+                      </ul>
+                    </div>
+                  )}
+
+                  {selectedProject.id === 'eq-alert' && (
+                    <div className="rounded-xl border border-lime-300/30 bg-black/40 p-4">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lime-400">Response Window</p>
+                      <p className="mt-1 text-2xl font-black text-lime-100">1-2 Sec TAT</p>
+                    </div>
+                  )}
+                  
+                  {selectedProject.contactBlock && (
+                    <div className="rounded-xl border border-emerald-300/30 bg-black/40 p-4">
+                      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-emerald-400">{selectedProject.contactBlock.heading}</h4>
+                      <ul className="space-y-2 text-sm text-zinc-300">
+                        {selectedProject.contactBlock.rows.map((row) => (
+                          <li key={row.text} className="flex items-center gap-3">
+                            <ContactIcon kind={row.icon} />
+                            <span>{row.text}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {selectedProject.bottomNote && (
+                    <div className="mt-2 flex items-center gap-3 rounded-lg bg-white/5 px-4 py-3">
+                      <FaUserTie className="shrink-0 text-amber-400" />
+                      <span className="text-sm font-medium text-amber-100">{selectedProject.bottomNote}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

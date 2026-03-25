@@ -78,6 +78,21 @@ const Contact = () => {
                     </p>
                 </motion.div>
 
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="mb-12 md:mb-16 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm"
+                >
+                    <iframe
+                        title="RYM Grenergy Location"
+                        src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        className="w-full h-64 md:h-80 lg:h-96"
+                        loading="lazy"
+                    />
+                </motion.div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-[60px] items-start">
                     <motion.div
                         className="flex flex-row lg:flex-col gap-6 lg:sticky lg:top-[100px] overflow-x-auto lg:overflow-visible pb-2 lg:pb-0"
