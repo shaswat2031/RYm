@@ -40,7 +40,7 @@ function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500/30 selection:text-emerald-300">
+      <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-300">
         <AnimatePresence mode="wait">
           {loading && (
             <LoadingScreen key="loader" onFinished={handleLoadingFinished} />

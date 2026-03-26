@@ -110,11 +110,11 @@ const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            style={{ display: 'flex', gap: '2rem', marginTop: '2.5rem', flexWrap: 'wrap' }}
+                            className="flex flex-col sm:flex-row gap-6 sm:gap-8 mt-10 w-full"
                         >
                             <button
                                 onClick={() => navigate('/contact')}
-                                className="group flex w-[170px] h-[55px] bg-zinc-900 rounded-[40px] shadow-[0_5px_15px_rgba(16,185,129,0.2)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300"
+                                className="group flex w-full sm:w-[170px] max-w-[220px] h-[55px] bg-zinc-900 rounded-[40px] shadow-[0_5px_15px_rgba(16,185,129,0.2)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300"
                             >
                                 <span className="w-[calc(170px-45px)] h-full flex items-center justify-center text-white text-[1rem] font-semibold tracking-[1.2px] uppercase">
                                     Let's go!
@@ -192,10 +192,11 @@ const Hero = () => {
                                             align-items: center;
                                             justify-content: center;
                                             cursor: pointer;
-                                            margin-left: 1rem;
+                                            margin-left: 0;
                                         }
                                         .btn-2 {
                                             position: relative;
+                                            width: 100%;
                                             min-width: 180px;
                                             min-height: 55px;
                                             border-radius: 12px;
