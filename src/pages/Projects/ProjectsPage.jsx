@@ -16,11 +16,12 @@ import aiVisual from '../../assets/images/Weighbridge_AI.png';
 import intellexaVisual from '../../assets/images/product.png';
 import evVisual from '../../assets/images/EV_Charging.jpeg';
 import idpVisual from '../../assets/images/IDP.png';
-import eqVisual from '../../assets/images/Indias_1st_Smart_and_Indigeneous_Earthquake_Early_.png';
+import eqVisual from '../../assets/images/Section_Image.jpeg';
 import driveVisual from '../../assets/images/AIDrive.png';
 import rezonixVisual from '../../assets/images/Renox.png';
 import ais140Visual from '../../assets/images/AIS.png';
 import smartHomeVisual from '../../assets/images/SHAS.png';
+import { useTheme } from '../../context/ThemeContext';
 
 const projectDetails = [
   {
@@ -282,6 +283,7 @@ const getPreviewText = (text, maxLength = 180) => {
 };
 
 const ProjectsPage = () => {
+  const { isDark } = useTheme();
   const [selectedProject, setSelectedProject] = useState(null);
 
   const handleSubmit = (event) => {
@@ -404,13 +406,15 @@ const ProjectsPage = () => {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-16 max-w-[1300px] px-4 md:px-8"
         >
-          <div className="overflow-hidden border border-white/15 bg-[#0b0c14]">
+          <div className={`relative overflow-hidden border ${isDark ? 'border-white/15 bg-[#0b0c14]' : 'border-emerald-500/20 bg-black/50'}`}>
             <iframe
               title="RYM Grenergy Location"
               src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
               className="h-64 w-full md:h-80 lg:h-96"
+              style={{ filter: isDark ? 'grayscale(0.48) saturate(0.72) brightness(0.68) contrast(1.1)' : 'grayscale(0.25) saturate(0.85) brightness(0.82) contrast(1.05)' }}
               loading="lazy"
             />
+            <div className={`pointer-events-none absolute inset-0 ${isDark ? 'bg-emerald-500/18 mix-blend-multiply' : 'bg-emerald-500/14 mix-blend-multiply'}`} />
           </div>
         </motion.div>
 

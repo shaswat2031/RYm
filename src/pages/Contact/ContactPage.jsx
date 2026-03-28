@@ -7,6 +7,8 @@ const ContactPage = () => {
     name: '',
     phone: '',
     email: '',
+    subject: '',
+    message: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -21,13 +23,11 @@ const ContactPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission
     console.log('Form submitted:', formData);
     setSubmitted(true);
     
-    // Reset after 3 seconds
     setTimeout(() => {
-      setFormData({ name: '', phone: '', email: '' });
+      setFormData({ name: '', phone: '', email: '', subject: '', message: '' });
       setSubmitted(false);
     }, 3000);
   };
@@ -35,164 +35,165 @@ const ContactPage = () => {
   return (
     <div className="bg-black text-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-24">
+      <section className="relative overflow-hidden pt-20 pb-4 md:pt-24 md:pb-6">
         <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/5 via-black to-black" />
-        <div className="absolute top-24 left-1/4 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl" />
+        <div className="absolute top-20 left-1/4 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-7xl mx-auto text-center">
             <motion.h1
-              className="text-4xl md:text-6xl font-semibold text-center mb-12"
+              className="text-5xl md:text-6xl font-bold tracking-tight mb-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              Contact
+              Contact Us
             </motion.h1>
+            <motion.p
+              className="text-zinc-400 text-sm md:text-base"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              
+            </motion.p>
           </div>
         </div>
       </section>
 
-      {/* Contact Form Section */}
-      <section className="relative py-20 md:py-32">
+      {/* Main Contact Section - Two Column Layout */}
+      <section className="relative py-12 md:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              {/* Left Side - Text */}
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16">
+              {/* Left Column - Form */}
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-3xl md:text-4xl font-semibold mb-6">Get In Touch With Us!</h2>
-                <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-                  Begin your journey at RYM. Fill in your details and our team will reach out to you
-                </p>
+                <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 rounded-3xl p-8 lg:p-10 backdrop-blur-sm">
+                  <h3 className="text-2xl md:text-3xl font-bold mb-2">Get In Touch</h3>
+                  <p className="text-zinc-400 text-sm mb-8">Connect with our team to explore innovative solutions for your energy needs.</p>
+                  
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    {/* Name */}
+                    <div>
+                      <input
+                        type="text"
+                        name="name"
+                        placeholder="Your Name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-lg text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/50 focus:bg-white/8 transition-all"
+                      />
+                    </div>
+
+                    {/* Email */}
+                    <div>
+                      <input
+                        type="email"
+                        name="email"
+                        placeholder="Email Address"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-lg text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/50 focus:bg-white/8 transition-all"
+                      />
+                    </div>
+
+                    {/* Subject */}
+                    <div>
+                      <input
+                        type="text"
+                        name="subject"
+                        placeholder="Subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-lg text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/50 focus:bg-white/8 transition-all"
+                      />
+                    </div>
+
+                    {/* Message */}
+                    <div>
+                      <textarea
+                        name="message"
+                        placeholder="Your Message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows="5"
+                        required
+                        className="w-full px-5 py-3.5 bg-white/5 border border-white/10 rounded-lg text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/50 focus:bg-white/8 transition-all resize-none"
+                      />
+                    </div>
+
+                    {/* Submit Button */}
+                    <motion.button
+                      type="submit"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-black font-semibold py-3.5 rounded-lg hover:shadow-[0_10px_30px_rgba(16,185,129,0.4)] transition-all"
+                    >
+                      {submitted ? 'Message Sent!' : 'Send Message'}
+                    </motion.button>
+
+                    <p className="text-zinc-500 text-xs leading-relaxed">
+                      By submitting, you agree to our Privacy Policy and consent to our data collection practices.
+                    </p>
+                  </form>
+                </div>
               </motion.div>
 
-              {/* Right Side - Form */}
+              {/* Right Column - Contact Info & Map */}
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="bg-gray-900/50 backdrop-blur-sm border border-emerald-500/20 rounded-lg p-8 md:p-10"
+                className="space-y-8"
               >
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name Input */}
-                  <div>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Name*"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-white text-black placeholder-gray-500 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
-                    />
+                {/* Contact Info Cards */}
+                <div className="grid grid-cols-2 gap-4">
+                  {/* Phone */}
+                  <div className="bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 rounded-2xl p-6 text-center hover:border-emerald-500/30 transition-all">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 mb-4 mx-auto">
+                      <FaPhoneAlt className="text-emerald-400 text-lg" />
+                    </div>
+                    <h4 className="font-semibold mb-2 text-sm">Phone</h4>
+                    <p className="text-zinc-400 text-xs">+91-82000-55645</p>
                   </div>
 
-                  {/* Phone Input */}
-                  <div>
-                    <input
-                      type="tel"
-                      name="phone"
-                      placeholder="Phone Number*"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-white text-black placeholder-gray-500 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
-                    />
+                  {/* Email */}
+                  <div className="bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 rounded-2xl p-6 text-center hover:border-emerald-500/30 transition-all">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 mb-4 mx-auto">
+                      <FaEnvelope className="text-emerald-400 text-lg" />
+                    </div>
+                    <h4 className="font-semibold mb-2 text-sm">Email</h4>
+                    <p className="text-zinc-400 text-xs">contact@rym-grenergy.com</p>
                   </div>
 
-                  {/* Email Input */}
-                  <div>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Email*"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-white text-black placeholder-gray-500 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
-                    />
+                  {/* Location */}
+                  <div className="col-span-2 bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 rounded-2xl p-6 text-center hover:border-emerald-500/30 transition-all">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 mb-4 mx-auto">
+                      <FaMapMarkerAlt className="text-emerald-400 text-lg" />
+                    </div>
+                    <h4 className="font-semibold mb-2">Our Office</h4>
+                    <p className="text-zinc-400 text-xs">Gurugram, NCR, India</p>
                   </div>
-
-                  {/* Submit Button */}
-                  <motion.button
-                    type="submit"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full bg-emerald-400 text-black font-semibold py-3 rounded hover:bg-emerald-300 transition-colors"
-                  >
-                    {submitted ? 'Message Sent!' : 'Submit'}
-                  </motion.button>
-
-                  {/* Privacy Notice */}
-                  <p className="text-gray-500 text-xs leading-relaxed">
-                    By clicking on "Submit" you are agreeing to our Privacy Policy and are allowing us (RYM Energy) and our service partners to get in touch with you
-                  </p>
-                </form>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Info Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-b from-black via-emerald-500/5 to-black">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-              {/* Address */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="text-center"
-              >
-                <div className="flex justify-center mb-4">
-                  <FaMapMarkerAlt className="text-emerald-400 text-3xl" />
                 </div>
-                <h3 className="text-lg font-semibold mb-3">Location</h3>
-                <p className="text-gray-400 text-sm">
-                  Gurugram, NCR, India
-                </p>
-              </motion.div>
 
-              {/* Phone */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-center"
-              >
-                <div className="flex justify-center mb-4">
-                  <FaPhoneAlt className="text-emerald-400 text-3xl" />
+                {/* Map */}
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm h-80">
+                  <iframe
+                    title="RYM Grenergy Location"
+                    src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    className="w-full h-full"
+                    style={{ filter: 'grayscale(0.48) saturate(0.72) brightness(0.68) contrast(1.1)' }}
+                    loading="lazy"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-emerald-500/18 mix-blend-multiply" />
                 </div>
-                <h3 className="text-lg font-semibold mb-3">Phone</h3>
-                <p className="text-gray-400 text-sm">
-                  +91-82000-58645
-                </p>
-              </motion.div>
-
-              {/* Email */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-center"
-              >
-                <div className="flex justify-center mb-4">
-                  <FaEnvelope className="text-emerald-400 text-3xl" />
-                </div>
-                <h3 className="text-lg font-semibold mb-3">Email</h3>
-                <p className="text-gray-400 text-sm">
-                  contact@rym-grenergy.com
-                </p>
               </motion.div>
             </div>
           </div>
@@ -200,29 +201,25 @@ const ContactPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 md:py-32">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="max-w-3xl mx-auto text-center">
+      <section className="relative py-20 md:py-28 bg-gradient-to-b from-black via-emerald-500/5 to-black overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdHRlcm4gaWQ9ImEiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgPjxyZWN0IHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0wIDAgTDYwIDYwIiBzdHJva2U9IiMwIiBzdHJva2Utd2lkdGg9IjAuNSIgb3BhY2l0eT0iMC4xIi8+PHBhdGggZD0iTTYwIDAgTDAgNjAiIHN0cm9rZT0iIzAiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9zdmc+')] opacity-10" />
+        
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+          <div className="max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center"
             >
-              <h2 className="text-3xl md:text-4xl font-semibold mb-6">
-                Let's Work Together
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                Ready to Transform <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">Your Energy Future?</span>
               </h2>
-              <p className="text-gray-400 text-sm md:text-base mb-8">
-                Whether you have a question, want to explore our products, or discuss a partnership opportunity, we'd love to hear from you. Reach out today and let's shape the future together.
+              <p className="text-lg md:text-xl text-zinc-300 mb-10 max-w-2xl mx-auto">
+                Join RYM Grenergy in building sustainable, intelligent solutions. Let's create impact together.
               </p>
-              <motion.a
-                href="#contact-form"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 bg-emerald-400 text-black px-8 py-3 font-semibold rounded hover:bg-emerald-300 transition-colors"
-              >
-                Get Started <FaArrowRight />
-              </motion.a>
+              
             </motion.div>
           </div>
         </div>

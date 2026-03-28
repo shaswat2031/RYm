@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaPaperPlane } from 'react-icons/fa';
+import { useTheme } from '../context/ThemeContext';
 
 const Contact = () => {
+    const { isDark } = useTheme();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -59,12 +61,12 @@ const Contact = () => {
     ];
 
     return (
-        <section className="relative overflow-hidden py-[50px] md:py-[100px] bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]" id="contact">
+        <section className="relative overflow-hidden py-8 md:py-16 bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]" id="contact">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-gradient-to-b from-emerald-500/8 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
             <div className="container mx-auto px-4 md:px-6 max-w-[1400px] relative z-10">
                 <motion.div
-                    className="text-center mb-16 md:mb-24"
+                    className="text-center mb-8 md:mb-12"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -83,19 +85,21 @@ const Contact = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="mb-12 md:mb-16 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm"
+                    className={`mb-8 md:mb-10 relative overflow-hidden rounded-2xl border backdrop-blur-sm ${isDark ? 'border-white/10 bg-white/[0.02]' : 'border-emerald-500/20 bg-black/50'}`}
                 >
                     <iframe
                         title="RYM Grenergy Location"
                         src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
                         className="w-full h-64 md:h-80 lg:h-96"
+                        style={{ filter: isDark ? 'grayscale(0.48) saturate(0.72) brightness(0.68) contrast(1.1)' : 'grayscale(0.25) saturate(0.85) brightness(0.82) contrast(1.05)' }}
                         loading="lazy"
                     />
+                    <div className={`pointer-events-none absolute inset-0 ${isDark ? 'bg-emerald-500/18 mix-blend-multiply' : 'bg-emerald-500/14 mix-blend-multiply'}`} />
                 </motion.div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-[60px] items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-8 lg:gap-12 items-start">
                     <motion.div
-                        className="flex flex-row lg:flex-col gap-6 lg:sticky lg:top-[100px] overflow-x-auto lg:overflow-visible pb-2 lg:pb-0"
+                        className="flex flex-row lg:flex-col gap-4 lg:sticky lg:top-[100px] overflow-x-auto lg:overflow-visible pb-2 lg:pb-0"
                         initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -104,7 +108,7 @@ const Contact = () => {
                         {contactInfo.map((info, index) => (
                             <motion.div
                                 key={index}
-                                className="p-8 lg:p-10 bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 rounded-2xl text-center min-w-[220px] md:min-w-[280px] lg:min-w-0 transition-all duration-300 hover:border-emerald-500/50 hover:bg-emerald-500/5 backdrop-blur-sm overflow-hidden relative group min-h-max"
+                                className="p-6 lg:p-8 bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 rounded-2xl text-center min-w-[220px] md:min-w-[280px] lg:min-w-0 transition-all duration-300 hover:border-emerald-500/50 hover:bg-emerald-500/5 backdrop-blur-sm overflow-hidden relative group min-h-max"
                                 whileHover={{ y: -8 }}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -132,7 +136,7 @@ const Contact = () => {
                     </motion.div>
 
                     <motion.div
-                        className="bg-gradient-to-br from-white/[0.05] to-white/[0.02] border border-white/10 rounded-3xl p-8 sm:p-10 lg:p-14 relative overflow-hidden backdrop-blur-sm group"
+                        className="bg-gradient-to-br from-white/[0.05] to-white/[0.02] border border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden backdrop-blur-sm group"
                         initial={{ opacity: 0, x: 50 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -145,7 +149,7 @@ const Contact = () => {
                         <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/0 to-teal-500/0 group-hover:from-emerald-500/5 group-hover:to-teal-500/3 transition-all duration-500 pointer-events-none rounded-3xl" />
 
                         <form className="relative z-10 block" onSubmit={handleSubmit}>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
                                 <div className="flex flex-col gap-3">
                                     <label htmlFor="name" className="text-sm font-semibold text-white uppercase tracking-wider">Full Name *</label>
                                     <input
@@ -175,7 +179,7 @@ const Contact = () => {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
                                 <div className="flex flex-col gap-3">
                                     <label htmlFor="phone" className="text-sm font-semibold text-white uppercase tracking-wider">Phone Number *</label>
                                     <input
@@ -204,7 +208,7 @@ const Contact = () => {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col gap-3 mb-8">
+                            <div className="flex flex-col gap-3 mb-6">
                                 <label htmlFor="message" className="text-sm font-semibold text-white uppercase tracking-wider">Message *</label>
                                 <textarea
                                     id="message"

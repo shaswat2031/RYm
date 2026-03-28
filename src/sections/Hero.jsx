@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
@@ -18,6 +18,31 @@ const Hero = () => {
     const [subIndex, setSubIndex] = useState(0);
     const [reverse, setReverse] = useState(false);
     const [blink, setBlink] = useState(true);
+
+    const [isNavigating, setIsNavigating] = useState(false);
+    const contactNavLockRef = useRef(false);
+    const exploreNavLockRef = useRef(false);
+
+    const handleContact = () => {
+        if (contactNavLockRef.current) {
+            return;
+        }
+
+        contactNavLockRef.current = true;
+        navigate('/contact');
+    };
+
+    const handleExplore = () => {
+        if (exploreNavLockRef.current) {
+            return;
+        }
+
+        exploreNavLockRef.current = true;
+        setIsNavigating(true);
+        setTimeout(() => {
+            navigate('/about');
+        }, 450); // Keep the animation but reduce mobile tap latency
+    };
 
     // Blinking cursor effect
     useEffect(() => {
@@ -71,7 +96,7 @@ const Hero = () => {
             <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] mix-blend-screen pointer-events-none" />
             <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-teal-500/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
 
-            <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pt-20">
+            <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pt-20 pb-24 lg:pb-32">
                 <div className="max-w-4xl">
                     {/* Flex Container for Guaranteed Spacing */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', alignItems: 'flex-start' }}>
@@ -84,10 +109,10 @@ const Hero = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                             style={{ marginBottom: '0.5rem' }}
-                            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.1] drop-shadow-lg"
+                            className="text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] xl:text-[6rem] font-bold tracking-tight text-white leading-[1.1] drop-shadow-lg"
                         >
                             Transform Your <br />
-                            <span className="relative inline-block min-h-[1.1em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 font-black">
+                            <span className="relative inline-block min-h-[1.1em] whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 font-black">
                                 {`${words[index].substring(0, subIndex)}`}
                                 <span className={`absolute inline-block w-1 h-[0.95em] bg-emerald-400 ml-2 top-1/2 -translate-y-1/2 rounded-sm ${blink ? 'opacity-100' : 'opacity-0'}`} />
                             </span> <br />
@@ -110,13 +135,15 @@ const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            className="flex flex-col sm:flex-row gap-6 sm:gap-8 mt-10 w-full"
+                            className="flex flex-col sm:flex-row gap-4 sm:gap-8 mt-10 w-full"
                         >
                             <button
-                                onClick={() => navigate('/contact')}
-                                className="group flex w-full sm:w-[170px] max-w-[220px] h-[55px] bg-zinc-900 rounded-[40px] shadow-[0_5px_15px_rgba(16,185,129,0.2)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300"
+                                type="button"
+                                onClick={handleContact}
+                                onTouchEnd={handleContact}
+                                className="group flex w-full max-w-[280px] sm:w-[170px] sm:max-w-[220px] h-[55px] bg-zinc-900 rounded-[40px] shadow-[0_5px_15px_rgba(16,185,129,0.2)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300 touch-manipulation"
                             >
-                                <span className="w-[calc(170px-45px)] h-full flex items-center justify-center text-white text-[1rem] font-semibold tracking-[1.2px] uppercase">
+                                <span className="flex-1 h-full flex items-center justify-center text-white text-[1rem] font-semibold tracking-[1.2px] uppercase">
                                     Let's go!
                                 </span>
                                 <span className="w-[45px] h-[45px] bg-emerald-500 flex items-center justify-center rounded-full border-[3px] border-zinc-900">
@@ -126,7 +153,7 @@ const Hero = () => {
                                         viewBox="0 0 16 19"
                                         fill="none"
                                         xmlns="http://www.w3.org/2000/svg"
-                                        className="transition-all duration-[1.5s] group-hover:animate-[arrow_1s_linear_infinite]"
+                                        className="transition-all duration-[1.5s] group-hover:animate-[arrow_1s_linear_infinite] group-active:animate-[arrow_1s_linear_infinite]"
                                     >
                                         <circle cx="1.61321" cy="1.61321" r="1.5" fill="black"></circle>
                                         <circle cx="5.73583" cy="1.61321" r="1.5" fill="black"></circle>
@@ -156,11 +183,17 @@ const Hero = () => {
                                 </style>
                             </button>
 
-                            <div className="btn-container-2" onClick={() => navigate('/about')}>
+                            <div className={`btn-container-2 ${isNavigating ? 'active-hover' : ''}`}>
                                 <div className="btn-drawer-2 transition-top-2">discover</div>
                                 <div className="btn-drawer-2 transition-bottom-2">innovations</div>
 
-                                <button className="btn-2">
+                                <button
+                                    type="button"
+                                    className="btn-2 touch-manipulation"
+                                    onClick={handleExplore}
+                                    onTouchEnd={handleExplore}
+                                    aria-label="Explore Solutions"
+                                >
                                     <span className="btn-text-2">Explore Solutions</span>
                                 </button>
 
@@ -193,6 +226,10 @@ const Hero = () => {
                                             justify-content: center;
                                             cursor: pointer;
                                             margin-left: 0;
+                                            touch-action: manipulation;
+                                            -webkit-tap-highlight-color: transparent;
+                                            width: 100%;
+                                            max-width: 280px;
                                         }
                                         .btn-2 {
                                             position: relative;
@@ -226,6 +263,7 @@ const Hero = () => {
                                             transition: transform calc(0.5 * var(--duration)) ease, opacity calc(0.5 * var(--duration)) ease;
                                             filter: blur(2px);
                                             z-index: 1;
+                                            pointer-events: none;
                                         }
                                         .transition-top-2 { top: 0; left: 0; border-radius: 12px 12px 0 0; align-items: start; }
                                         .transition-bottom-2 { bottom: 0; right: 0; border-radius: 0 0 12px 12px; align-items: end; }
@@ -250,41 +288,87 @@ const Hero = () => {
                                         .btn-corner-2:nth-of-type(3) { bottom: 0; right: 0; transform: translate(var(--corner-dist), var(--corner-dist)) rotate(-90deg); }
                                         .btn-corner-2:nth-of-type(4) { bottom: 0; left: 0; transform: translate(calc(-1 * var(--corner-dist)), var(--corner-dist)) rotate(0deg); }
 
-                                        .btn-container-2:hover .btn-2 {
+                                        .btn-container-2:hover .btn-2, .btn-container-2.active-hover .btn-2 {
                                             transform: scale(1.05);
                                             filter: drop-shadow(0 10px 15px rgba(16,185,129,0.3));
                                         }
-                                        .btn-container-2:hover .transition-top-2 {
+                                        .btn-container-2:hover .transition-top-2, .btn-container-2.active-hover .transition-top-2 {
                                             transform: translateY(-24px) rotateZ(-3deg);
                                             filter: blur(0px);
                                             opacity: 1;
                                         }
-                                        .btn-container-2:hover .transition-bottom-2 {
+                                        .btn-container-2:hover .transition-bottom-2, .btn-container-2.active-hover .transition-bottom-2 {
                                             transform: translateY(24px) rotateZ(3deg);
                                             filter: blur(0px);
                                             opacity: 1;
                                         }
-                                        .btn-container-2:hover .btn-text-2 {
+                                        .btn-container-2:hover .btn-text-2, .btn-container-2.active-hover .btn-text-2 {
                                             transform: scale(1.05);
                                         }
-                                        .btn-container-2:hover {
+                                        .btn-container-2:hover, .btn-container-2.active-hover {
                                             --corner-color: rgba(52, 211, 153, 0.8);
                                         }
-                                        .btn-container-2:hover .btn-corner-2:first-of-type {
+                                        .btn-container-2:hover .btn-corner-2:first-of-type, .btn-container-2.active-hover .btn-corner-2:first-of-type {
                                             transform: translate(calc(-1 * var(--corner-multiplier) * var(--corner-dist)), calc(-1 * var(--corner-multiplier) * var(--corner-dist))) rotate(90deg);
                                             filter: drop-shadow(-5px 5px 2px var(--corner-color));
                                         }
-                                        .btn-container-2:hover .btn-corner-2:nth-of-type(2) {
+                                        .btn-container-2:hover .btn-corner-2:nth-of-type(2), .btn-container-2.active-hover .btn-corner-2:nth-of-type(2) {
                                             transform: translate(calc(var(--corner-multiplier) * var(--corner-dist)), calc(-1 * var(--corner-multiplier) * var(--corner-dist))) rotate(180deg);
                                             filter: drop-shadow(-5px 5px 2px var(--corner-color));
                                         }
-                                        .btn-container-2:hover .btn-corner-2:nth-of-type(3) {
+                                        .btn-container-2:hover .btn-corner-2:nth-of-type(3), .btn-container-2.active-hover .btn-corner-2:nth-of-type(3) {
                                             transform: translate(calc(var(--corner-multiplier) * var(--corner-dist)), calc(var(--corner-multiplier) * var(--corner-dist))) rotate(-90deg);
                                             filter: drop-shadow(-5px 5px 2px var(--corner-color));
                                         }
-                                        .btn-container-2:hover .btn-corner-2:nth-of-type(4) {
+                                        .btn-container-2:hover .btn-corner-2:nth-of-type(4), .btn-container-2.active-hover .btn-corner-2:nth-of-type(4) {
                                             transform: translate(calc(-1 * var(--corner-multiplier) * var(--corner-dist)), calc(var(--corner-multiplier) * var(--corner-dist))) rotate(0deg);
                                             filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                        }
+
+                                        @media (hover: none) and (pointer: coarse) {
+                                            .btn-container-2:active .btn-2 {
+                                                transform: scale(1.05);
+                                                filter: drop-shadow(0 10px 15px rgba(16,185,129,0.3));
+                                            }
+                                            .btn-container-2:active .transition-top-2 {
+                                                transform: translateY(-24px) rotateZ(-3deg);
+                                                filter: blur(0px);
+                                                opacity: 1;
+                                            }
+                                            .btn-container-2:active .transition-bottom-2 {
+                                                transform: translateY(24px) rotateZ(3deg);
+                                                filter: blur(0px);
+                                                opacity: 1;
+                                            }
+                                            .btn-container-2:active .btn-text-2 {
+                                                transform: scale(1.05);
+                                            }
+                                            .btn-container-2:active {
+                                                --corner-color: rgba(52, 211, 153, 0.8);
+                                            }
+                                            .btn-container-2:active .btn-corner-2:first-of-type {
+                                                transform: translate(calc(-1 * var(--corner-multiplier) * var(--corner-dist)), calc(-1 * var(--corner-multiplier) * var(--corner-dist))) rotate(90deg);
+                                                filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                            }
+                                            .btn-container-2:active .btn-corner-2:nth-of-type(2) {
+                                                transform: translate(calc(var(--corner-multiplier) * var(--corner-dist)), calc(-1 * var(--corner-multiplier) * var(--corner-dist))) rotate(180deg);
+                                                filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                            }
+                                            .btn-container-2:active .btn-corner-2:nth-of-type(3) {
+                                                transform: translate(calc(var(--corner-multiplier) * var(--corner-dist)), calc(var(--corner-multiplier) * var(--corner-dist))) rotate(-90deg);
+                                                filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                            }
+                                            .btn-container-2:active .btn-corner-2:nth-of-type(4) {
+                                                transform: translate(calc(-1 * var(--corner-multiplier) * var(--corner-dist)), calc(var(--corner-multiplier) * var(--corner-dist))) rotate(0deg);
+                                                filter: drop-shadow(-5px 5px 2px var(--corner-color));
+                                            }
+                                        }
+
+                                        @media (min-width: 640px) {
+                                            .btn-container-2 {
+                                                width: auto;
+                                                max-width: none;
+                                            }
                                         }
                                     `}
                                 </style>
@@ -302,7 +386,7 @@ const Hero = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1, duration: 1 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-3"
+                className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
             >
                 <span className="text-[10px] uppercase tracking-[0.3em] text-zinc-500 font-medium">Scroll to explore</span>
                 <div className="w-[1px] h-16 bg-white/10 relative overflow-hidden">

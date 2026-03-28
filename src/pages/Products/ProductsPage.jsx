@@ -8,12 +8,20 @@ const categoryMap = {
   Ultron: 'Powering the Future',
   'AI-Drive Through': 'Commute',
   REEWS: 'Wireless Future',
+  'Smart EV Integration': 'Connected Mobility',
+  REZONIX: 'Wireless Future',
+  'CCTV-Based Attendance': 'AI Vision',
+  'INTELLEXA AI': 'Intelligent Solutions',
 };
 
 const taglineMap = {
   Ultron: 'Smart Energy, Smarter Future',
   'AI-Drive Through': 'Browser-based navigation',
-  REEWS: 'Smart Home, Retrofit Compatibility',
+  REEWS: 'Seconds Ahead, Lives Saved.',
+  'Smart EV Integration': 'IoT-powered mobile EV command center',
+  REZONIX: 'Intelligent Power, Wireless Future.',
+  'CCTV-Based Attendance': 'Instant Attendance, Effortless Accuracy.',
+  'INTELLEXA AI': 'Drive Smarter, Stay Connected',
 };
 
 const fillGrid = (data) => {
@@ -63,7 +71,7 @@ const ProductCard = ({ product, onOpen, index }) => {
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
       {/* image */}
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="relative aspect-[3/4] overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
@@ -243,13 +251,13 @@ const ProductsPage = () => {
   const [filter, setFilter] = useState('All');
   const [filterOpen, setFilterOpen] = useState(false);
 
-  const cards = fillGrid(productsData);
+  const cards = productsData;
   const filteredCards =
     filter === 'All'
       ? cards
       : cards.filter((p) => (categoryMap[p.name] || '') === filter);
 
-  const categories = ['All', 'Powering the Future', 'Commute', 'Wireless Future'];
+  const categories = ['All', 'Powering the Future', 'Commute', 'Wireless Future', 'Connected Mobility', 'AI Vision', 'Intelligent Solutions'];
 
   return (
     <>
@@ -353,7 +361,7 @@ const ProductsPage = () => {
             <AnimatePresence mode="popLayout">
               {filteredCards.map((product, index) => (
                 <ProductCard
-                  key={product._key}
+                  key={product.id}
                   product={product}
                   index={index}
                   onOpen={setSelectedProduct}
@@ -403,7 +411,7 @@ const ProductsPage = () => {
                   <img
                     src={selectedProduct.image}
                     alt={selectedProduct.name}
-                    className="w-full h-full object-cover min-h-[300px]"
+                    className="w-full h-full object-cover min-h-[700px]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/30" />
                 </div>

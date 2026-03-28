@@ -15,6 +15,7 @@ import collageTwo from '../../assets/images/Achievement_Image.png';
 import collageThree from '../../assets/images/Processors.jpeg';
 import collageFour from '../../assets/images/Weighbridge_AI.png';
 import teamImage from '../../assets/images/testimonials.png';
+import { useTheme } from '../../context/ThemeContext';
 
 const leaders = [
   {
@@ -38,6 +39,7 @@ const leaders = [
 ];
 
 const AboutPage = () => {
+  const { isDark } = useTheme();
   const collageImages = [collageOne, collageTwo, collageThree, collageFour];
 
   return (
@@ -190,13 +192,15 @@ const AboutPage = () => {
 
       <section className="pb-16 md:pb-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="max-w-6xl mx-auto border border-white/10 overflow-hidden">
+          <div className={`max-w-6xl mx-auto relative overflow-hidden border ${isDark ? 'border-white/10 bg-white/[0.02]' : 'border-emerald-500/20 bg-black/50'}`}>
             <iframe
               title="RYM Grenergy Location"
               src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
               className="w-full h-64 md:h-80"
+              style={{ filter: isDark ? 'grayscale(0.48) saturate(0.72) brightness(0.68) contrast(1.1)' : 'grayscale(0.25) saturate(0.85) brightness(0.82) contrast(1.05)' }}
               loading="lazy"
             />
+            <div className={`pointer-events-none absolute inset-0 ${isDark ? 'bg-emerald-500/18 mix-blend-multiply' : 'bg-emerald-500/14 mix-blend-multiply'}`} />
           </div>
         </div>
       </section>

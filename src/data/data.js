@@ -1,11 +1,14 @@
 import productUltron from '../assets/images/Processors.jpeg';
 import productAiDrive from '../assets/images/Weighbridge_AI.png';
-import productReews from '../assets/images/Indias_1st_Smart_and_Indigeneous_Earthquake_Early_.png';
+import productReews from '../assets/images/product.png';
 import achievementImage from '../assets/images/Achievement_Image.png';
 import journeyImage from '../assets/images/image.png';
 import productGeneral1 from '../assets/images/product.jpeg';
-import productGeneral2 from '../assets/images/product (1).jpeg';
 import evCharging from '../assets/images/EV_Charging.jpeg';
+import evIntegration from '../assets/images/EV-integration.jpg';
+import rezonixImage from '../assets/images/Renox.png';
+import cctvAttendanceImage from '../assets/images/CCTV.png';
+import intellexaImage from '../assets/images/Intelexa.png';
 import achievementNrl5thPrize from '../assets/images/achievement_nrl_5th_prize.jpg';
 import achievementNrlAwardCeremony from '../assets/images/achievement_nrl_award_ceremony.jpg';
 import achievementNrlGroupPhoto from '../assets/images/achievement_nrl_group_photo.jpg';
@@ -42,8 +45,32 @@ export const productsData = [
   {
     id: 3,
     name: 'REEWS',
-    description: 'REEWS EQ Alert is a Regional Earthquake Early Warning System designed to detect seismic activity within seconds and issue instant alerts to reduce loss of life and infrastructure damage. Using real-time ground motion sensing, fast data processing, and automated notification networks, it provides communities, industries, and critical infrastructure with precious lead time to take protective action.',
+    description: 'Earthquake Early Detection & Warning System - Seconds Ahead, Lives Saved. REEWS is a seismic sensor platform designed for early earthquake detection and rapid warning. It identifies tremors in advance to provide crucial lead time, continuously collects real-time seismic data, enables remote sensor monitoring and control, supports pipelined data transmission to minimize data loss, and triggers SOS alerts with a 10-second to 5-minute safety buffer. Developed for InventisLab to improve public and infrastructure safety.',
     image: productReews
+  },
+  {
+    id: 4,
+    name: 'Smart EV Integration',
+    description: 'Drive smarter, stay connected. Our IoT-powered Smart EV Integration interface provides battery capacity monitoring, daily battery analytics, and solar energy generation insights in one dashboard. Key capabilities include vehicle performance monitoring, security control (remote locking, ignition management, anti-theft support), park mode assistance for tight spaces, real-time battery status, service and maintenance alerts, and document management notifications for insurance and registration.',
+    image: evIntegration
+  },
+  {
+    id: 5,
+    name: 'REZONIX',
+    description: 'Intelligent Power, Wireless Future. REZONIX is a wireless energy platform built for modern connected environments. Key features include smart charging that dynamically adjusts transmission frequencies to maximize wireless energy efficiency, multi-device charging for simultaneous charging of smartphones and wearables, and smart home and retrofit compatibility for seamless integration into existing spaces without major infrastructure changes. Developed for Synchronous Build Digital Pvt. Ltd.',
+    image: rezonixImage
+  },
+  {
+    id: 6,
+    name: 'CCTV-Based Attendance',
+    description: 'Live CCTV feed captures faces in real-time or from stored images, and AI performs face recognition to mark attendance automatically. Post-feed analysis improves scheduled-duration accuracy up to 98%. Tech stack includes IP cameras, a face-recognition AI model, video/image processing framework, and database with cloud storage. Best suited for high-foot-traffic areas such as building entrances and subway stations where reliable, low-touch attendance and monitoring are required.',
+    image: cctvAttendanceImage
+  },
+  {
+    id: 7,
+    name: 'INTELLEXA AI',
+    description: 'Universal Document Intelligence platform for enterprise and government. INTELLEXA AI handles scanned, handwritten, low-quality, and legacy documents across all formats. Features include True Multilingual AI with OCR and conversational input/output across languages and scripts, Deep Contextual Understanding with semantic reasoning and entity extraction, and Conversational Knowledge Access for natural document interaction. Ask questions, research, compare, and summarize documents naturally. Enterprise-grade security, scalability, and customization for large-scale deployments. Deployed with ICED and IIT Roorkee.',
+    image: intellexaImage
   }
 ];
 export const achievementsData = [

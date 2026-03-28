@@ -62,7 +62,7 @@ const Achievements = () => {
 
                     {/* Other Achievements - Grid */}
                     <motion.div
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-5 md:gap-6 lg:gap-[30px]"
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-5 md:gap-6 lg:gap-[30px]"
                         variants={containerVariants}
                         initial="hidden"
                         whileInView="visible"

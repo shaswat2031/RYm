@@ -50,7 +50,7 @@ const Products = () => {
                     </motion.div>
 
                     <motion.div
-                        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5 sm:gap-6 lg:gap-8 mt-[40px] md:mt-[60px]"
+                        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-5 sm:gap-6 lg:gap-8 mt-[40px] md:mt-[60px]"
                         variants={containerVariants}
                         initial="hidden"
                         whileInView="visible"
@@ -120,7 +120,7 @@ const Products = () => {
                                     <div className="absolute inset-0 bg-gradient-to-t from-[#111111] lg:bg-gradient-to-r via-transparent to-transparent opacity-60"></div>
                                 </div>
 
-                                <div className="p-8 md:p-12 lg:p-16 flex flex-col gap-6 md:gap-8">
+                                <div className="p-6 md:p-10 lg:p-16 flex flex-col gap-6 md:gap-8">
                                     <div>
                                         <span className="inline-block px-4 py-1.5 bg-[#10b981]/10 border border-[#10b981]/30 rounded-full text-[#10b981] text-[0.8rem] md:text-[0.85rem] font-bold uppercase tracking-[2px] mb-4">Innovation</span>
                                         <h2 className="text-[2rem] md:text-[2.5rem] lg:text-[3rem] font-bold text-white leading-tight">{selectedProduct.name}</h2>
