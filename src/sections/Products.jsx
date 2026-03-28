@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes, FaCheckCircle, FaRocket, FaGlobe, FaArrowRight } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 import { productsData } from '../data/data';
 
 const Products = () => {
+    const navigate = useNavigate();
     const [selectedProduct, setSelectedProduct] = useState(null);
     const homeProducts = productsData.slice(0, 3);
 
@@ -82,6 +84,22 @@ const Products = () => {
                                 </div>
                             </motion.div>
                         ))}
+                    </motion.div>
+
+                    <motion.div
+                        className="mt-8 md:mt-10 flex justify-center"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.15, duration: 0.5 }}
+                    >
+                        <button
+                            onClick={() => navigate('/products')}
+                            className="group inline-flex items-center gap-2 px-7 md:px-8 py-3.5 rounded-full border border-[#10b981]/40 bg-[#10b981]/10 text-[#10b981] text-sm md:text-base font-bold uppercase tracking-[1.2px] transition-all duration-300 hover:bg-[#10b981] hover:text-white hover:border-[#10b981]"
+                        >
+                            Explore More
+                            <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+                        </button>
                     </motion.div>
                 </div>
             </section>

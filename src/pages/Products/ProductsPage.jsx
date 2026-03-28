@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
-import { FaArrowRight, FaTimes, FaChevronDown, FaFilter, FaSortAmountDown } from 'react-icons/fa';
+import { FaArrowRight, FaTimes } from 'react-icons/fa';
 import { productsData } from '../../data/data';
 
 /* ───────── helpers ───────── */
@@ -249,7 +249,6 @@ const FilterPill = ({ label, active, onClick }) => (
 const ProductsPage = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [filter, setFilter] = useState('All');
-  const [filterOpen, setFilterOpen] = useState(false);
 
   const cards = productsData;
   const filteredCards =
@@ -293,64 +292,25 @@ const ProductsPage = () => {
               </motion.h1>
             </motion.div>
 
-            {/* toolbar row */}
+            {/* toolbar row without Filter/Relevance buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col md:flex-row items-center justify-between gap-6"
+              className="flex items-center justify-center"
             >
-              {/* filter side */}
-              <div className="flex items-center gap-3 flex-wrap">
-                <button
-                  onClick={() => setFilterOpen(!filterOpen)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/[0.08] rounded-xl text-zinc-400 text-xs font-semibold uppercase tracking-wider hover:border-white/20 hover:text-zinc-200 transition-all duration-300 bg-white/[0.02] backdrop-blur-sm"
-                >
-                  <FaFilter className="text-[9px] text-emerald-500" />
-                  Filter
-                  <FaChevronDown className={`text-[8px] transition-transform duration-300 ${filterOpen ? 'rotate-180' : ''}`} />
-                </button>
-
-                <AnimatePresence>
-                  {filterOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -10 }}
-                      className="flex gap-2 flex-wrap"
-                    >
-                      {categories.map((cat) => (
-                        <FilterPill
-                          key={cat}
-                          label={cat}
-                          active={filter === cat}
-                          onClick={() => setFilter(cat)}
-                        />
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* always-visible pills on desktop */}
-                <div className="hidden md:flex gap-2">
-                  {!filterOpen && categories.map((cat) => (
-                    <FilterPill
-                      key={cat}
-                      label={cat}
-                      active={filter === cat}
-                      onClick={() => setFilter(cat)}
-                    />
-                  ))}
-                </div>
+              <div className="flex items-center gap-3 flex-wrap justify-center">
+                {categories.map((cat) => (
+                  <FilterPill
+                    key={cat}
+                    label={cat}
+                    active={filter === cat}
+                    onClick={() => setFilter(cat)}
+                  />
+                ))}
               </div>
-
-              {/* relevance */}
-              <button className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/[0.08] rounded-xl text-zinc-400 text-xs font-semibold uppercase tracking-wider hover:border-white/20 hover:text-zinc-200 transition-all duration-300 bg-white/[0.02] backdrop-blur-sm">
-                <FaSortAmountDown className="text-[9px] text-emerald-500" />
-                Relevance
-                <FaChevronDown className="text-[8px]" />
-              </button>
             </motion.div>
+
           </div>
 
           {/* ── Cards Grid ── */}

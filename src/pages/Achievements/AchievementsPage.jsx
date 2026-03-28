@@ -52,24 +52,24 @@ const AchievementsPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.7 }}
-          className="columns-1 gap-6 sm:columns-2 lg:columns-3"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {mediaCards.map((item) => (
             <motion.article
               key={item.id}
               whileHover={{ y: -6 }}
-              className="mb-6 break-inside-avoid overflow-hidden border border-emerald-400/20 bg-[#111217] shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
+              className="h-[420px] overflow-hidden rounded-xl border border-emerald-400/20 bg-[#111217] shadow-[0_20px_40px_rgba(0,0,0,0.35)] md:rounded-2xl"
             >
-              <div className="mx-5 mt-5 h-52 overflow-hidden border border-black/40 bg-[#0f1117]">
+              <div className="mx-5 mt-5 h-52 overflow-hidden rounded-lg border border-black/40 bg-[#0f1117]">
                 <img src={item.image} alt={item.title} className="h-full w-full object-cover" loading="lazy" />
               </div>
 
-              <div className="space-y-2 p-5">
+              <div className="flex h-[calc(100%-14.25rem)] flex-col space-y-2 p-5">
                 <div className="flex items-center justify-between text-xs text-white/55">
                   <span className="font-semibold text-emerald-400">{item.category}</span>
                 </div>
                 <h3 className="text-xl font-semibold leading-tight">{item.title}</h3>
-                <p className="text-sm italic leading-relaxed text-white/60">{item.description}</p>
+                <p className="overflow-hidden text-sm italic leading-relaxed text-white/60">{item.description}</p>
               </div>
             </motion.article>
           ))}

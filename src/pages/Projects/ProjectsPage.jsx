@@ -7,16 +7,14 @@ import {
   FaPhoneAlt,
   FaEnvelope,
   FaUserTie,
-  FaChevronDown,
-  FaChevronUp,
   FaTimes,
   FaArrowRight
 } from 'react-icons/fa';
-import aiVisual from '../../assets/images/Weighbridge_AI.png';
-import intellexaVisual from '../../assets/images/product.png';
+import aiVisual from '../../assets/images/CCTV.png';
+import intellexaVisual from '../../assets/images/Intelexa.png';
 import evVisual from '../../assets/images/EV_Charging.jpeg';
 import idpVisual from '../../assets/images/IDP.png';
-import eqVisual from '../../assets/images/Section_Image.jpeg';
+import eqVisual from '../../assets/images/product.png';
 import driveVisual from '../../assets/images/AIDrive.png';
 import rezonixVisual from '../../assets/images/Renox.png';
 import ais140Visual from '../../assets/images/AIS.png';
@@ -47,7 +45,7 @@ const projectDetails = [
   {
     id: 'intellexa-ai',
     title: 'INTELLEXA AI',
-    subtitle: 'Drive Smarter, Stay Connected',
+    subtitle: 'Intellexa AI',
     accent: 'cyan',
     coverImage: intellexaVisual,
     sections: [
@@ -66,7 +64,7 @@ const projectDetails = [
   },
   {
     id: 'smart-ev-integration',
-    title: 'SMART EV INTEGRATION',
+    title: 'SMART EV CHARGING',
     subtitle: 'Drive Smarter, Stay Connected',
     accent: 'cyan',
     coverImage: evVisual,
@@ -329,11 +327,11 @@ const ProjectsPage = () => {
               whileHover={{ y: -8 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.6, delay: Math.min(index * 0.06, 0.32) }}
-              className="relative h-fit overflow-hidden border border-white/15 bg-[#10141a]/90 shadow-[0_20px_35px_rgba(0,0,0,0.35)] transition-colors duration-300 hover:border-cyan-500/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.5)]"
+              className="relative flex h-full min-h-[640px] flex-col overflow-hidden border border-white/15 bg-[#10141a]/90 shadow-[0_20px_35px_rgba(0,0,0,0.35)] transition-colors duration-300 hover:border-cyan-500/40 hover:shadow-[0_25px_50px_rgba(0,0,0,0.5)]"
             >
               <ProjectVisualSection project={project} accent={accent} />
 
-              <div className="relative p-4">
+              <div className="relative flex flex-1 flex-col p-4">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <h2 className="text-base font-extrabold uppercase tracking-tight text-white md:text-lg">{project.title}</h2>
                   <span className={`border px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${accent.chip}`}>
@@ -387,7 +385,7 @@ const ProjectsPage = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="group mt-4 inline-flex items-center gap-2.5 rounded-lg bg-emerald-500 px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-black transition-all hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:scale-95"
+                  className="group mt-auto inline-flex items-center gap-2.5 rounded-lg bg-emerald-500 px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-black transition-all hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:scale-95"
                 >
                   Know More
                   <FaArrowRight className="text-[10px] transition-transform duration-300 group-hover:translate-x-1" />

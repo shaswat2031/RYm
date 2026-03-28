@@ -62,34 +62,54 @@ const TestimonialsPage = () => {
             </motion.p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
-            {testimonialsData.map((item, index) => (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.06 }}
-                className="group h-full border border-white/15 bg-gradient-to-br from-white/[0.06] to-white/[0.02] rounded-2xl p-6 md:p-7 flex flex-col"
-              >
-                <div className="flex gap-1 text-amber-300 text-sm mb-4">{'★★★★★'}</div>
-                <p className="text-zinc-200 leading-7 mb-6 flex-1">{item.content}</p>
+          <div className="relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-24 bg-linear-to-r from-[#040406] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-24 bg-linear-to-l from-[#040406] to-transparent z-10" />
 
-                <div className="pt-5 border-t border-white/10 flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full overflow-hidden border border-emerald-500/40">
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white leading-tight">{item.name}</h3>
-                    <p className="text-xs text-emerald-300">{item.position} • {item.company}</p>
-                    <p className="text-[11px] text-zinc-500 mt-0.5">{item.date}</p>
-                  </div>
+            <div className="flex w-max animate-[testimonialsMarquee_36s_linear_infinite]">
+              {[0, 1].map((row) => (
+                <div key={row} className="flex gap-6 md:gap-8 pr-6 md:pr-8" aria-hidden={row === 1}>
+                  {testimonialsData.map((item, index) => (
+                    <motion.article
+                      key={`${row}-${item.id}`}
+                      initial={{ opacity: 0, y: 22 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.06 }}
+                      className="group w-[340px] md:w-[420px] min-h-[260px] border border-white/15 bg-linear-to-br from-white/6 to-white/2 rounded-2xl p-6 md:p-7 flex flex-col shrink-0"
+                    >
+                      <div className="flex gap-1 text-amber-300 text-sm mb-4">{'★★★★★'}</div>
+                      <p className="text-zinc-200 leading-7 mb-6 flex-1">{item.content}</p>
+
+                      <div className="pt-5 border-t border-white/10 flex items-center gap-3">
+                        <div className="w-12 h-12 rounded-full overflow-hidden border border-emerald-500/40 shrink-0">
+                          <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-white leading-tight">{item.name}</h3>
+                          <p className="text-xs text-emerald-300">{item.position} • {item.company}</p>
+                          <p className="text-[11px] text-zinc-500 mt-0.5">{item.date}</p>
+                        </div>
+                      </div>
+                    </motion.article>
+                  ))}
                 </div>
-              </motion.article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      <style>{`
+        @keyframes testimonialsMarquee {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+      `}</style>
 
       <section className="relative py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">

@@ -17,7 +17,7 @@ const Features = () => {
         },
         {
             id: 3,
-            icon: '💻',
+            icon: '💡',
             title: 'Smart Integration',
             description: 'IoT automation and smart grid integration for seamless energy management.'
         }
@@ -43,7 +43,7 @@ const Features = () => {
     };
 
     return (
-        <section className="relative overflow-hidden py-[50px] md:py-[100px] bg-[#0a0a0a]" id="features">
+        <section className="relative overflow-hidden pt-[20px] pb-[50px] md:pt-[40px] md:pb-[100px] bg-[#0a0a0a]" id="features">
             <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
                 {/* Section Header */}
                 <motion.div

@@ -4,6 +4,9 @@ import {
   FaLightbulb, FaChartLine, FaCogs, FaMapMarkerAlt,
   FaLink, FaRobot, FaArrowRight, FaPlus, FaStar, FaUsers,
 } from 'react-icons/fa';
+import carrer1 from '../../assets/images/carrer1.jpg';
+import carrer2 from '../../assets/images/carrer2.jpg';
+import carrer3 from '../../assets/images/carrer3.png';
 
 /* ─────────────── data ─────────────── */
 const perks = [
@@ -174,17 +177,17 @@ const CareersPage = () => {
     {
       title: 'How we Inspire',
       description: 'RYM Grenergy is an innovative tech company driven by passion in renewable energy and automation. Through cutting-edge technology, we are shaping the future by pioneering smart green solutions for efficiency and sustainability in the industry.',
-      image: "https://images.unsplash.com/photo-1497435334941-8c899ea9c631?q=80&w=600&auto=format&fit=crop"
+      image: carrer3,
     },
     {
       title: 'How we Act',
       description: 'At RYM Grenergy, innovators from diverse backgrounds come together with shared purpose, collaborating on impactful projects. United by our drive to transform energy and technology, we empower each team member to grow with us.',
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop"
+      image: carrer1,
     },
     {
       title: 'How we Grow',
       description: 'RYM Grenergy brings together innovators driven by a common mission: to shape the future with intelligent, sustainable, and eco-friendly solutions. We enable collaborative growth and technological innovation for sustainable future.',
-      image: "https://images.unsplash.com/photo-1542621334-a2587f10e046?q=80&w=600&auto=format&fit=crop"
+      image: carrer2,
     },
   ];
 
@@ -195,7 +198,7 @@ const CareersPage = () => {
     { title: 'Engineering', image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=600&auto=format&fit=crop' },
     { title: 'Research', image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop' },
     { title: 'Product', image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=600&auto=format&fit=crop' },
-    { title: 'Operations', image: 'https://images.unsplash.com/photo-1664575602276-acd073f1300c?q=80&w=600&auto=format&fit=crop' },
+    { title: 'Operations', image: 'https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
   ];
 
   // Learning data for "Students"
@@ -331,7 +334,7 @@ const CareersPage = () => {
                   >
                     <div className="absolute inset-0 bg-emerald-500/10 mix-blend-overlay z-10" />
                     <img
-                      src="https://images.unsplash.com/photo-1518882570151-157128e78fa1?q=80&w=800&auto=format&fit=crop"
+                      src="/src/assets/images/join.jpg"
                       alt="Renewable Energy Tech"
                       className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                     />
@@ -412,12 +415,7 @@ const CareersPage = () => {
                       </div>
                       <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-emerald-400 transition-colors">{item.title}</h3>
                       <p className="text-gray-400 text-sm leading-relaxed">{item.description}</p>
-                      <motion.button
-                        whileHover={{ x: 5 }}
-                        className="mt-6 text-emerald-400 font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all"
-                      >
-                        Know More →
-                      </motion.button>
+
                     </motion.div>
                   ))}
                 </div>

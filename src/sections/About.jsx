@@ -1,43 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaLeaf, FaBolt, FaMicrochip, FaCogs, FaGlobeEurope, FaProjectDiagram } from 'react-icons/fa';
+import { FaArrowRight, FaCogs, FaGlobeEurope, FaProjectDiagram } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import aboutImage from '../assets/images/Section_Image.jpeg';
 
 const About = () => {
     const navigate = useNavigate();
-    const features = [
-        {
-            icon: <FaLeaf className="w-6 h-6" />,
-            title: 'Sustainable Solutions',
-            description: 'Eco-friendly battery systems and renewable technologies that reduce environmental impact.',
-            accent: 'from-emerald-500/20 to-teal-500/0',
-            color: 'emerald',
-            borderColor: 'border-emerald-500/30',
-            bgColor: 'bg-emerald-500/5'
-        },
-        {
-            icon: <FaBolt className="w-6 h-6" />,
-            title: 'AI-Powered Innovation',
-            description: 'Intelligent inverters and automation devices optimized for maximum efficiency.',
-            accent: 'from-yellow-500/20 to-orange-500/0',
-            color: 'yellow',
-            borderColor: 'border-yellow-500/30',
-            bgColor: 'bg-yellow-500/5'
-        },
-        {
-            icon: <FaMicrochip className="w-6 h-6" />,
-            title: 'Smart Integration',
-            description: 'IoT automation and smart grid integration for seamless energy management.',
-            accent: 'from-blue-500/20 to-indigo-500/0',
-            color: 'blue',
-            borderColor: 'border-blue-500/30',
-            bgColor: 'bg-blue-500/5'
-        }
-    ];
 
     return (
-        <section className="relative pt-8 pb-20 md:pt-12 md:pb-28 lg:pt-16 lg:pb-36 overflow-hidden bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]" id="about">
+        <section className="relative pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-16 lg:pb-16 overflow-hidden bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]" id="about">
             {/* Animated Background Elements */}
             <div className="absolute top-1/4 -left-20 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" />
             <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDelay: '1s' }} />
@@ -50,7 +21,7 @@ const About = () => {
 
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
                 {/* Section Header */}
-                <div className="max-w-5xl mx-auto mb-14 md:mb-20 lg:mb-24">
+                <div className="mb-14 md:mb-20 lg:mb-24">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -76,7 +47,7 @@ const About = () => {
                         transition={{ delay: 0.1, duration: 0.8 }}
                         className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 md:mb-8 tracking-tight leading-[1.1]"
                     >
-                        About <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">RYM Grenergy</span>
+                    About <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">RYM Grenergy</span>
                     </motion.h2>
 
                     <motion.p
@@ -91,7 +62,7 @@ const About = () => {
                 </div>
 
                 {/* Operations Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-center mb-28 md:mb-40 lg:mb-48">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-start mb-0">
                     {/* Visual Side */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
@@ -129,7 +100,7 @@ const About = () => {
                             >
                                 <div className="bg-black/70 backdrop-blur-xl border border-emerald-500/40 px-4 py-3 rounded-xl hover:border-emerald-500/80 transition-all duration-300">
                                     <span className="text-emerald-300 font-bold text-sm tracking-widest uppercase">
-                                        ◆ Tactical Energy Operations
+                                        ◆Tactical Energy Operations
                                     </span>
                                 </div>
                             </motion.div>
@@ -227,136 +198,6 @@ const About = () => {
                             </span>
                             <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-full" />
                         </motion.button>
-                    </motion.div>
-                </div>
-
-                {/* Features Divider */}
-                <motion.div
-                    className="w-full h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent mb-20 md:mb-28 lg:mb-36"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    style={{ originX: 0.5 }}
-                />
-
-                {/* Features Grid */}
-                <div className="max-w-7xl mx-auto">
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10"
-                    >
-                        {features.map((feature, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.15, duration: 0.6 }}
-                                whileHover={{ y: -8 }}
-                                className="relative group h-full"
-                            >
-                                {/* Animated Background Glow */}
-                                <motion.div
-                                    className={`absolute -inset-0.5 bg-gradient-to-br ${feature.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-xl`}
-                                    animate={{
-                                        opacity: [0, 0.3, 0],
-                                    }}
-                                    transition={{
-                                        duration: 2,
-                                        repeat: Infinity,
-                                        delay: index * 0.3,
-                                    }}
-                                />
-
-                                <div className={`relative h-full min-h-[340px] p-8 md:p-10 rounded-3xl ${feature.bgColor} border ${feature.borderColor} backdrop-blur-sm hover:border-opacity-60 transition-all duration-500 flex flex-col items-start gap-6 group-hover:bg-opacity-10 overflow-hidden`}>
-
-                                    {/* Animated Top Border Line */}
-                                    <motion.div
-                                        className={`absolute top-0 left-0 h-1 bg-gradient-to-r ${index === 0 ? 'from-emerald-400 to-teal-400' :
-                                                index === 1 ? 'from-yellow-400 to-orange-400' :
-                                                    'from-blue-400 to-indigo-400'
-                                            }`}
-                                        initial={{ width: 0 }}
-                                        whileInView={{ width: '100%' }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: 0.2 + index * 0.15, duration: 0.8 }}
-                                    />
-
-                                    {/* Icon Container */}
-                                    <motion.div
-                                        className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.bgColor} border ${feature.borderColor} flex items-center justify-center text-2xl transition-all duration-500 group-hover:scale-125 group-hover:shadow-lg relative`}
-                                        whileHover={{ rotate: 12 }}
-                                    >
-                                        <span className={`${index === 0 ? 'text-emerald-400' :
-                                                index === 1 ? 'text-yellow-400' :
-                                                    'text-blue-400'
-                                            }`}>
-                                            {feature.icon}
-                                        </span>
-                                        <motion.div
-                                            className={`absolute inset-0 rounded-2xl opacity-20 ${feature.bgColor}`}
-                                            animate={{
-                                                boxShadow: [
-                                                    `0 0 20px ${index === 0 ? 'rgba(16,185,129,0)' :
-                                                        index === 1 ? 'rgba(250,204,21,0)' :
-                                                            'rgba(59,130,246,0)'
-                                                    }`,
-                                                    `0 0 30px ${index === 0 ? 'rgba(16,185,129,0.4)' :
-                                                        index === 1 ? 'rgba(250,204,21,0.4)' :
-                                                            'rgba(59,130,246,0.4)'
-                                                    }`,
-                                                    `0 0 20px ${index === 0 ? 'rgba(16,185,129,0)' :
-                                                        index === 1 ? 'rgba(250,204,21,0)' :
-                                                            'rgba(59,130,246,0)'
-                                                    }`
-                                                ]
-                                            }}
-                                            transition={{ duration: 2, repeat: Infinity }}
-                                        />
-                                    </motion.div>
-
-                                    {/* Content */}
-                                    <div className="flex-grow">
-                                        <h4 className={`text-xl md:text-2xl font-bold text-white group-hover:${index === 0 ? 'text-emerald-400' :
-                                                index === 1 ? 'text-yellow-400' :
-                                                    'text-blue-400'
-                                            } transition-colors leading-tight mb-4 duration-300`}>
-                                            {feature.title}
-                                        </h4>
-
-                                        <p className="text-zinc-400 text-sm md:text-base leading-relaxed group-hover:text-zinc-200 transition-colors duration-300">
-                                            {feature.description}
-                                        </p>
-                                    </div>
-
-                                    {/* Bottom Accent Bar */}
-                                    <motion.div
-                                        className="mt-auto pt-6 w-full overflow-hidden"
-                                        initial={{ width: 0 }}
-                                        whileInView={{ width: '100%' }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: 0.3 + index * 0.15, duration: 0.8 }}
-                                    >
-                                        <div className={`h-1 w-full bg-gradient-to-r ${index === 0 ? 'from-emerald-400 to-teal-400' :
-                                                index === 1 ? 'from-yellow-400 to-orange-400' :
-                                                    'from-blue-400 to-indigo-400'
-                                            } opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full`} />
-                                    </motion.div>
-
-                                    {/* Hover Corner Indicator */}
-                                    <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                        <FaArrowRight className={`text-lg ${index === 0 ? 'text-emerald-400' :
-                                                index === 1 ? 'text-yellow-400' :
-                                                    'text-blue-400'
-                                            }`} />
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
                     </motion.div>
                 </div>
             </div>

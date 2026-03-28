@@ -60,7 +60,7 @@ const AboutPage = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
               <div className="hidden lg:flex lg:col-span-1 items-start justify-center pt-8">
-                <p className="text-4xl font-bold text-emerald-400 rotate-180 tracking-wide" style={{ writingMode: 'vertical-rl' }}>
+                <p className="text-6xl font-bold text-emerald-400 rotate-180 tracking-wide" style={{ writingMode: 'vertical-rl' }}>
                   Our Leadership
                 </p>
               </div>
