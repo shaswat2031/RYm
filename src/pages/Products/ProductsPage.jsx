@@ -411,7 +411,7 @@ const ProductsPage = () => {
                   <img
                     src={selectedProduct.image}
                     alt={selectedProduct.name}
-                    className="w-full h-full object-cover min-h-[700px]"
+                    className="w-full h-full object-cover min-h-[280px] sm:min-h-[420px] md:min-h-[520px] lg:min-h-[700px]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/30" />
                 </div>

@@ -37,7 +37,7 @@ const About = () => {
     ];
 
     return (
-        <section className="relative py-20 md:py-32 lg:py-48 overflow-hidden bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]" id="about">
+        <section className="relative pt-8 pb-20 md:pt-12 md:pb-28 lg:pt-16 lg:pb-36 overflow-hidden bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505]" id="about">
             {/* Animated Background Elements */}
             <div className="absolute top-1/4 -left-20 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" />
             <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDelay: '1s' }} />
@@ -50,7 +50,7 @@ const About = () => {
 
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
                 {/* Section Header */}
-                <div className="max-w-5xl mx-auto mb-20 md:mb-32 lg:mb-40">
+                <div className="max-w-5xl mx-auto mb-14 md:mb-20 lg:mb-24">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}

@@ -158,8 +158,8 @@ const Footer = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-gray-500 text-sm">&copy; {currentYear} RYM Grenergy. All rights reserved.</p>
-            <div className="flex items-center gap-6 text-sm">
+            <p className="text-gray-500 text-sm text-center sm:text-left">&copy; {currentYear} RYM Grenergy. All rights reserved.</p>
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-6 text-sm">
               <a href="#" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Privacy Policy</a>
               <span className="text-gray-600">•</span>
               <a href="#" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Terms of Service</a>

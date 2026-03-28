@@ -5,6 +5,7 @@ import { productsData } from '../data/data';
 
 const Products = () => {
     const [selectedProduct, setSelectedProduct] = useState(null);
+    const homeProducts = productsData.slice(0, 3);
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -56,7 +57,7 @@ const Products = () => {
                         whileInView="visible"
                         viewport={{ once: true }}
                     >
-                        {productsData.map((product) => (
+                        {homeProducts.map((product) => (
                             <motion.div
                                 key={product.id}
                                 className="group relative bg-[#111111] border border-[#222222] rounded-[16px] md:rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#10b981] hover:shadow-[0_20px_40px_rgba(16,185,129,0.1)] flex flex-col h-full"
