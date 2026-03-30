@@ -239,9 +239,18 @@ const ContactIcon = ({ kind }) => {
 };
 
 const ProjectVisualSection = ({ project, accent }) => {
+  const isAisProject = project.id === 'ais-140-gps-devices';
+
   return (
     <div className="group relative h-52 w-full overflow-hidden border-b border-white/20">
-      <img src={project.coverImage} alt={`${project.title} visual`} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" loading="lazy" />
+      <img
+        src={project.coverImage}
+        alt={`${project.title} visual`}
+        className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-110 ${
+          isAisProject ? 'object-contain bg-[#07090f] p-2' : 'object-cover'
+        }`}
+        loading="lazy"
+      />
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#05080d]/95 via-[#05080d]/75 to-[#05080d]/35" />
       <div
@@ -265,7 +274,12 @@ const ProjectVisualSection = ({ project, accent }) => {
       </div>
 
       <div className="absolute bottom-3 right-3 h-24 w-20 overflow-hidden rounded-xl border-2 border-white/80 bg-black/35 shadow-[0_12px_24px_rgba(0,0,0,0.45)] sm:h-28 sm:w-24 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:rotate-2 group-hover:scale-105">
-        <img src={project.coverImage} alt={`${project.title} app preview`} className="h-full w-full object-cover" loading="lazy" />
+        <img
+          src={project.coverImage}
+          alt={`${project.title} app preview`}
+          className={`h-full w-full ${isAisProject ? 'object-contain bg-[#07090f]' : 'object-cover'}`}
+          loading="lazy"
+        />
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-1 overflow-hidden bg-black/35">
@@ -517,7 +531,9 @@ const ProjectsPage = () => {
                 <img
                   src={selectedProject.coverImage}
                   alt={selectedProject.title}
-                  className="h-full w-full object-cover"
+                  className={`h-full w-full ${
+                    selectedProject.id === 'ais-140-gps-devices' ? 'object-contain bg-[#07090f]' : 'object-cover'
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]/30 md:bg-gradient-to-r" />
                 

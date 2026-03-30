@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { FaArrowUp } from 'react-icons/fa';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
@@ -29,6 +30,43 @@ const ScrollToTop = () => {
     }
   }, [pathname, hash]);
   return null;
+};
+
+const ScrollToTopButton = () => {
+  const { pathname } = useLocation();
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(window.scrollY > 320);
+  }, [pathname]);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      setIsVisible(window.scrollY > 320);
+    };
+
+    toggleVisibility();
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', toggleVisibility);
+    };
+  }, []);
+
+  if (!isVisible) {
+    return null;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center bg-emerald-400 text-black transition-colors hover:bg-emerald-300"
+      aria-label="Back to top"
+    >
+      <FaArrowUp />
+    </button>
+  );
 };
 
 function App() {
@@ -67,6 +105,7 @@ function App() {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/careers" element={<CareersPage />} />
               </Routes>
+              <ScrollToTopButton />
             </main>
             <Footer />
           </motion.div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 import { achievementsPageData } from '../../data/data';
 import journeyImage from '../../assets/images/image.png';
@@ -12,10 +12,6 @@ const AchievementsPage = () => {
     ...item,
     id: `${item.id}-${index}`
   }));
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -200,14 +196,6 @@ const AchievementsPage = () => {
         </div>
       </section>
 
-      <button
-        type="button"
-        onClick={scrollToTop}
-        className="fixed bottom-8 right-6 z-20 flex h-12 w-12 items-center justify-center bg-emerald-400 text-black shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-300"
-        aria-label="Scroll to top"
-      >
-        <FiArrowUp className="text-xl" />
-      </button>
     </div>
   );
 };

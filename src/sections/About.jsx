@@ -72,7 +72,7 @@ const About = () => {
                         className="relative group order-2 lg:order-1"
                     >
                         <motion.div
-                            className="absolute -inset-6 bg-gradient-to-br from-emerald-500/20 to-blue-500/10 rounded-[3rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                            className="absolute -inset-6 bg-linear-to-br from-emerald-500/20 to-blue-500/10 rounded-[3rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
                             animate={{
                                 boxShadow: [
                                     '0 0 60px rgba(16,185,129,0.1)',
@@ -88,7 +88,7 @@ const About = () => {
                                 alt="Tactical Energy Operations"
                                 className="w-full h-full object-cover group-hover:grayscale-0 transition-all duration-700"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                            <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
 
                             {/* Tactical Energy Operations Label */}
                             <motion.div

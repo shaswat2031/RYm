@@ -5,7 +5,6 @@ import {
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
-  FaArrowUp,
 } from 'react-icons/fa';
 import leaderOne from '../../assets/images/YR.png';
 import leaderTwo from '../../assets/images/AryanSani.png';
@@ -251,13 +250,6 @@ const AboutPage = () => {
         </div>
       </section>
 
-      <button
-        className="fixed bottom-6 right-6 w-10 h-10 bg-emerald-400 text-black flex items-center justify-center hover:bg-emerald-300 transition-colors z-30"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Back to top"
-      >
-        <FaArrowUp />
-      </button>
     </div>
   );
 };

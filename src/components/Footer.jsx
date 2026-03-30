@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaTwitter, FaGithub } from 'react-icons/fa';
+import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -39,9 +39,8 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: <FaLinkedin />, href: '#', label: 'LinkedIn' },
-    { icon: <FaTwitter />, href: '#', label: 'Twitter' },
-    { icon: <FaGithub />, href: '#', label: 'GitHub' }
+    { icon: <FaLinkedin />, href: 'https://www.linkedin.com/company/rym-grenergy/', label: 'LinkedIn' },
+    { icon: <FaInstagram />, href: 'https://www.instagram.com/rym.grenergy?igsh=bzluaGg0ODdsdmd1', label: 'Instagram' }
   ];
 
   return (
