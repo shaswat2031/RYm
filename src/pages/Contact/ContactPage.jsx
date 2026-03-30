@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -47,15 +47,13 @@ const ContactPage = () => {
     {
       icon: <FaMapMarkerAlt className="text-emerald-400" />,
       label: 'Address',
-      value: 'Gurugram, NCR, India',
+      value: 'RYM Grenergy, L105, Baluda Rd, PRECORE CITY, Gurugram, Sohna Rural, Haryana 122103',
       href: null,
     },
   ];
 
-  const socialLinks = [
-    { icon: <FaInstagram />, label: 'Instagram', href: 'https://www.instagram.com/rym.grenergy?igsh=bzluaGg0ODdsdmd1' },
-    { icon: <FaLinkedin />, label: 'LinkedIn', href: 'https://www.linkedin.com/company/rym-grenergy/' },
-  ];
+  const mapEmbedUrl =
+    'https://maps.google.com/maps?q=RYM%20Grenergy%2C%20L105%2C%20Baluda%20Rd%2C%20PRECORE%20CITY%2C%20Gurugram%2C%20Sohna%20Rural%2C%20Haryana%20122103&t=&z=15&ie=UTF8&iwloc=&output=embed';
 
   return (
     <div className="relative overflow-hidden bg-black text-white">
@@ -102,19 +100,15 @@ const ContactPage = () => {
                   ))}
                 </div>
 
-                <div className="mt-10 flex items-center gap-3 lg:pl-10">
-                  {socialLinks.map((social) => (
-                    <motion.a
-                      key={social.label}
-                      href={social.href}
-                      aria-label={social.label}
-                      whileHover={{ y: -3, scale: 1.04 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-white/5 text-zinc-300 transition-colors hover:border-emerald-400/50 hover:text-emerald-300"
-                    >
-                      {social.icon}
-                    </motion.a>
-                  ))}
+                <div className="relative mt-10 overflow-hidden rounded-sm border border-emerald-500/20 bg-black/40 lg:ml-10">
+                  <iframe
+                    title="RYM Grenergy Location"
+                    src={mapEmbedUrl}
+                    className="h-64 w-full"
+                    style={{ filter: 'grayscale(0.45) saturate(0.8) brightness(0.7) contrast(1.08)' }}
+                    loading="lazy"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-emerald-500/20 mix-blend-multiply" />
                 </div>
               </motion.div>
 

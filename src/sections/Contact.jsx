@@ -40,7 +40,7 @@ const Contact = () => {
         {
             icon: <FaMapMarkerAlt />,
             title: 'Location',
-            content: 'Gurugram, NCR, India'
+            content: 'RYM Grenergy, L105, Baluda Rd, PRECORE CITY, Gurugram, Sohna Rural, Haryana 122103'
         },
         {
             icon: <FaPhoneAlt />,
@@ -84,7 +84,7 @@ const Contact = () => {
                 >
                     <iframe
                         title="RYM Grenergy Location"
-                        src="https://maps.google.com/maps?q=Gurugram%20NCR%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        src="https://maps.google.com/maps?q=RYM%20Grenergy%2C%20L105%2C%20Baluda%20Rd%2C%20PRECORE%20CITY%2C%20Gurugram%2C%20Sohna%20Rural%2C%20Haryana%20122103&t=&z=15&ie=UTF8&iwloc=&output=embed"
                         className="w-full h-64 md:h-80 lg:h-96"
                         style={{ filter: 'grayscale(0.48) saturate(0.72) brightness(0.68) contrast(1.1)' }}
                         loading="lazy"
