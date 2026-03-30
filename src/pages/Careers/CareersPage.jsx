@@ -7,6 +7,7 @@ import {
 import carrer1 from '../../assets/images/carrer1.jpg';
 import carrer2 from '../../assets/images/carrer2.jpg';
 import carrer3 from '../../assets/images/carrer3.png';
+import joinImage from '../../assets/images/join.jpg';
 
 /* ─────────────── data ─────────────── */
 const perks = [
@@ -334,7 +335,7 @@ const CareersPage = () => {
                   >
                     <div className="absolute inset-0 bg-emerald-500/10 mix-blend-overlay z-10" />
                     <img
-                      src="/src/assets/images/join.jpg"
+                      src={joinImage}
                       alt="Renewable Energy Tech"
                       className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                     />
