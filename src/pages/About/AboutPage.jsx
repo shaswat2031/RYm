@@ -9,11 +9,9 @@ import {
 import leaderOne from '../../assets/images/YR.png';
 import leaderTwo from '../../assets/images/AryanSani.png';
 import leaderThree from '../../assets/images/image copy.png';
-import collageOne from '../../assets/images/Section_Image.jpeg';
-import collageTwo from '../../assets/images/Achievement_Image.png';
-import collageThree from '../../assets/images/Processors.jpeg';
-import collageFour from '../../assets/images/Weighbridge_AI.png';
-import teamImage from '../../assets/images/testimonials.png';
+import topAboutImage from '../../assets/images/Section_Image.jpeg';
+import aboutImageOne from '../../assets/images/achievement_kpit_gold_award.jpg';
+import aboutImageTwo from '../../assets/images/achievement_nrl_group_photo.jpg';
 import { useTheme } from '../../context/ThemeContext';
 
 const leaders = [
@@ -39,7 +37,7 @@ const leaders = [
 
 const AboutPage = () => {
   const { isDark } = useTheme();
-  const collageImages = [collageOne, collageTwo, collageThree, collageFour];
+  const aboutImages = [topAboutImage, aboutImageOne, aboutImageTwo];
 
   return (
     <div className="bg-black text-white">
@@ -160,25 +158,28 @@ const AboutPage = () => {
                 In 2022, we announced a bold and simple plan: to enable the future of energy by developing the world&apos;s greenest battery cell.
               </p>
               <p className="text-zinc-300 max-w-2xl leading-relaxed text-sm">
-                At RYM Grenergy, we build AI-driven solutions, smart automation platforms, IoT-enabled hardware,
-                and intelligent embedded systems. We focus on applied deep-tech research and rapid prototyping,
-                translating ideas into scalable digital-physical technologies that solve real-world challenges
-                across energy, infrastructure, mobility, public safety, and industrial domains. By combining
-                artificial intelligence, edge computing, and smart hardware design, we create adaptable systems
-                that enhance efficiency, resilience, and long-term impact.
+                RYM Grenergy is a deep-tech company focused on building sustainable energy solutions and intelligent systems. We are committed to driving innovation in energy and advanced technologies.
+
+                We specialize in AI-driven solutions, smart automation platforms, IoT-enabled hardware, and embedded systems. By combining artificial intelligence, edge computing, and smart hardware design, we create scalable solutions that solve real-world challenges across energy, infrastructure, mobility, and industrial domains.
+
+                Our goal is to develop efficient, resilient, and sustainable technologies that empower industries and contribute to a smarter, greener future.
+                
+                
+                
+                
+                
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 md:gap-5">
-              {collageImages.map((image, index) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+              {aboutImages.map((image, index) => (
                 <div
                   key={image}
-                  className={`relative overflow-hidden border border-white/10 bg-zinc-900 ${index === 0 ? 'col-span-2 h-56 md:h-64' : 'h-44 md:h-48'
-                    }`}
+                  className={`relative overflow-hidden border border-white/10 bg-zinc-900 ${index === 0 ? 'sm:col-span-2 h-56 md:h-64' : 'h-52 md:h-64'}`}
                 >
                   <img
                     src={image}
-                    alt={`About collage ${index + 1}`}
+                    alt={`About section image ${index + 1}`}
                     className="w-full h-full object-cover opacity-90"
                   />
                 </div>

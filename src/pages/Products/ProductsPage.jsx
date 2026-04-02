@@ -6,7 +6,7 @@ import { productsData } from '../../data/data';
 /* ───────── helpers ───────── */
 const categoryMap = {
   Ultron: 'Powering the Future',
-  'AI-Drive Through': 'Commute',
+  'Weighbridge AI': 'Commute',
   REEWS: 'Wireless Future',
   'Smart EV Integration': 'Connected Mobility',
   REZONIX: 'Wireless Future',
