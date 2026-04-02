@@ -39,7 +39,7 @@ const Hero = () => {
         exploreNavLockRef.current = true;
         setIsNavigating(true);
         setTimeout(() => {
-            navigate('/about');
+            navigate('/projects');
         }, 450); // Keep the animation but reduce mobile tap latency
     };
 

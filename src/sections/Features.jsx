@@ -6,7 +6,7 @@ const Features = () => {
         {
             id: 1,
             icon: '🌿',
-            title: 'Sustainable Solutions',
+            title: 'Deep Solutions',
             description: 'Eco-friendly battery systems and renewable technologies that reduce environmental impact.'
         },
         {
@@ -43,11 +43,11 @@ const Features = () => {
     };
 
     return (
-        <section className="relative overflow-hidden pt-[20px] pb-[50px] md:pt-[40px] md:pb-[100px] bg-[#0a0a0a]" id="features">
+        <section className="relative overflow-hidden pt-[20px] pb-12.5 md:pt-[40px] md:pb-[100px] bg-[#0a0a0a]" id="features">
             <div className="container mx-auto px-4 md:px-6 max-w-[1400px]">
                 {/* Section Header */}
                 <motion.div
-                    className="text-center mb-[50px] md:mb-[80px]"
+                    className="text-center mb-[50px] md:mb-20"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}

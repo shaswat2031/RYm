@@ -1,8 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
 import { achievementsData } from '../data/data';
 
 const Achievements = () => {
+    const navigate = useNavigate();
+
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -86,6 +90,27 @@ const Achievements = () => {
                             </motion.div>
                         ))}
                     </motion.div>
+
+                    <div className="mt-10 flex justify-center md:mt-12">
+                        <motion.button
+                            type="button"
+                            onClick={() => navigate('/achievements')}
+                            initial={{ opacity: 0, y: 16 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, ease: 'easeOut' }}
+                            whileHover={{
+                                y: -3,
+                                scale: 1.03,
+                                boxShadow: '0 14px 30px rgba(16, 185, 129, 0.22)'
+                            }}
+                            whileTap={{ scale: 0.97 }}
+                            className="group inline-flex items-center gap-2 rounded-full border border-[#10b981]/40 bg-[#10b981]/10 px-6 py-3 text-sm font-bold uppercase tracking-[1.2px] text-[#10b981] transition-colors duration-300 hover:border-[#10b981] hover:bg-[#10b981] hover:text-white"
+                        >
+                            Explore More
+                            <FiArrowUpRight className="text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </motion.button>
+                    </div>
                 </div>
             </div>
         </section>

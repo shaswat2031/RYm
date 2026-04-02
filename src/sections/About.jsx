@@ -114,9 +114,9 @@ const About = () => {
                                 transition={{ delay: 0.4 }}
                             >
                                 {[
-                                    { label: 'Innovation Focus', value: 'Solid-State Tech', icon: <FaCogs /> },
-                                    { label: 'Global Standard', value: 'Smart Grid Ready', icon: <FaGlobeEurope /> },
-                                    { label: 'Future-Proof', value: 'EV Infrastructure', icon: <FaProjectDiagram /> }
+                                    { label: 'Innovation Focus', value: 'Artificial Intelligence', icon: <FaCogs /> },
+                                    { label: 'Global Standard', value: 'Internet of things', icon: <FaGlobeEurope /> },
+                                    { label: 'Future-Proof', value: 'Deep Learning', icon: <FaProjectDiagram /> }
                                 ].map((stat, i) => (
                                     <motion.div
                                         key={i}
@@ -157,7 +157,7 @@ const About = () => {
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.2 }}
                             >
-                                Innovative Tech
+                               Reimagining Technology into
                             </motion.span>
                             <br />
                             <motion.span
@@ -167,7 +167,7 @@ const About = () => {
                                 transition={{ delay: 0.3 }}
                                 className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400"
                             >
-                                Company Specializing in Sustainable Energy
+                               Intelligent Systems with AI & IoT
                             </motion.span>
                         </h3>
 
@@ -179,7 +179,7 @@ const About = () => {
                             transition={{ delay: 0.4 }}
                         >
                             <p className="leading-loose text-zinc-300 group">
-                                RYM Grenergy is an innovative tech company specialising in <span className="text-emerald-400 font-semibold">sustainable energy solutions</span>, smart automation, and renewable technologies. We develop <span className="text-white font-medium">eco-friendly battery systems</span>, AI-powered inverters, and IoT automation devices to optimize energy efficiency and reduce environmental impact.
+                                RYM Grenergy is an innovative tech company specialising in <span className="text-emerald-400 font-semibold">AI and IOT</span>, smart automation, and renewable technologies. We develop <span className="text-white font-medium">eco-friendly battery systems</span>, AI-powered inverters, and IoT automation devices to optimize energy efficiency and reduce environmental impact.
                             </p>
                             <p className="leading-loose">
                                 RYM is actively working on <span className="text-emerald-300 font-semibold">solid-state battery technology</span>, smart grid integration, and EV testbeds, collaborating with industry leaders to drive the future of green energy and smart infrastructure.
