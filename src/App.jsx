@@ -13,6 +13,8 @@ import CareersPage from './pages/Careers/CareersPage';
 import ProjectsPage from './pages/Projects/ProjectsPage';
 import TestimonialsPage from './pages/Testimonials/TestimonialsPage';
 import AchievementsPage from './pages/Achievements/AchievementsPage';
+import Privacy from './pages/Legal/Privacy';
+import Terms from './pages/Legal/Terms';
 import { ThemeProvider } from './context/ThemeContext';
 
 const ScrollToTop = () => {
@@ -104,6 +106,8 @@ function App() {
                 <Route path="/achievements" element={<AchievementsPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/careers" element={<CareersPage />} />
+                <Route path="/privacy-policy" element={<Privacy />} />
+                <Route path="/terms-of-service" element={<Terms />} />
               </Routes>
               <ScrollToTopButton />
             </main>

@@ -53,7 +53,7 @@ const Products = () => {
                     </motion.div>
 
                     <motion.div
-                        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-5 sm:gap-6 lg:gap-8 mt-[40px] md:mt-[60px]"
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 mt-[40px] md:mt-[60px]"
                         variants={containerVariants}
                         initial="hidden"
                         whileInView="visible"
@@ -65,9 +65,9 @@ const Products = () => {
                                 className="group relative bg-[#111111] border border-[#222222] rounded-[16px] md:rounded-[24px] overflow-hidden transition-all duration-300 hover:border-[#10b981] hover:shadow-[0_20px_40px_rgba(16,185,129,0.1)] flex flex-col h-full"
                                 variants={cardVariants}
                             >
-                                <div className="relative h-[200px] md:h-[260px] overflow-hidden">
-                                    <img src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent opacity-60"></div>
+                                <div className="relative h-[200px] md:h-[260px] overflow-hidden bg-[#0c0c0c] flex items-center justify-center p-4">
+                                    <img src={product.image} alt={product.name} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent opacity-60 pointer-events-none"></div>
                                 </div>
                                 <div className="p-6 md:p-8 flex flex-col flex-1">
                                     <h3 className="text-[1.25rem] md:text-[1.5rem] font-bold text-white mb-3 group-hover:text-[#10b981] transition-colors">{product.name}</h3>
@@ -134,9 +134,9 @@ const Products = () => {
                             </button>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                                <div className="relative h-[300px] lg:h-auto overflow-hidden">
-                                    <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full object-cover" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111] lg:bg-gradient-to-r via-transparent to-transparent opacity-60"></div>
+                                <div className="relative h-[300px] lg:h-auto overflow-hidden bg-[#080808] flex justify-center items-center p-6">
+                                    <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full max-h-[80vh] object-contain" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111] lg:bg-gradient-to-r via-transparent to-transparent opacity-60 pointer-events-none"></div>
                                 </div>
 
                                 <div className="p-6 md:p-10 lg:p-16 flex flex-col gap-6 md:gap-8">

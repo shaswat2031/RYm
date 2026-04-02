@@ -7,10 +7,9 @@ const Hero = () => {
     const navigate = useNavigate();
     // Advanced Typewriter Logic
     const words = [
-        'Energy Systems',
-        'Power Infrastructure',
-        'Green Technology',
-        'Smart Solutions'
+        'AI Solutions',
+        'Deep Learning',
+        'IOT Networks'
     ];
 
     const [index, setIndex] = useState(0);

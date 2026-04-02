@@ -1,4 +1,4 @@
-import productUltron from '../assets/images/Processors.jpeg';
+import productUltron from '../assets/Ultron.png';
 import productAiDrive from '../assets/images/Weighbridge_AI.png';
 import productReews from '../assets/images/product.png';
 import achievementImage from '../assets/images/Achievement_Image.png';
@@ -31,22 +31,28 @@ import sdg5 from '../assets/images/sdg (4).png';
 
 export const productsData = [
   {
-    id: 1,
-    name: 'Ultron',
-    description: 'Ultron is a next-generation sustainable battery technology designed to replace conventional lithium-based systems with safer, greener, and high-performance materials. It delivers high energy density, rapid turnaround time, and strong cycle life while eliminating the environmental and ethical issues tied to lithium and cobalt. Built for EVs and advanced energy applications, Ultron enables cleaner manufacturing, lower carbon footprint, and a more resilient supply chain—making it a transformative alternative for future mobility and power systems.',
-    image: productUltron
+    id: 7,
+    name: 'INTELLEXA AI',
+    description: 'Universal Document Intelligence platform for enterprise and government. INTELLEXA AI handles scanned, handwritten, low-quality, and legacy documents across all formats. Features include True Multilingual AI with OCR and conversational input/output across languages and scripts, Deep Contextual Understanding with semantic reasoning and entity extraction, and Conversational Knowledge Access for natural document interaction. Ask questions, research, compare, and summarize documents naturally. Enterprise-grade security, scalability, and customization for large-scale deployments. Deployed with ICED and IIT Roorkee.',
+    image: intellexaImage
   },
   {
     id: 2,
-    name: 'AI-Drive Through',
-    description: 'AI DriveThrough is an intelligent traffic-optimization system that guides vehicles at ideal speeds to bypass red lights, reduce travel time, and cut fuel consumption. By integrating real-time data, smart routing, and social connectivity features, it transforms daily commuting into a faster, smoother, and more efficient experience for urban drivers.',
+    name: 'Weighbridge AI',
+    description: 'Weighbridge AI is an intelligent traffic-optimization system that guides vehicles at ideal speeds to bypass red lights, reduce travel time, and cut fuel consumption. By integrating real-time data, smart routing, and social connectivity features, it transforms daily commuting into a faster, smoother, and more efficient experience for urban drivers.',
     image: productAiDrive
   },
   {
     id: 3,
-    name: 'REEWS',
+    name: 'EEW (Early Earthquake Warning System)',
     description: 'Earthquake Early Detection & Warning System - Seconds Ahead, Lives Saved. REEWS is a seismic sensor platform designed for early earthquake detection and rapid warning. It identifies tremors in advance to provide crucial lead time, continuously collects real-time seismic data, enables remote sensor monitoring and control, supports pipelined data transmission to minimize data loss, and triggers SOS alerts with a 10-second to 5-minute safety buffer. Developed for InventisLab to improve public and infrastructure safety.',
     image: productReews
+  },
+  {
+    id: 1,
+    name: 'Ultron AI',
+    description: 'Ultron AI is a next-generation neural orchestration engine designed to manage complex industrial data flows with unprecedented speed and accuracy. It leverages autonomous Deep Learning models to predict system failures, optimize resource allocation, and provide real-time decision support for large-scale enterprise environments. Built for scalability, Ultron AI eliminates manual processing bottlenecks, creating a truly intelligent and adaptive digital core for your organization.',
+    image: productUltron
   },
   {
     id: 4,
@@ -65,12 +71,6 @@ export const productsData = [
     name: 'CCTV-Based Attendance',
     description: 'Live CCTV feed captures faces in real-time or from stored images, and AI performs face recognition to mark attendance automatically. Post-feed analysis improves scheduled-duration accuracy up to 98%. Tech stack includes IP cameras, a face-recognition AI model, video/image processing framework, and database with cloud storage. Best suited for high-foot-traffic areas such as building entrances and subway stations where reliable, low-touch attendance and monitoring are required.',
     image: cctvAttendanceImage
-  },
-  {
-    id: 7,
-    name: 'INTELLEXA AI',
-    description: 'Universal Document Intelligence platform for enterprise and government. INTELLEXA AI handles scanned, handwritten, low-quality, and legacy documents across all formats. Features include True Multilingual AI with OCR and conversational input/output across languages and scripts, Deep Contextual Understanding with semantic reasoning and entity extraction, and Conversational Knowledge Access for natural document interaction. Ask questions, research, compare, and summarize documents naturally. Enterprise-grade security, scalability, and customization for large-scale deployments. Deployed with ICED and IIT Roorkee.',
-    image: intellexaImage
   }
 ];
 export const achievementsData = [
@@ -277,12 +277,12 @@ export const sdgIcons = [
 ];
 export const faqData = [
   {
-    question: 'What does RYM Grenergy specialize in?',
-    answer: 'RYM Grenergy specializes in sustainable energy solutions, smart automation, and renewable technologies. We develop eco-friendly battery systems, AI-powered inverters, and IoT automation devices.'
+    question: 'What does RYM specialize in?',
+    answer: 'RYM specializes in cutting-edge AI Solutions, Deep Learning architectures, and IOT Ecosystems. We build intelligent automation systems, autonomous agents, and connected sensor networks that transform how industries operate.'
   },
   {
-    question: 'What is Ultron?',
-    answer: 'Ultron is our flagship AI-powered energy management system that optimizes efficiency, reduces costs, and future-proofs your infrastructure.'
+    question: 'What is Ultron AI?',
+    answer: 'Ultron AI is our flagship neural orchestration system that uses Deep Learning to automate complex decision-making and optimize large-scale data infrastructures.'
   },
   {
     question: 'How much energy capacity does RYM offer?',
@@ -297,29 +297,30 @@ export const faqData = [
     answer: 'RYM has received the Gold Award at KPIT SPARKLE and numerous other recognitions for innovation in sustainable technology and smart energy systems.'
   },
   {
-    question: 'Are RYM products environmentally friendly?',
-    answer: 'Absolutely! All our products are designed with sustainability in mind, achieving 0% lower CO₂ emissions compared to conventional energy manufacturing.'
+    question: 'Are RYM solutions scalable?',
+    answer: 'Absolutely! Our AI and IOT frameworks are built on cloud-native architectures, allowing for seamless scaling from pilot projects to global enterprise deployments with 99.9% uptime.'
   }
 ];
 export const statsData = [
   {
     id: 1,
-    value: '0',
-    label: 'A diverse, inter-disciplinary team of talent.',
-    prefix: 'FOUNDED'
+    value: '50',
+    suffix: '+',
+    label: 'Deployment-ready AI models and neural architectures.',
+    prefix: 'AI MODELS'
   },
   {
     id: 2,
-    value: '0',
+    value: '99',
     suffix: '%',
-    label: 'Lower CO₂ emissions compared to conventional energy manufacturing.',
-    prefix: 'REDUCED FOOTPRINT'
+    label: 'Uptime for distributed IOT networks and edge devices.',
+    prefix: 'IOT RELIABILITY'
   },
   {
     id: 3,
-    value: '0.0',
-    suffix: 'ready',
-    label: 'Automated, data-driven production ecosystems powered by IOT and AI.',
-    prefix: 'SMART MANUFACTURING'
+    value: '10',
+    suffix: 'ms',
+    label: 'Latencies achieved with our Deep Learning inference engines.',
+    prefix: 'DL SPEED'
   }
 ];

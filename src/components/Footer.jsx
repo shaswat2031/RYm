@@ -14,7 +14,7 @@ const Footer = () => {
         { name: 'Our Projects', href: '/projects' },
         { name: 'Achievements', href: '/achievements' },
         { name: 'Testimonials', href: '/testimonials' },
-            { name: 'Careers', href: '/careers' },
+        { name: 'Careers', href: '/careers' },
         { name: 'Contact', href: '/contact' }
       ]
     },
@@ -32,8 +32,8 @@ const Footer = () => {
       links: [
         { name: 'Documentation', href: '#' },
         { name: 'Blog', href: '#' },
-        { name: 'Privacy Policy', href: '#' },
-        { name: 'Terms of Service', href: '#' }
+        { name: 'Privacy Policy', href: '/privacy-policy' },
+        { name: 'Terms of Service', href: '/terms-of-service' }
       ]
     }
   ];
@@ -49,10 +49,10 @@ const Footer = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/5 via-transparent to-transparent pointer-events-none" />
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/3 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-500/3 rounded-full blur-3xl pointer-events-none" />
-      
+
       {/* Top border */}
       <div className="w-full h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent" />
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
         <div className="pt-16 pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
@@ -73,7 +73,7 @@ const Footer = () => {
                   Building the future of clean energy through AI, IoT, and smart automation—powering a more efficient and sustainable world.
                 </p>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="flex items-center gap-3 text-gray-400 hover:text-emerald-400 transition-colors duration-200">
                   <FaMapMarkerAlt className="text-emerald-500 flex-shrink-0" />
@@ -132,7 +132,7 @@ const Footer = () => {
                             {link.name}
                           </Link>
                         ) : (
-                          <a 
+                          <a
                             href={link.href}
                             className="text-gray-400 text-sm hover:text-emerald-400 transition-colors duration-200 block"
                           >
@@ -159,11 +159,9 @@ const Footer = () => {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm text-center sm:text-left">&copy; {currentYear} RYM Grenergy. All rights reserved.</p>
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-6 text-sm">
-              <a href="#" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Privacy Policy</a>
+              <Link to="/privacy-policy" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Privacy Policy</Link>
               <span className="text-gray-600">•</span>
-              <a href="#" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Terms of Service</a>
-              <span className="text-gray-600">•</span>
-              <a href="#" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Vehicle Recalls</a>
+              <Link to="/terms-of-service" className="text-gray-500 hover:text-emerald-400 transition-colors duration-200">Terms of Service</Link>
             </div>
           </div>
         </motion.div>

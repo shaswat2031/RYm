@@ -5,21 +5,21 @@ import { productsData } from '../../data/data';
 
 /* ───────── helpers ───────── */
 const categoryMap = {
-  Ultron: 'Powering the Future',
+  'Ultron AI': 'Energy',
   'Weighbridge AI': 'Commute',
-  REEWS: 'Wireless Future',
+  'EEW (Early Earthquake Warning System)': 'Energy',
   'Smart EV Integration': 'Connected Mobility',
-  REZONIX: 'Wireless Future',
+  'REZONIX': 'Wireless Future',
   'CCTV-Based Attendance': 'AI Vision',
   'INTELLEXA AI': 'Intelligent Solutions',
 };
 
 const taglineMap = {
-  Ultron: 'Smart Energy, Smarter Future',
-  'AI-Drive Through': 'Browser-based navigation',
-  REEWS: 'Seconds Ahead, Lives Saved.',
+  'Ultron AI': 'Smart Energy, Smarter Future',
+  'Weighbridge AI': 'Smart traffic-optimization',
+  'EEW (Early Earthquake Warning System)': 'Seconds Ahead, Lives Saved.',
   'Smart EV Integration': 'IoT-powered mobile EV command center',
-  REZONIX: 'Intelligent Power, Wireless Future.',
+  'REZONIX': 'Intelligent Power, Wireless Future.',
   'CCTV-Based Attendance': 'Instant Attendance, Effortless Accuracy.',
   'INTELLEXA AI': 'Drive Smarter, Stay Connected',
 };
@@ -55,15 +55,15 @@ const ProductCard = ({ product, onOpen, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.55, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -8 }}
-      className="group relative flex flex-col bg-gradient-to-b from-[#111] to-[#0c0c0c] border border-white/[0.06] rounded-[20px] overflow-hidden transition-all duration-500 hover:border-emerald-500/40 hover:shadow-[0_30px_60px_-12px_rgba(16,185,129,0.15)]"
+      whileHover={{ y: -6 }}
+      className="group relative flex flex-col bg-gradient-to-b from-[#111] to-[#0a0a0a] border border-white/[0.06] rounded-[20px] overflow-hidden transition-all duration-500 hover:border-emerald-500/40 hover:shadow-[0_20px_40px_-12px_rgba(16,185,129,0.15)]"
       style={{ willChange: 'transform' }}
     >
       {/* spotlight follow cursor */}
       <div
         className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
-          background: 'radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(16,185,129,0.06), transparent 40%)',
+          background: 'radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(16,185,129,0.06), transparent 40%)',
         }}
       />
 
@@ -71,43 +71,42 @@ const ProductCard = ({ product, onOpen, index }) => {
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
       {/* image */}
-      <div className="relative aspect-[3/4] overflow-hidden">
+      <div className="relative h-[200px] md:h-[220px] w-full overflow-hidden bg-[#050505] flex items-center justify-center p-8 md:p-10">
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
+          className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110 group-hover:brightness-110"
         />
         {/* overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-transparent to-transparent opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-80 pointer-events-none" />
 
         {/* category pill floating on image */}
-        <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] text-zinc-300 font-medium tracking-widest uppercase opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-400">
+        <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] text-zinc-300 font-bold tracking-widest uppercase opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-400">
           {categoryMap[product.name] || 'Energy'}
         </div>
       </div>
 
       {/* info */}
-      <div className="relative z-20 p-6 flex flex-col gap-3 flex-1">
+      <div className="relative z-20 p-6 flex flex-col gap-3 flex-1 bg-gradient-to-b from-[#0a0a0a] to-[#0f0f0f]">
         {/* name + category */}
-        <div className="flex items-center gap-2.5">
-          <h3 className="text-white font-bold text-[1.1rem] tracking-tight">{product.name}</h3>
-          <span className="w-px h-4 bg-white/15" />
-          <span className="text-emerald-400/80 text-[11px] font-semibold tracking-wider uppercase">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-emerald-400/90 text-[10px] font-bold tracking-[0.15em] uppercase">
             {categoryMap[product.name] || 'Energy'}
           </span>
+          <h3 className="text-white font-bold text-[1.15rem] tracking-tight">{product.name}</h3>
         </div>
 
         {/* tagline */}
-        <p className="text-zinc-400 text-sm leading-relaxed font-light">
-          {taglineMap[product.name] || product.description?.slice(0, 50)}
+        <p className="text-zinc-400 text-sm leading-relaxed font-light mt-1">
+          {taglineMap[product.name] || (product.description ? product.description.slice(0, 80) + '...' : '')}
         </p>
 
         {/* CTA */}
         <button
           onClick={() => onOpen(product)}
-          className="mt-auto self-start inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-emerald-500 text-black text-[11px] font-extrabold uppercase tracking-[0.15em] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] hover:translate-x-0.5 active:scale-95"
+          className="mt-6 self-start inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold uppercase tracking-[0.1em] transition-all duration-300 hover:bg-emerald-500 hover:text-black hover:border-emerald-500 hover:shadow-[0_8px_20px_rgba(16,185,129,0.25)] active:scale-95"
         >
-          Know More <FaArrowRight className="text-[9px] -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+          Know More <FaArrowRight className="text-[10px] transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       </div>
     </motion.div>
@@ -256,7 +255,7 @@ const ProductsPage = () => {
       ? cards
       : cards.filter((p) => (categoryMap[p.name] || '') === filter);
 
-  const categories = ['All', 'Powering the Future', 'Commute', 'Wireless Future', 'Connected Mobility', 'AI Vision', 'Intelligent Solutions'];
+  const categories = ['All', 'Intelligent Solutions', 'Commute', 'Energy', 'Connected Mobility', 'Wireless Future', 'AI Vision'];
 
   return (
     <>
@@ -316,7 +315,7 @@ const ProductsPage = () => {
           {/* ── Cards Grid ── */}
           <motion.div
             layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
           >
             <AnimatePresence mode="popLayout">
               {filteredCards.map((product, index) => (
@@ -367,13 +366,13 @@ const ProductsPage = () => {
               </button>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-                <div className="relative overflow-hidden rounded-tl-[28px] rounded-bl-none md:rounded-bl-[28px] rounded-tr-[28px] md:rounded-tr-none">
+                <div className="relative overflow-hidden rounded-tl-[28px] rounded-bl-none md:rounded-bl-[28px] rounded-tr-[28px] md:rounded-tr-none bg-[#050505] flex items-center justify-center p-8 md:p-12">
                   <img
                     src={selectedProduct.image}
                     alt={selectedProduct.name}
-                    className="w-full h-full object-cover min-h-[280px] sm:min-h-[420px] md:min-h-[520px] lg:min-h-[700px]"
+                    className="w-full h-full object-contain max-h-[250px] sm:max-h-[350px] md:max-h-[450px]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/30" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/50 pointer-events-none" />
                 </div>
                 <div className="flex flex-col justify-center gap-5 p-8 md:p-10 lg:p-12">
                   <span className="inline-flex items-center gap-2 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em]">

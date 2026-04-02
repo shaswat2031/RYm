@@ -43,7 +43,7 @@ const Testimonials = () => {
                 </motion.div>
 
                 <motion.div
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-5 lg:gap-6"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
@@ -52,17 +52,15 @@ const Testimonials = () => {
                     {testimonialsData.map((testimonial) => (
                         <motion.div
                             key={testimonial.id}
-                            className="relative bg-linear-to-br from-white/8 to-white/3 border border-white/10 rounded-2xl p-5 md:p-6 backdrop-blur-sm transition-all duration-300 overflow-hidden group hover:border-emerald-500/50 hover:shadow-[0_16px_28px_rgba(16,185,129,0.14)] flex flex-col"
+                            className="relative bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-[2rem] p-8 md:p-10 transition-all duration-500 overflow-hidden group hover:border-emerald-500/30 hover:bg-white/[0.06] flex flex-col"
                             variants={cardVariants}
-                            whileHover={{ y: -8 }}
+                            whileHover={{ y: -10 }}
                         >
-                            <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-emerald-500/0 via-emerald-500/0 to-emerald-500/0 group-hover:from-emerald-500/10 group-hover:to-teal-500/5 transition-all duration-500 pointer-events-none" />
-
-                            <div className="flex gap-1 mb-4 relative z-10">
+                            <div className="flex gap-1 mb-6 relative z-10 text-emerald-400">
                                 {[...Array(5)].map((_, i) => (
                                     <motion.span
                                         key={i}
-                                        className="text-emerald-400 text-base drop-shadow-sm"
+                                        className="text-base drop-shadow-sm"
                                         initial={{ opacity: 0, scale: 0 }}
                                         whileInView={{ opacity: 1, scale: 1 }}
                                         viewport={{ once: true }}
@@ -74,32 +72,29 @@ const Testimonials = () => {
                             </div>
 
                             {/* Quote */}
-                            <div className="relative mb-5 flex-1 z-10">
-                                <p className="text-sm md:text-base leading-relaxed text-zinc-200 italic font-light">
+                            <div className="relative mb-8 flex-1 z-10">
+                                <p className="text-lg md:text-xl leading-relaxed text-zinc-200 italic font-light">
                                     "{testimonial.content}"
                                 </p>
                             </div>
 
                             {/* Divider */}
-                            <div className="h-px bg-linear-to-r from-white/0 via-white/10 to-white/0 my-4 relative z-10" />
+                            <div className="h-px bg-linear-to-r from-white/0 via-white/5 to-white/0 my-8 relative z-10" />
 
                             {/* Author Info */}
-                            <div className="flex items-center gap-3 relative z-10">
-                                <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-emerald-500/40 group-hover:border-emerald-500/80 transition-all duration-300 shrink-0">
+                            <div className="flex items-center gap-4 relative z-10">
+                                <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-emerald-500/20 group-hover:border-emerald-500/50 transition-all duration-500 shrink-0">
                                     <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
                                 </div>
                                 <div className="grow">
-                                    <h4 className="text-sm md:text-base font-semibold text-white mb-1">{testimonial.name}</h4>
-                                    <p className="text-xs md:text-sm text-emerald-400 font-medium mb-0.5">{testimonial.position}</p>
-                                    <p className="text-xs text-zinc-500">{testimonial.company}</p>
+                                    <h4 className="text-lg font-bold text-white mb-1 leading-tight">{testimonial.name}</h4>
+                                    <p className="text-sm text-emerald-400 font-medium">{testimonial.position}</p>
+                                    <p className="text-xs text-zinc-500 mt-1 uppercase tracking-widest">{testimonial.company}</p>
                                 </div>
                             </div>
 
-                            {/* Date */}
-                            <p className="text-xs text-zinc-600 mt-4 pt-3 border-t border-white/5 relative z-10">{testimonial.date}</p>
-
                             {/* Animated Background Overlay */}
-                            <div className="absolute -top-1/2 -right-1/4 w-1/2 h-full bg-linear-to-l from-emerald-500/20 to-transparent blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                            <div className="absolute -top-1/2 -right-1/4 w-1/2 h-full bg-linear-to-l from-emerald-500/10 to-transparent blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                         </motion.div>
                     ))}
                 </motion.div>

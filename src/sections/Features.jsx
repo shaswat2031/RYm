@@ -1,23 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { FaLeaf, FaBolt, FaLightbulb } from 'react-icons/fa';
 
 const Features = () => {
     const features = [
         {
             id: 1,
-            icon: '🌿',
+            icon: <FaLeaf className="text-[#10b981]" />,
             title: 'Deep Solutions',
             description: 'Eco-friendly battery systems and renewable technologies that reduce environmental impact.'
         },
         {
             id: 2,
-            icon: '⚡',
+            icon: <FaBolt className="text-[#10b981]" />,
             title: 'AI-Powered Innovation',
             description: 'Intelligent inverters and automation devices optimized for maximum efficiency.'
         },
         {
             id: 3,
-            icon: '💡',
+            icon: <FaLightbulb className="text-[#10b981]" />,
             title: 'Smart Integration',
             description: 'IoT automation and smart grid integration for seamless energy management.'
         }

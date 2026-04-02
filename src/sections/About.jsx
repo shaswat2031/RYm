@@ -62,7 +62,7 @@ const About = () => {
                 </div>
 
                 {/* Operations Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-start mb-0">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-center mb-0">
                     {/* Visual Side */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
@@ -170,35 +170,45 @@ const About = () => {
                                Intelligent Systems with AI & IoT
                             </motion.span>
                         </h3>
-
-                        <motion.div
-                            className="space-y-5 md:space-y-6 text-zinc-400 text-sm md:text-base lg:text-lg leading-relaxed font-light mb-10 md:mb-14"
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.4 }}
-                        >
-                            <p className="leading-loose text-zinc-300 group">
-                                RYM Grenergy is an innovative tech company specialising in <span className="text-emerald-400 font-semibold">AI and IOT</span>, smart automation, and renewable technologies. We develop <span className="text-white font-medium">eco-friendly battery systems</span>, AI-powered inverters, and IoT automation devices to optimize energy efficiency and reduce environmental impact.
-                            </p>
-                            <p className="leading-loose">
-                                RYM is actively working on <span className="text-emerald-300 font-semibold">solid-state battery technology</span>, smart grid integration, and EV testbeds, collaborating with industry leaders to drive the future of green energy and smart infrastructure.
-                            </p>
-                        </motion.div>
-
-                        <motion.button
-                            onClick={() => navigate('/contact')}
-                            className="group relative px-8 md:px-10 py-3.5 md:py-4 rounded-full border border-emerald-500/50 bg-gradient-to-r from-emerald-500/10 to-teal-500/5 text-emerald-300 font-bold hover:text-white overflow-hidden transition-all duration-300 flex items-center gap-3 active:scale-95 text-sm md:text-base"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                        >
-                            <span className="relative z-10 flex items-center gap-3">
-                                Learn More About Operations
-                                <FaArrowRight className="text-xs group-hover:translate-x-1 group-hover:rotate-45 transition-all duration-300" />
-                            </span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-full" />
-                        </motion.button>
                     </motion.div>
+                </div>
+
+                {/* Description and Action below the layout Grid */}
+                <div className="mt-12 md:mt-16 lg:mt-20 max-w-4xl">
+                    <motion.div
+                        className="space-y-6 md:space-y-8 text-zinc-400 text-base md:text-lg lg:text-xl leading-[1.8] md:leading-loose font-light mb-10 md:mb-14"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.4 }}
+                    >
+                        <p className="text-zinc-300">
+                            In 2022, we announced a bold and simple plan: to enable the future of energy by developing the <span className="text-emerald-400 font-semibold">world's greenest battery cell</span>.
+                        </p>
+                        <p>
+                            RYM Grenergy is a deep-tech company focused on building <span className="text-white font-medium">sustainable energy solutions</span> and intelligent systems. We are committed to driving innovation in energy and advanced technologies. We specialize in AI-driven solutions, smart automation platforms, IoT-enabled hardware, and embedded systems.
+                        </p>
+                        <p>
+                            By combining <span className="text-emerald-300 font-semibold">artificial intelligence, edge computing, and smart hardware design</span>, we create scalable solutions that solve real-world challenges across energy, infrastructure, mobility, and industrial domains. Our goal is to develop efficient, resilient, and sustainable technologies that empower industries and contribute to a smarter, greener future.
+                        </p>
+                    </motion.div>
+
+                    <motion.button
+                        onClick={() => navigate('/contact')}
+                        className="group relative px-8 md:px-10 py-3.5 md:py-4 rounded-full border border-emerald-500/50 bg-gradient-to-r from-emerald-500/10 to-teal-500/5 text-emerald-300 font-bold hover:text-white overflow-hidden transition-all duration-300 flex items-center gap-3 active:scale-95 text-sm md:text-base w-fit"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.5 }}
+                    >
+                        <span className="relative z-10 flex items-center gap-3">
+                            Learn More About Operations
+                            <FaArrowRight className="text-xs group-hover:translate-x-1 group-hover:rotate-45 transition-all duration-300" />
+                        </span>
+                        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-full" />
+                    </motion.button>
                 </div>
             </div>
         </section>
