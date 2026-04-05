@@ -71,6 +71,38 @@ const ScrollToTopButton = () => {
   );
 };
 
+const PageTransition = ({ children }) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
+    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+    exit={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
+    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+  >
+    {children}
+  </motion.div>
+);
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><Homepage /></PageTransition>} />
+        <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
+        <Route path="/products" element={<PageTransition><ProductsPage /></PageTransition>} />
+        <Route path="/projects" element={<PageTransition><ProjectsPage /></PageTransition>} />
+        <Route path="/testimonials" element={<PageTransition><TestimonialsPage /></PageTransition>} />
+        <Route path="/achievements" element={<PageTransition><AchievementsPage /></PageTransition>} />
+        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="/careers" element={<PageTransition><CareersPage /></PageTransition>} />
+        <Route path="/privacy-policy" element={<PageTransition><Privacy /></PageTransition>} />
+        <Route path="/terms-of-service" element={<PageTransition><Terms /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
 function App() {
   const [loading, setLoading] = useState(false);
 
@@ -97,18 +129,7 @@ function App() {
             <Navbar />
             <main className="relative">
               <ScrollToTop />
-              <Routes>
-                <Route path="/" element={<Homepage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/products" element={<ProductsPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/testimonials" element={<TestimonialsPage />} />
-                <Route path="/achievements" element={<AchievementsPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/careers" element={<CareersPage />} />
-                <Route path="/privacy-policy" element={<Privacy />} />
-                <Route path="/terms-of-service" element={<Terms />} />
-              </Routes>
+              <AnimatedRoutes />
               <ScrollToTopButton />
             </main>
             <Footer />

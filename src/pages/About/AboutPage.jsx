@@ -163,11 +163,11 @@ const AboutPage = () => {
                 We specialize in AI-driven solutions, smart automation platforms, IoT-enabled hardware, and embedded systems. By combining artificial intelligence, edge computing, and smart hardware design, we create scalable solutions that solve real-world challenges across energy, infrastructure, mobility, and industrial domains.
 
                 Our goal is to develop efficient, resilient, and sustainable technologies that empower industries and contribute to a smarter, greener future.
-                
-                
-                
-                
-                
+
+
+
+
+
               </p>
             </div>
 

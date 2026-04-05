@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaCircle,
@@ -501,129 +502,133 @@ const ProjectsPage = () => {
          </div>
        </section>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-          >
+      {/* ── Project Detail Modal (Portaled to escape page transitions) ── */}
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {selectedProject && (
             <motion.div
-              className="relative flex max-h-[90vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-[#111] to-[#0a0a0a] shadow-[0_40px_80px_rgba(0,0,0,0.8),0_0_60px_rgba(16,185,129,0.1)] md:flex-row"
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
             >
-              <div className="absolute left-0 top-0 h-[2px] w-full rounded-t-[28px] bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent" />
-              
-              <button
-                className="absolute right-4 top-4 z-[1010] flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 text-sm text-white backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-500 hover:bg-cyan-500 hover:text-black"
-                onClick={() => setSelectedProject(null)}
+              <motion.div
+                className="relative flex max-h-[90vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-[28px] border border-white/[0.05] bg-[#050505]/95 backdrop-blur-3xl shadow-[0_40px_80px_rgba(0,0,0,0.8),inset_0_0_1px_1px_rgba(255,255,255,0.05)] md:flex-row"
+                initial={{ scale: 0.95, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.95, opacity: 0, y: 20 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                onClick={(e) => e.stopPropagation()}
               >
-                <FaTimes />
-              </button>
-
-              <div className="relative h-64 w-full shrink-0 md:h-auto md:w-2/5 lg:w-1/2">
-                <img
-                  src={selectedProject.coverImage}
-                  alt={selectedProject.title}
-                  className={`h-full w-full ${
-                    selectedProject.id === 'ais-140-gps-devices' ? 'object-contain bg-[#07090f]' : 'object-cover'
-                  }`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]/30 md:bg-gradient-to-r" />
+                <div className="absolute left-0 top-0 h-[2px] w-full rounded-t-[28px] bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent" />
                 
-                <div className="absolute bottom-6 left-6 right-6">
-                  <span className={`inline-block border px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] mb-3 border-emerald-300/40 bg-emerald-400/20 text-emerald-200`}>
-                    Case Study
-                  </span>
-                  <h2 className="text-3xl font-black leading-tight tracking-tight text-white lg:text-4xl">
-                    {selectedProject.title}
-                  </h2>
-                </div>
-              </div>
+                <button
+                  className="absolute right-4 top-4 z-[1010] flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#111]/80 text-sm text-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-emerald-500 hover:bg-emerald-500 hover:text-black"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  <FaTimes />
+                </button>
 
-              <div className="flex-1 overflow-y-auto p-6 md:p-8 lg:p-10 hide-scrollbar">
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <h3 className="mb-2 text-lg font-bold text-cyan-400">{selectedProject.subtitle}</h3>
-                    {selectedProject.summary && (
-                      <p className="text-sm leading-relaxed text-zinc-300 md:text-base">
-                        {selectedProject.summary}
-                      </p>
-                    )}
+                <div className="relative h-64 w-full shrink-0 md:h-auto md:w-2/5 lg:w-1/2">
+                  <img
+                    src={selectedProject.coverImage}
+                    alt={selectedProject.title}
+                    className={`h-full w-full opacity-80 ${
+                      selectedProject.id === 'ais-140-gps-devices' ? 'object-contain bg-[#07090f]' : 'object-cover'
+                    }`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]/50 md:bg-gradient-to-r md:to-[#050505]" />
+                  
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <span className={`inline-block border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full mb-3 border-emerald-300/40 bg-emerald-400/20 text-emerald-300`}>
+                      Case Study
+                    </span>
+                    <h2 className="text-3xl font-black leading-tight tracking-tight text-white lg:text-4xl">
+                      {selectedProject.title}
+                    </h2>
                   </div>
+                </div>
 
-                  <div className="space-y-4">
-                    {selectedProject.sections.map((section) => (
-                      <div key={section.heading} className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
-                        <h4 className="mb-3 text-sm font-bold tracking-wider text-white uppercase">{section.heading}</h4>
-                        <ul className="space-y-2 text-sm text-zinc-300">
-                          {section.bullets.map((item) => (
-                            <li key={item} className="flex items-start gap-2.5 leading-relaxed">
-                              <FaCheckCircle className="mt-1 shrink-0 text-[10px] text-cyan-400" />
-                              <span>{item}</span>
+                <div className="flex-1 overflow-y-auto p-6 md:p-8 lg:p-10 hide-scrollbar scroll-smooth">
+                  <div className="flex flex-col gap-6">
+                    <div>
+                      <h3 className="mb-2 text-lg font-bold text-emerald-400">{selectedProject.subtitle}</h3>
+                      {selectedProject.summary && (
+                        <p className="text-sm leading-[1.8] text-zinc-300 md:text-[15px] font-light">
+                          {selectedProject.summary}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="space-y-4">
+                      {selectedProject.sections.map((section) => (
+                        <div key={section.heading} className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
+                          <h4 className="mb-3 text-sm font-bold tracking-[0.1em] text-white uppercase">{section.heading}</h4>
+                          <ul className="space-y-2.5 text-[13px] text-zinc-300 font-light">
+                            {section.bullets.map((item) => (
+                              <li key={item} className="flex items-start gap-3 leading-relaxed">
+                                <FaCheckCircle className="mt-1 shrink-0 text-[11px] text-emerald-400" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+
+                    {selectedProject.callout && (
+                      <div className="rounded-xl border border-lime-300/20 bg-lime-400/10 p-5 text-[13px] leading-relaxed text-lime-100 font-medium">
+                        {selectedProject.callout}
+                      </div>
+                    )}
+
+                    {(selectedProject.id === 'intellexa-ai' || selectedProject.id === 'smart-ev-integration' || selectedProject.id === 'smart-home-automation') && (
+                      <div className="rounded-xl border border-cyan-300/20 bg-cyan-400/10 p-5 text-sm text-cyan-100/95">
+                        <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-400">Operational Readiness</div>
+                        <ul className="space-y-2 text-[13px]">
+                          <li className="flex items-center gap-2.5"><FaCheckCircle className="text-cyan-400" /> Production-grade architecture</li>
+                          <li className="flex items-center gap-2.5"><FaCheckCircle className="text-cyan-400" /> Multi-user and multi-role flow support</li>
+                          <li className="flex items-center gap-2.5"><FaCheckCircle className="text-cyan-400" /> Scalable rollout strategy</li>
+                        </ul>
+                      </div>
+                    )}
+
+                    {selectedProject.id === 'eq-alert' && (
+                      <div className="rounded-xl border border-lime-300/30 bg-black/40 p-5">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lime-400">Response Window</p>
+                        <p className="mt-1 text-2xl font-black text-lime-100">1-2 Sec TAT</p>
+                      </div>
+                    )}
+                    
+                    {selectedProject.contactBlock && (
+                      <div className="rounded-xl border border-emerald-300/30 bg-black/40 p-5">
+                        <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-emerald-400">{selectedProject.contactBlock.heading}</h4>
+                        <ul className="space-y-2.5 text-sm text-zinc-300 font-light">
+                          {selectedProject.contactBlock.rows.map((row) => (
+                            <li key={row.text} className="flex items-center gap-3">
+                              <ContactIcon kind={row.icon} />
+                              <span>{row.text}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
-                    ))}
+                    )}
+
+                    {selectedProject.bottomNote && (
+                      <div className="mt-2 flex items-center gap-3 rounded-xl bg-[#0a0a0a] border border-white/5 px-5 py-4">
+                        <FaUserTie className="shrink-0 text-amber-400" />
+                        <span className="text-[13px] font-semibold text-amber-100/90">{selectedProject.bottomNote}</span>
+                      </div>
+                    )}
                   </div>
-
-                  {selectedProject.callout && (
-                    <div className="rounded-xl border border-lime-300/20 bg-lime-400/10 p-4 text-sm leading-relaxed text-lime-100">
-                      {selectedProject.callout}
-                    </div>
-                  )}
-
-                  {(selectedProject.id === 'intellexa-ai' || selectedProject.id === 'smart-ev-integration' || selectedProject.id === 'smart-home-automation') && (
-                    <div className="rounded-xl border border-cyan-300/20 bg-cyan-400/10 p-4 text-sm text-cyan-100/95">
-                      <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-400">Operational Readiness</div>
-                      <ul className="space-y-1.5">
-                        <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-400" /> Production-grade architecture</li>
-                        <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-400" /> Multi-user and multi-role flow support</li>
-                        <li className="flex items-center gap-2"><FaCheckCircle className="text-cyan-400" /> Scalable rollout strategy</li>
-                      </ul>
-                    </div>
-                  )}
-
-                  {selectedProject.id === 'eq-alert' && (
-                    <div className="rounded-xl border border-lime-300/30 bg-black/40 p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-lime-400">Response Window</p>
-                      <p className="mt-1 text-2xl font-black text-lime-100">1-2 Sec TAT</p>
-                    </div>
-                  )}
-                  
-                  {selectedProject.contactBlock && (
-                    <div className="rounded-xl border border-emerald-300/30 bg-black/40 p-4">
-                      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-emerald-400">{selectedProject.contactBlock.heading}</h4>
-                      <ul className="space-y-2 text-sm text-zinc-300">
-                        {selectedProject.contactBlock.rows.map((row) => (
-                          <li key={row.text} className="flex items-center gap-3">
-                            <ContactIcon kind={row.icon} />
-                            <span>{row.text}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {selectedProject.bottomNote && (
-                    <div className="mt-2 flex items-center gap-3 rounded-lg bg-white/5 px-4 py-3">
-                      <FaUserTie className="shrink-0 text-amber-400" />
-                      <span className="text-sm font-medium text-amber-100">{selectedProject.bottomNote}</span>
-                    </div>
-                  )}
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </div>
   );
 };

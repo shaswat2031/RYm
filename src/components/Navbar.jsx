@@ -18,7 +18,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -34,142 +34,206 @@ const Navbar = () => {
   ];
 
   return (
-    <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
-        isScrolled 
-          ? 'py-3 backdrop-blur-xl bg-black/70 border-b border-white/10 shadow-lg shadow-black/20' 
-          : 'py-8 bg-transparent'
-      }`}
+    <motion.header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${isScrolled
+          ? 'py-4 bg-[#050505]/80 backdrop-blur-2xl border-b border-zinc-800/80 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
+          : 'py-6 bg-transparent'
+        }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div className="container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between">
+
           {/* Logo */}
-          <motion.div
-            className="flex-shrink-0"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Link to="/" className="block">
-              <img 
-                src={Logo} 
-                alt="RYM Grenergy Logo" 
-                className={`transition-all duration-300 ${
-                  isScrolled ? 'h-10 w-auto' : 'h-12 w-auto'
-                }`} 
-              />
-            </Link>
-          </motion.div>
+          <Link to="/" className="flex items-center flex-shrink-0 group">
+            <motion.img
+              src={Logo}
+              alt="RYM Grenergy"
+              className={`transition-all duration-500 object-contain ${isScrolled ? 'h-8 sm:h-9' : 'h-10 sm:h-12'
+                }`}
+              whileHover={{ scale: 1.05, filter: 'drop-shadow(0 0 8px rgba(16, 185, 129, 0.4))' }}
+              whileTap={{ scale: 0.95 }}
+            />
+          </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center space-x-1">
-            {navItems.map((item, index) => (
-              <motion.li
-                key={item.name}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Link
-                  to={item.to}
-                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-full ${
-                    activeTab === item.to
-                      ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <span className="relative z-10">{item.name}</span>
-                  {activeTab === item.to && (
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-full"
-                      layoutId="activeTab"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                    />
-                  )}
-                </Link>
-              </motion.li>
-            ))}
-          </ul>
+          <div className="hidden lg:flex items-center justify-center flex-1">
+            <nav className="flex items-center space-x-1 sm:space-x-2 bg-zinc-900/40 border border-zinc-800/80 rounded-full px-2 py-1.5 backdrop-blur-md">
+              {navItems.map((item) => {
+                const isActive = activeTab === item.to;
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.to}
+                    className="relative px-5 py-2 text-sm font-medium tracking-wide transition-colors group"
+                  >
+                    <span className={`relative z-10 transition-colors duration-300 ${isActive ? 'text-emerald-400' : 'text-zinc-400 group-hover:text-zinc-100'
+                      }`}>
+                      {item.name}
+                    </span>
+
+                    {isActive && (
+                      <motion.div
+                        className="absolute inset-0 bg-emerald-500/[0.08] border border-emerald-500/30 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.15)]"
+                        layoutId="navbar-active-tab"
+                        transition={{ duration: 0.4, type: "spring", bounce: 0.2 }}
+                      />
+                    )}
+
+                    {/* Hover Glow */}
+                    {!isActive && (
+                      <div className="absolute inset-0 bg-white/[0.03] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
 
           {/* Desktop CTA Button */}
-          <div className="hidden lg:flex items-center">
-            <motion.button
-              className="relative px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-bold text-sm overflow-hidden group shadow-lg shadow-emerald-500/25"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
+          <div className="hidden lg:flex items-center justify-end flex-shrink-0">
+            <button
+              type="button"
               onClick={() => navigate('/contact')}
+              className="group flex w-[140px] h-[45px] bg-zinc-900 rounded-[40px] shadow-[0_3px_10px_rgba(16,185,129,0.15)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_8px_20px_rgba(16,185,129,0.3)] transition-all duration-300 pl-4 pr-1"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10">Get Started</span>
-            </motion.button>
+              <span className="flex-1 h-full flex items-center justify-center text-white text-[0.8rem] font-semibold tracking-[1px] uppercase">
+                Connect Now
+              </span>
+              <span className="w-[36px] h-[36px] bg-emerald-500 flex items-center justify-center rounded-full border-[2px] border-zinc-900">
+                <svg
+                  width="12"
+                  height="14"
+                  viewBox="0 0 16 19"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="transition-all duration-[1.5s] group-hover:animate-[arrow_1s_linear_infinite] group-active:animate-[arrow_1s_linear_infinite]"
+                >
+                  <circle cx="1.61321" cy="1.61321" r="1.5" fill="black"></circle>
+                  <circle cx="5.73583" cy="1.61321" r="1.5" fill="black"></circle>
+                  <circle cx="5.73583" cy="5.5566" r="1.5" fill="black"></circle>
+                  <circle cx="9.85851" cy="5.5566" r="1.5" fill="black"></circle>
+                  <circle cx="9.85851" cy="9.5" r="1.5" fill="black"></circle>
+                  <circle cx="13.9811" cy="9.5" r="1.5" fill="black"></circle>
+                  <circle cx="5.73583" cy="13.4434" r="1.5" fill="black"></circle>
+                  <circle cx="9.85851" cy="13.4434" r="1.5" fill="black"></circle>
+                  <circle cx="1.61321" cy="17.3868" r="1.5" fill="black"></circle>
+                  <circle cx="5.73583" cy="17.3868" r="1.5" fill="black"></circle>
+                </svg>
+              </span>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 text-white hover:text-emerald-400 transition-colors duration-200"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            <div className="w-6 h-6 relative flex items-center justify-center">
-              {isMobileMenuOpen ? (
-                <FaTimes className="w-5 h-5" />
-              ) : (
-                <FaBars className="w-5 h-5" />
-              )}
-            </div>
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              className="lg:hidden mt-4 pb-6"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
+          <div className="lg:hidden flex items-center">
+            <button
+              className="relative p-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              <div className="bg-black/80 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-                <ul className="space-y-2 mb-6">
-                  {navItems.map((item, index) => (
-                    <motion.li
-                      key={item.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                    >
-                      <Link
-                        to={item.to}
-                        className={`block px-4 py-3 text-sm font-medium transition-all duration-200 rounded-xl ${
-                          activeTab === item.to
-                            ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
-                            : 'text-gray-300 hover:text-white hover:bg-white/5'
-                        }`}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {item.name}
-                      </Link>
-                    </motion.li>
-                  ))}
-                </ul>
-                <motion.button
-                  className="w-full px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-bold text-sm shadow-lg shadow-emerald-500/25"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navItems.length * 0.05 }}
-                  onClick={() => { setIsMobileMenuOpen(false); navigate('/contact'); }}
-                >
-                  Get Started
-                </motion.button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <motion.div
+                animate={{ rotate: isMobileMenuOpen ? 90 : 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {isMobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+              </motion.div>
+            </button>
+          </div>
+
+        </div>
       </div>
-    </motion.nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -20, filter: 'blur(10px)', transition: { duration: 0.2 } }}
+            className="absolute top-full left-0 w-full border-b border-zinc-800/80 bg-[#050505]/95 backdrop-blur-2xl shadow-2xl lg:hidden"
+          >
+            <div className="px-6 py-8 flex flex-col space-y-2">
+              {navItems.map((item, i) => {
+                const isActive = activeTab === item.to;
+                return (
+                  <motion.div
+                    key={item.name}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <Link
+                      to={item.to}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`block px-4 py-3 rounded-xl text-lg font-medium transition-all ${isActive
+                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                          : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-white'
+                        }`}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navItems.length * 0.05 }}
+                className="mt-8 flex justify-center"
+              >
+                <button
+                  type="button"
+                  onClick={() => { setIsMobileMenuOpen(false); navigate('/contact'); }}
+                  className="group flex w-full max-w-[280px] h-[55px] bg-zinc-900 rounded-[40px] shadow-[0_5px_15px_rgba(16,185,129,0.2)] justify-between items-center border border-zinc-800 hover:border-emerald-500/50 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] transition-all duration-300 pl-6 pr-1.5"
+                >
+                  <span className="flex-1 h-full flex items-center justify-center text-white text-[1rem] font-semibold tracking-[1.2px] uppercase">
+                    Let's go!
+                  </span>
+                  <span className="w-[45px] h-[45px] bg-emerald-500 flex items-center justify-center rounded-full border-[3px] border-zinc-900">
+                    <svg
+                      width="16"
+                      height="19"
+                      viewBox="0 0 16 19"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="transition-all duration-[1.5s] group-hover:animate-[arrow_1s_linear_infinite] group-active:animate-[arrow_1s_linear_infinite]"
+                    >
+                      <circle cx="1.61321" cy="1.61321" r="1.5" fill="black"></circle>
+                      <circle cx="5.73583" cy="1.61321" r="1.5" fill="black"></circle>
+                      <circle cx="5.73583" cy="5.5566" r="1.5" fill="black"></circle>
+                      <circle cx="9.85851" cy="5.5566" r="1.5" fill="black"></circle>
+                      <circle cx="9.85851" cy="9.5" r="1.5" fill="black"></circle>
+                      <circle cx="13.9811" cy="9.5" r="1.5" fill="black"></circle>
+                      <circle cx="5.73583" cy="13.4434" r="1.5" fill="black"></circle>
+                      <circle cx="9.85851" cy="13.4434" r="1.5" fill="black"></circle>
+                      <circle cx="1.61321" cy="17.3868" r="1.5" fill="black"></circle>
+                      <circle cx="5.73583" cy="17.3868" r="1.5" fill="black"></circle>
+                    </svg>
+                  </span>
+                </button>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <style>
+        {`
+              @keyframes arrow {
+                  0% {
+                      opacity: 0;
+                      margin-left: 0px;
+                  }
+                  100% {
+                      opacity: 1;
+                      margin-left: 10px;
+                  }
+              }
+          `}
+      </style>
+    </motion.header>
   );
 };
 

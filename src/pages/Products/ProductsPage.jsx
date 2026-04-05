@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
 import { FaArrowRight, FaTimes } from 'react-icons/fa';
 import { productsData } from '../../data/data';
@@ -337,67 +338,79 @@ const ProductsPage = () => {
       {/* ── Contact Section ── */}
       <ContactForm />
 
-      {/* ── Product Detail Modal ── */}
-      <AnimatePresence>
-        {selectedProduct && (
-          <motion.div
-            className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 z-[1000]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProduct(null)}
-          >
+      {/* ── Product Detail Modal (Portaled to escape page transitions transform context) ── */}
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {selectedProduct && (
             <motion.div
-              className="relative bg-gradient-to-b from-[#111] to-[#0a0a0a] border border-white/[0.08] rounded-[28px] max-w-[850px] w-full max-h-[90vh] overflow-y-auto shadow-[0_40px_80px_rgba(0,0,0,0.8),0_0_60px_rgba(16,185,129,0.1)]"
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 z-[9999]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProduct(null)}
             >
-              {/* top accent */}
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent rounded-t-[28px]" />
-
-              <button
-                className="absolute top-5 right-5 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full w-10 h-10 flex items-center justify-center cursor-pointer text-white text-sm z-10 transition-all duration-200 hover:bg-emerald-500 hover:text-black hover:scale-110 hover:border-emerald-500"
-                onClick={() => setSelectedProduct(null)}
+              <motion.div
+                className="relative bg-[#050505]/80 backdrop-blur-3xl border border-white/10 rounded-[32px] max-w-[950px] w-full max-h-[90vh] overflow-y-auto shadow-[0_40px_100px_rgba(0,0,0,0.8),inset_0_0_1px_1px_rgba(255,255,255,0.05)]"
+                initial={{ scale: 0.95, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.95, opacity: 0, y: 20 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                onClick={(e) => e.stopPropagation()}
               >
-                <FaTimes />
-              </button>
+                {/* Floating Close Icon */}
+                <button
+                  className="absolute top-6 right-6 bg-[#111]/80 backdrop-blur-sm border border-white/10 rounded-full w-10 h-10 flex items-center justify-center cursor-pointer text-white text-sm z-20 transition-all duration-300 hover:bg-emerald-500 hover:text-black hover:border-emerald-500"
+                  onClick={() => setSelectedProduct(null)}
+                >
+                  <FaTimes />
+                </button>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-                <div className="relative overflow-hidden rounded-tl-[28px] rounded-bl-none md:rounded-bl-[28px] rounded-tr-[28px] md:rounded-tr-none bg-[#050505] flex items-center justify-center p-8 md:p-12">
-                  <img
-                    src={selectedProduct.image}
-                    alt={selectedProduct.name}
-                    className="w-full h-full object-contain max-h-[250px] sm:max-h-[350px] md:max-h-[450px]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a]/50 pointer-events-none" />
+                <div className="grid grid-cols-1 md:grid-cols-5 md:min-h-[500px]">
+                  {/* Visual */}
+                  <div className="relative md:col-span-2 overflow-hidden rounded-t-[32px] md:rounded-l-[32px] md:rounded-tr-none bg-black">
+                    <img
+                      src={selectedProduct.image}
+                      alt={selectedProduct.name}
+                      className="w-full h-full object-cover opacity-80"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#050505] via-[#050505]/40 to-transparent pointer-events-none" />
+                  </div>
+                  
+                  {/* Text Context */}
+                  <div className="flex flex-col justify-center gap-6 p-8 md:p-12 lg:p-16 md:col-span-3">
+                    <div className="space-y-4">
+                      <span className="inline-flex items-center gap-3 text-emerald-400 text-xs font-bold uppercase tracking-[0.2em] bg-emerald-500/10 px-4 py-2 rounded-full border border-emerald-500/20 w-fit">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        {categoryMap[selectedProduct.name] || 'Energy'}
+                      </span>
+                      <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]">
+                        {selectedProduct.name}
+                      </h2>
+                    </div>
+                    <div className="w-16 h-[2px] bg-gradient-to-r from-emerald-500 to-transparent rounded-full" />
+                    <p className="text-base md:text-lg leading-[1.8] text-zinc-400 font-light">
+                      {selectedProduct.description}
+                    </p>
+                    
+                    {/* Close Pill */}
+                    <button
+                      onClick={() => setSelectedProduct(null)}
+                      className="group relative self-start mt-4 inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-emerald-500/50 bg-gradient-to-r from-emerald-500/10 to-teal-500/5 text-emerald-300 font-bold hover:text-white overflow-hidden transition-all duration-300 active:scale-95 text-xs tracking-widest uppercase shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+                    >
+                      <span className="relative z-10 flex items-center gap-2.5">
+                        Dismiss
+                        <FaTimes className="text-sm group-hover:rotate-90 transition-transform duration-500" />
+                      </span>
+                      <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-full" />
+                    </button>
+                  </div>
                 </div>
-                <div className="flex flex-col justify-center gap-5 p-8 md:p-10 lg:p-12">
-                  <span className="inline-flex items-center gap-2 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em]">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    {categoryMap[selectedProduct.name] || 'Energy'}
-                  </span>
-                  <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight">
-                    {selectedProduct.name}
-                  </h2>
-                  <div className="w-12 h-[2px] bg-gradient-to-r from-emerald-500 to-transparent" />
-                  <p className="text-sm md:text-[15px] leading-[1.8] text-zinc-400 font-light">
-                    {selectedProduct.description}
-                  </p>
-                  <button
-                    onClick={() => setSelectedProduct(null)}
-                    className="self-start mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-black text-xs font-bold uppercase tracking-[0.15em] hover:bg-emerald-400 hover:shadow-[0_8px_24px_rgba(16,185,129,0.35)] transition-all duration-300 active:scale-95"
-                  >
-                    Close <FaTimes className="text-[9px]" />
-                  </button>
-                </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 };
