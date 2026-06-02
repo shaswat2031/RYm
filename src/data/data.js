@@ -22,7 +22,7 @@ import testimonial3 from '../assets/images/testimonials (1).jpg';
 import testimonial4 from '../assets/images/testimonials (2).jpg';
 import testimonial5 from '../assets/images/testimonials (1).jpeg';
 import testimonial6 from '../assets/images/testimonials.png';
-import logo from '../assets/images/Logo.png';
+const logo = '/RYM_logo_navbar_300x120.png';
 import sdg1 from '../assets/images/sdg.png';
 import sdg2 from '../assets/images/sdg (1).png';
 import sdg3 from '../assets/images/sdg (2).png';

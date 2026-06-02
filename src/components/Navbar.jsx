@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
-import Logo from '../assets/images/Logo.png';
+const Logo = '/RYM_logo_navbar_300x120.png';
+const MobileLogo = '/android-chrome-512x512.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
@@ -48,10 +49,20 @@ const Navbar = () => {
 
           {/* Logo */}
           <Link to="/" className="flex items-center flex-shrink-0 group">
+            {/* Desktop Logo */}
             <motion.img
               src={Logo}
               alt="RYM Grenergy"
-              className={`transition-all duration-500 object-contain ${isScrolled ? 'h-8 sm:h-9' : 'h-10 sm:h-12'
+              className={`hidden sm:block transition-all duration-500 object-contain ${isScrolled ? 'h-14 sm:h-16 -my-3' : 'h-20 sm:h-24 -my-5'
+                }`}
+              whileHover={{ scale: 1.05, filter: 'drop-shadow(0 0 8px rgba(16, 185, 129, 0.4))' }}
+              whileTap={{ scale: 0.95 }}
+            />
+            {/* Mobile Logo */}
+            <motion.img
+              src={MobileLogo}
+              alt="RYM Grenergy"
+              className={`block sm:hidden transition-all duration-500 object-contain ${isScrolled ? 'h-16 -my-3' : 'h-24 -my-5'
                 }`}
               whileHover={{ scale: 1.05, filter: 'drop-shadow(0 0 8px rgba(16, 185, 129, 0.4))' }}
               whileTap={{ scale: 0.95 }}
